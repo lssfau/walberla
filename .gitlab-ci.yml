@@ -1,6 +1,9 @@
 include:
   - utilities/workflows/ci-common.yaml
 
+variables:
+  DEFAULT_PROJECT_PATH: "/cs10/walberla/walberla"
+
 stages:
   - Testsuite
   - Code Quality
@@ -191,8 +194,8 @@ generate-test-matrix:
   rules:
     # Only activate on non-draft MRs, master, and tags
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_DRAFT == "false"
-    - if: $CI_PROJECT_PATH == "walberla/walberla" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_PROJECT_PATH == "walberla/walberla" && $CI_COMMIT_TAG
+    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_TAG
   artifacts:
     paths:
       - utilities/workflows/ci-matrix.yaml
@@ -204,8 +207,8 @@ trigger-test-matrix:
   rules:
     # Only activate on non-draft MRs, master, and tags
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_DRAFT == "false"
-    - if: $CI_PROJECT_PATH == "walberla/walberla" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_PROJECT_PATH == "walberla/walberla" && $CI_COMMIT_TAG
+    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_TAG
   trigger:
     include:
       - artifact: utilities/workflows/ci-matrix.yaml
@@ -292,7 +295,7 @@ pages:
     paths:
       - public
   rules:
-    - if: $CI_PROJECT_PATH == "walberla/walberla" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 # ###############################################################################
 # ##                                                                           ##
@@ -397,5 +400,5 @@ pages:
 #       --form "variables[WALBERLA_COMMIT]=$CI_COMMIT_SHA"
 #       "$CB_TRIGGER_API_URL"
 #   rules:
-#     - if: '$CI_PROJECT_PATH == "walberla/walberla" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+#     - if: '$CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 #       when: on_success
