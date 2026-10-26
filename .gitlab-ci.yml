@@ -2,12 +2,12 @@ include:
   - utilities/workflows/ci-common.yaml
 
 variables:
-  DEFAULT_PROJECT_PATH: "/cs10/walberla/walberla"
+  MAIN_PROJECT_PATH_SLUG: "cs10-walberla-walberla"
 
 stages:
   - Testsuite
   - Code Quality
-  - Code Quality Preview
+  # - Code Quality Preview
   - Test Matrix
   - Documentation
   - deploy
@@ -18,7 +18,7 @@ stages:
 ####################################################################################################
 
 clang-22 [cpu-hybrid]:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-walberla-clang-22
+  image: $CI_CONTAINER_REPOSITORY:i10ci-clang22-ubuntu24.04-none
   stage: Testsuite
   extends: .testsuite-base-linux
   before_script:
@@ -30,7 +30,7 @@ clang-22 [cpu-hybrid]:
     CXX: clang++
 
 icx-2025 [cpu-hybrid]:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-walberla-icx-2025
+  image: $CI_CONTAINER_REPOSITORY:i10ci-icx2025-ubuntu24.04-none
   stage: Testsuite
   extends: .testsuite-base-linux
   variables:
@@ -39,7 +39,7 @@ icx-2025 [cpu-hybrid]:
     CXX: icpx
 
 gcc-15 [cuda-hybrid-coverage]:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-walberla-gcc-15
+  image: $CI_CONTAINER_REPOSITORY:i10ci-gcc15-ubuntu24.04-cuda12.8.1
   stage: Testsuite
   extends: .testsuite-base-linux-cuda
   before_script:
@@ -74,13 +74,14 @@ gcc-15 [cuda-hybrid-coverage]:
       coverage_report:
         coverage_format: cobertura
         path: coverage/coverage.xml
+      junit: build/${cmakePresetName}/junit-report.xml
 
 ####################################################################################################
 #       Code Quality
 ####################################################################################################
 
 clang-tidy [llvm22-cuda-hybrid-debug]:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-walberla-clang-22
+  image: $CI_CONTAINER_REPOSITORY:i10ci-clang22-ubuntu24.04-cuda12.8.1
   stage: "Code Quality"
   needs: [] # Allows out of order execution of this job, so that it can run in parallel to the testsuite jobs.
   before_script:
@@ -116,45 +117,47 @@ clang-tidy [llvm22-cuda-hybrid-debug]:
   tags:
     - docker
 
-clang-tidy:preview:
-  stage: "Code Quality Preview"
-  needs:
-    - job: "clang-tidy [llvm22-cuda-hybrid-debug]"
-      artifacts: true
-  variables:
-    # Constructing the URL using the ID from the build job (exported via dotenv)
-    REVIEW_URL: "https://walberla.pages.i10git.cs.fau.de/-/walberla/-/jobs/${CI_JOB_ID}/artifacts/stored-clang-tidy-output/index.html"
-  environment:
-    name: clang-tidy/${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}
-    url: $REVIEW_URL
-    on_stop: clang-tidy:preview:stop
-    auto_stop_in: 1 month
-  rules:
-    - if: $CI_MERGE_REQUEST_ID
-      when: always
-  script:
-    - echo "Copy clang-tidy output of job ${BUILD_JOB_ID} for longer storage."
-    - cp -r clang-tidy-output stored-clang-tidy-output
-    - echo "View clang-tidy output at ${REVIEW_URL}"
-  artifacts:
-    paths:
-      - stored-clang-tidy-output
+# TODO adjust the preview
+# clang-tidy:preview:
+#   stage: "Code Quality Preview"
+#   needs:
+#     - job: "clang-tidy [llvm22-cuda-hybrid-debug]"
+#       artifacts: true
+#   variables:
+#     # Constructing the URL using the ID from the build job (exported via dotenv)
+#     REVIEW_URL: "https://cs10.gp.rrze.fau.de/walberla/-/walberla/-/jobs/${CI_JOB_ID}/artifacts/stored-clang-tidy-output/index.html"
+#   environment:
+#     name: clang-tidy/${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}
+#     url: $REVIEW_URL
+#     on_stop: clang-tidy:preview:stop
+#     auto_stop_in: 1 month
+#   rules:
+#     - if: $CI_MERGE_REQUEST_ID
+#       when: always
+#   script:
+#     - echo "Copy clang-tidy output of job ${BUILD_JOB_ID} for longer storage."
+#     - cp -r clang-tidy-output stored-clang-tidy-output
+#     - echo "View clang-tidy output at ${REVIEW_URL}"
+#   artifacts:
+#     paths:
+#       - stored-clang-tidy-output
 
-clang-tidy:preview:stop:
-  stage: "Code Quality Preview"
-  dependencies: [] # This job does not need any artifacts from previous jobs, as it is only responsible for stopping the environment.
-  environment:
-    name: clang-tidy/${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}
-    action: stop
-  rules:
-    - if: $CI_MERGE_REQUEST_ID
-      when: manual
-      allow_failure: true
-  script:
-    - echo "Stopping environment clang-tidy/${CI_COMMIT_REF_SLUG}"
+# TODO adjust the preview
+# clang-tidy:preview:stop:
+#   stage: "Code Quality Preview"
+#   dependencies: [] # This job does not need any artifacts from previous jobs, as it is only responsible for stopping the environment.
+#   environment:
+#     name: clang-tidy/${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}
+#     action: stop
+#   rules:
+#     - if: $CI_MERGE_REQUEST_ID
+#       when: manual
+#       allow_failure: true
+#   script:
+#     - echo "Stopping environment clang-tidy/${CI_COMMIT_REF_SLUG}"
 
 python-static-checks:
-  image: i10git.cs.fau.de:5005/pycodegen/pycodegen/nox:alpine
+  image: gitos.rrze.fau.de:4567/cs10/pycodegen/infra/nox:alpine
   stage: "Code Quality"
   needs: [] # Allows out of order execution of this job, so that it can run in parallel to the testsuite jobs.
   tags:
@@ -174,6 +177,8 @@ schema-validation:
     - pip install -r utilities/developer-tools/requirements.txt
   script:
     - python utilities/developer-tools/schema-validation/validate-files.py
+  tags:
+    - docker
 
 ####################################################################################################
 #       Test Matrix
@@ -194,12 +199,14 @@ generate-test-matrix:
   rules:
     # Only activate on non-draft MRs, master, and tags
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_DRAFT == "false"
-    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_TAG
+    - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_TAG
   artifacts:
     paths:
       - utilities/workflows/ci-matrix.yaml
     expire_in: 1 day
+  tags:
+    - docker
 
 trigger-test-matrix:
   stage: Test Matrix
@@ -207,8 +214,8 @@ trigger-test-matrix:
   rules:
     # Only activate on non-draft MRs, master, and tags
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_DRAFT == "false"
-    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_TAG
+    - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_TAG
   trigger:
     include:
       - artifact: utilities/workflows/ci-matrix.yaml
@@ -220,7 +227,7 @@ trigger-test-matrix:
 ####################################################################################################
 
 documentation:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-walberla-gcc-15
+  image: $CI_CONTAINER_REPOSITORY:i10ci-gcc15-ubuntu24.04-none
   stage: Documentation
   needs: [] # Allows out of order execution of this job, so that it can run in parallel to the testsuite jobs.
   variables:
@@ -248,41 +255,43 @@ documentation:
     expire_in: 2 days
     when: always
 
-documentation:preview:
-  stage: Documentation
-  needs:
-    - job: documentation
-      artifacts: true
-  variables:
-    # Constructing the URL using the ID from the build job (exported via dotenv)
-    REVIEW_URL: "https://walberla.pages.i10git.cs.fau.de/-/walberla/-/jobs/${CI_JOB_ID}/artifacts/stored-html/index.html"
-  environment:
-    name: doc/${CI_COMMIT_REF_SLUG}
-    url: $REVIEW_URL
-    on_stop: documentation:preview:stop
-    auto_stop_in: 1 month
-  rules:
-    - if: $CI_MERGE_REQUEST_ID
-  script:
-    - echo "Copy documentation output of job ${BUILD_JOB_ID} for longer storage."
-    - cp -r build/documentation/doc/html stored-html
-    - echo "View documentation at ${REVIEW_URL}"
-  artifacts:
-    paths:
-      - stored-html
+# TODO adjust the preview
+# documentation:preview:
+#   stage: Documentation
+#   needs:
+#     - job: documentation
+#       artifacts: true
+#   variables:
+#     # Constructing the URL using the ID from the build job (exported via dotenv)
+#     REVIEW_URL: "https://cs10.gp.rrze.fau.de/walberla/-/walberla/-/jobs/${CI_JOB_ID}/artifacts/stored-html/index.html"
+#   environment:
+#     name: doc/${CI_COMMIT_REF_SLUG}
+#     url: $REVIEW_URL
+#     on_stop: documentation:preview:stop
+#     auto_stop_in: 1 month
+#   rules:
+#     - if: $CI_MERGE_REQUEST_ID
+#   script:
+#     - echo "Copy documentation output of job ${BUILD_JOB_ID} for longer storage."
+#     - cp -r build/documentation/doc/html stored-html
+#     - echo "View documentation at ${REVIEW_URL}"
+#   artifacts:
+#     paths:
+#       - stored-html
 
-documentation:preview:stop:
-  stage: Documentation
-  dependencies: [] # This job does not need any artifacts from previous jobs, as it is only responsible for stopping the environment.
-  environment:
-    name: doc/${CI_COMMIT_REF_SLUG}
-    action: stop
-  rules:
-    - if: $CI_MERGE_REQUEST_ID
-      when: manual
-      allow_failure: true
-  script:
-    - echo "Stopping environment doc/${CI_COMMIT_REF_SLUG}"
+# TODO adjust the preview
+# documentation:preview:stop:
+#   stage: Documentation
+#   dependencies: [] # This job does not need any artifacts from previous jobs, as it is only responsible for stopping the environment.
+#   environment:
+#     name: doc/${CI_COMMIT_REF_SLUG}
+#     action: stop
+#   rules:
+#     - if: $CI_MERGE_REQUEST_ID
+#       when: manual
+#       allow_failure: true
+#   script:
+#     - echo "Stopping environment doc/${CI_COMMIT_REF_SLUG}"
 
 pages:
   image: alpine:latest
@@ -295,7 +304,9 @@ pages:
     paths:
       - public
   rules:
-    - if: $CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  tags:
+    - docker
 
 # ###############################################################################
 # ##                                                                           ##
@@ -400,5 +411,5 @@ pages:
 #       --form "variables[WALBERLA_COMMIT]=$CI_COMMIT_SHA"
 #       "$CB_TRIGGER_API_URL"
 #   rules:
-#     - if: '$CI_PROJECT_PATH == $DEFAULT_PROJECT_PATH && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+#     - if: '$CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 #       when: on_success

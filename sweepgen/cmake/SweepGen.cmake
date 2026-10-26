@@ -256,7 +256,7 @@ walberla_generate_sources( <target>
 
 This is a wrapper around `pystencilssfg_generate_target_sources`
 without the `CONFIG_MODULE` parameter, and some additional options.
-See also https://pycodegen.pages.i10git.cs.fau.de/pystencils-sfg/usage/project_integration.html#add-generator-scripts
+See also https://cs10.gp.rrze.fau.de/pycodegen/pystencils-sfg/usage/project_integration.html#add-generator-scripts
 
 Parameters and Options:
  - LANGUAGE: If set, generated files will be compiled as source files of the given language.

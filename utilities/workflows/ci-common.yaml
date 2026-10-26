@@ -3,7 +3,7 @@
 ####################################################################################################
 
 variables:
-  CI_CONTAINER_REPOSITORY: i10git.cs.fau.de:5005/ci/images/spack-stable-bincache
+  CI_CONTAINER_REPOSITORY: gitos.rrze.fau.de:4567/cs10/ci/images/spack-stable-bincache
 
 default:
   interruptible: true

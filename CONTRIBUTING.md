@@ -1,8 +1,9 @@
 # waLBerla Contribution Guide
 
 Contributions to waLBerla are only accepted in the form of Merge Requests
-to our [GitLab Repository](https://i10git.cs.fau.de/walberla/walberla).
-To get started as an external contributor, you will first need to [create an account](https://i10git.cs.fau.de/users/sign_in).
+to our [GitLab Repository](https://gitos.rrze.de/cs10/walberla/walberla).
+External contributors with an academic affiliation can simply create an account on the GitLab forge [gitos.rrze.de](https://gitos.rrze.de) using the _DFN-AAI / eduGAIN_ authentication.
+Non-academic users can be onboarded via our [waLBerla mirror or GitHub](https://github.com/lssfau/walberla).
 
 ## Licence
 

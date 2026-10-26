@@ -55,6 +55,8 @@ elseif(WALBERLA_BUILD_WITH_HIP)
         libhipcxx
         GIT_REPOSITORY https://github.com/ROCm/libhipcxx.git
         GIT_TAG release/2.7.x
+        SYSTEM
+        FIND_PACKAGE_ARGS CONFIG
     )
 
     FetchContent_MakeAvailable (libhipcxx)

@@ -8,7 +8,7 @@ def editable_install(session: nox.Session):
     session.install("-e", ".")
 
 
-@nox.session(python="3.10", tags=["qa", "code-quality"])
+@nox.session(python="3.12", tags=["qa", "code-quality"])
 def lint(session: nox.Session):
     """Lint code using flake8"""
 
@@ -16,7 +16,7 @@ def lint(session: nox.Session):
     session.run("flake8", "src/sweepgen")
 
 
-@nox.session(python="3.10", tags=["qa", "code-quality"])
+@nox.session(python="3.12", tags=["qa", "code-quality"])
 def typecheck(session: nox.Session):
     """Run MyPy for static type checking"""
     editable_install(session)
