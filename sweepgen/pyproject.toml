@@ -10,7 +10,7 @@ dependencies = [
     "lbmpy~=2.0",
     "py-cpuinfo>=9.0"
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = { file = "COPYING.txt" }
 dynamic = ["version"]
 

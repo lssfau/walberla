@@ -11,7 +11,7 @@ import yaml
 from pathlib import Path
 from typing import Any
 
-IMAGE_PATTERN = "$CI_CONTAINER_REPOSITORY:i10ci-walberla-{compiler_id}"
+IMAGE_PATTERN = "$CI_CONTAINER_REPOSITORY:i10ci-{compiler_id}-ubuntu24.04-{gpu_id}"
 SCRIPT_DIR = Path(__file__).parent
 
 
@@ -53,7 +53,7 @@ class CMakePresets:
     def create() -> CMakePresets:
         return CMakePresets(
             version=6,
-            cmakeMinimumRequired={"major": 3, "minor": 25, "patch": 0},
+            cmakeMinimumRequired={"major": 3, "minor": 28, "patch": 0},
             include=[str(SCRIPT_DIR / "cmake-fragments.json")],
         )
 
@@ -139,7 +139,9 @@ class WorkflowPreset:
 
 @dataclass
 class CompilerSpec:
-    id: str
+    id: str  # Used for the job name and the CI image tag, e.g. "clang19"
+    family: str  # Compiler family the job adjustments are matched against, e.g. "clang", "gcc", "icx", "AppleClang"
+    version: int | None  # Major version, or None if not applicable (e.g. the bootstrap compiler)
     cc: str
     cxx: str
 
@@ -166,9 +168,17 @@ class CiConfig:
         preset: ConfigurePreset,
         compiler: CompilerSpec,
     ):
+        def get_accelerator_tag(preset: ConfigurePreset) -> str:
+            if "cuda" in preset.name:
+                return "cuda12.8.1"
+            return "none"
+
         spec = CiJobSpec(
             extends=".testsuite-base-linux",
-            image=IMAGE_PATTERN.format(compiler_id=compiler.id),  # TODO change here the image pattern once necessary
+            image=IMAGE_PATTERN.format(
+                compiler_id=compiler.id,
+                gpu_id=get_accelerator_tag(preset),
+            ),  # TODO change here the image pattern once necessary
             variables={
                 "cmakePresetName": preset.name,
                 "CC": compiler.cc,
@@ -178,11 +188,11 @@ class CiConfig:
 
         # --- Compiler specific adjustments ---
 
-        match compiler.id.split("-"):
-            case ["AppleClang", *_]:
+        match compiler.family, compiler.version:
+            case "AppleClang", _:
                 spec.extends = ".testsuite-base-MacOS"
                 spec.image = None
-            case ["clang", *_]:
+            case "clang", _:
                 # The clang from spack cannot fine omp without the patch.
                 spec.before_script.append(Reference(".clang-library-path-patch", "before_script"))
                 # Since `extends` is overriding lists instead of merging them, we need to re-append the right before_script.
@@ -190,7 +200,7 @@ class CiConfig:
                     spec.before_script.append(Reference(".testsuite-base-linux-cuda", "before_script"))
                 else:
                     spec.before_script.append(Reference(".testsuite-common", "before_script"))
-            case ["gcc", int(version), *_] if version < 13 and "cuda" in preset.name:
+            case "gcc", int(version) if version < 13 and "cuda" in preset.name:
                 # There are problems with older GCC versions as CUDA host compiler,
                 # so we set the CUDAHOSTCXX images base compiler wich currently is g++-13.
                 # This should be updated if the CUDA host compiler base image is updated.
@@ -235,30 +245,30 @@ MATRIX_CONFIGURE_PRESETS = [
 ]
 
 MATRIX_COMPILERS = [
-    CompilerSpec("clang-19", "clang", "clang++"),
-    CompilerSpec("clang-21", "clang", "clang++"),
-    CompilerSpec("clang-22", "clang", "clang++"),
-    CompilerSpec("gcc-bootstrap", "gcc", "g++"),
-    CompilerSpec("gcc-14", "gcc", "g++"),
-    CompilerSpec("gcc-15", "gcc", "g++"),
-    CompilerSpec("icx-2024", "icx", "icpx"),
-    CompilerSpec("icx-2025", "icx", "icpx"),
+    CompilerSpec("clang19", "clang", 19, "clang", "clang++"),
+    CompilerSpec("clang21", "clang", 21, "clang", "clang++"),
+    CompilerSpec("clang22", "clang", 22, "clang", "clang++"),
+    CompilerSpec("gccbootstrap", "gcc", None, "gcc", "g++"),
+    CompilerSpec("gcc14", "gcc", 14, "gcc", "g++"),
+    CompilerSpec("gcc15", "gcc", 15, "gcc", "g++"),
+    CompilerSpec("icx2024", "icx", 2024, "icx", "icpx"),
+    CompilerSpec("icx2025", "icx", 2025, "icx", "icpx"),
 ]
 
 #   CI Test Matrix.
 #   Make sure that each preset and compiler ID used here is defined in the arrays above.
 CI_MATRIX = {
-    "clang-19": ["cuda-hybrid-debugOptimized-singlePrecision", "cpuonly-serial-make"],
-    "clang-21": ["cpuonly-omponly-debugOptimized"],
-    "icx-2024": ["cpuonly-omponly-singlePrecision-make"],
-    "icx-2025": ["cuda-hybrid-make", "cpuonly-mpionly-debugOptimized"],
-    "gcc-bootstrap": ["cpuonly-hybrid-singlePrecision-make", "cpuonly-omponly-debugOptimized"],
-    "gcc-14": ["cpuonly-mpionly-debugOptimized"],
+    "clang19": ["cuda-hybrid-debugOptimized-singlePrecision", "cpuonly-serial-make"],
+    "clang21": ["cpuonly-omponly-debugOptimized"],
+    "icx2024": ["cpuonly-omponly-singlePrecision-make"],
+    "icx2025": ["cuda-hybrid-make", "cpuonly-mpionly-debugOptimized"],
+    "gccbootstrap": ["cpuonly-hybrid-singlePrecision-make", "cpuonly-omponly-debugOptimized"],
+    "gcc14": ["cpuonly-mpionly-debugOptimized"],
 }
 # Cases that are currently tested before merging to master:
 # gnu: (cuda: mpi&omp, ninja, Release, fp64); (cpu: mpi&omp, mpi(ON,OFF), omp(ON/OFF), (make/ninja), (Debug/Release))
-# llvm: (cuda: mpi&omp, ninja, Debug, fp32); (cpu: mpi&omp, mpi(ON,OFF), omp(ON/OFF), (make/ninja), (Debug/Release)) 
-# intel: (cuda: mpi&omp, make, Release, fp64); (cpu: mpi&omp, mpi(ON,OFF), omp(ON/OFF), (make/ninja), (Debug/Release)) 
+# llvm: (cuda: mpi&omp, ninja, Debug, fp32); (cpu: mpi&omp, mpi(ON,OFF), omp(ON/OFF), (make/ninja), (Debug/Release))
+# intel: (cuda: mpi&omp, make, Release, fp64); (cpu: mpi&omp, mpi(ON,OFF), omp(ON/OFF), (make/ninja), (Debug/Release))
 # overall: (cuda: mpi&omp, (Debug/Release), (make/ninja), (fp32/fp64))
 
 
@@ -385,3 +395,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

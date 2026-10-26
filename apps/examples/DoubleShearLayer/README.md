@@ -71,7 +71,7 @@ API. We pass this to the `LbmBulk` prefab to generate the sweeps for the bulk dy
 #### Initial State
 
 Then, we encode the above equations defining the initial state using SymPy and
-[pystencils.flow](https://pycodegen.pages.i10git.cs.fau.de/pystencils/user_manual/flowgraphs.html),
+[pystencils.flow](https://cs10.gp.rrze.fau.de/pycodegen/pystencils/user_manual/flowgraphs.html),
 and produce an initialization sweep from them:
 
 \skip rho, u =

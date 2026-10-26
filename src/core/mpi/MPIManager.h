@@ -272,7 +272,7 @@ private:
    //           to store in the MPIManager there, to keep the MPIManager light and easily understandable.
    //           I'm also not sure if the MPITrait is the right spot for this though.
    //  For more information about the changes done in the code to allow custom defined types and operations,
-   //  check out MR !647 ( https://i10git.cs.fau.de/walberla/walberla/-/merge_requests/647 )
+   //  check out MR !647 ( https://gitos.rrze.fau.de/cs10/walberla/walberla/-/merge_requests/647 )
 
 
 

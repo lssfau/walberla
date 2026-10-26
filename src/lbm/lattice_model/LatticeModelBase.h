@@ -97,8 +97,8 @@ public:
       {
          WALBERLA_LOG_WARNING_ON_ROOT(
             "WARNING: waLBerla currently does not support using a TRT or MRT collision model in combination with "
-            "the force model from Guo. See https://i10git.cs.fau.de/walberla/walberla/-/issues/176 and "
-            "https://i10git.cs.fau.de/walberla/walberla/-/merge_requests/560 for more information.");
+            "the force model from Guo. See https://gitos.rrze.fau.de/cs10/walberla/walberla/-/issues/176 and "
+            "https://gitos.rrze.fau.de/cs10/walberla/walberla/-/merge_requests/560 for more information.");
       }
    }
 

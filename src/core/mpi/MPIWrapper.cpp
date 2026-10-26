@@ -93,7 +93,7 @@ MPI_User_function* returnMPIUserFctPointer(const Operation op)
 /// define yourself. This is done in the MPIManager, since they need to be freed before MPIFinalize is called and this
 /// way it is easiest to keep track of them.
 ///     For more information about this feature compare MR !647 (
-///     https://i10git.cs.fau.de/walberla/walberla/-/merge_requests/647 )
+///     https://gitos.rrze.fau.de/cs10/walberla/walberla/-/merge_requests/647 )
 
 /*!
  *  \brief Specialization of MPITrait for float16

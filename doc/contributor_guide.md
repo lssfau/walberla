@@ -4,13 +4,13 @@ This page contains instructions on how to get started with developing waLBerla.
 
 ## Prepare the Git Repository
 
-The official waLBerla Git repository is hosted at [i10git.cs.fau.de], the GitLab instance of the [Chair for Systems Simulation](https://www.cs10.tf.fau.de/) at [FAU Erlangen-Nürnberg](https://fau.de/).
+The official waLBerla Git repository is hosted at [gitos.rrze.fau.de/cs10], the GitLab instance of the [Chair for Systems Simulation](https://www.cs10.tf.fau.de/) at [FAU Erlangen-Nürnberg](https://fau.de/).
 In order to contribute code to waLBerla, you will need to acquire an account there; to do so, please follow the instructions on the GitLab landing page.
 
 ## Create a Fork
 
 Only the core developers of waLBerla have write-access to the primary repository.
-To contribute, you will therefore have to create a fork of that repository by navigating to the [repository page](https://i10git.cs.fau.de/walberla/walberla) and selecting _Fork_ there.
+To contribute, you will therefore have to create a fork of that repository by navigating to the [repository page](https://gitos.rrze.fau.de/cs10/walberla/walberla) and selecting _Fork_ there.
 In this fork, you may freely create branches and develop code, which may later be merged to a primary branch via [merge requests](#create-merge-request).
 
 ## Set Up your developer environment
@@ -18,8 +18,8 @@ In this fork, you may freely create branches and develop code, which may later b
 To develop waLBerla, you will need at least the following software installed on your machine:
 
 - An up-to-date C++ compiler
-- `cmake` 3.26 or later and `make` or `ninja`: To invoke the build process.
-- `python` 3.10 or later: To use our supplementary developer tools and codegeneration.
+- `cmake` \walberlaCMakeMinVersion or later and `make` or `ninja`: To invoke the build process.
+- `python` \walberlaPythonMinVersion or later: To use our supplementary developer tools and codegeneration.
 - Optionally, a MPI library for multi process development.
 - Optionally, for GPU development:
   - At least CUDA 12.8 for Nvidia GPUs, or

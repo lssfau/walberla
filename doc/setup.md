@@ -9,7 +9,7 @@ This guide describes the necessary steps to download and compile the waLBerla pr
 To build waLBerla, you are going to need at least:
 
 -  A recent C++20 compiler
--  CMake >= 3.26
+-  CMake >= \walberlaCMakeMinVersion
 -  An up-to-date MPI library for shared-memory parallel computing
 
 WaLBerla also has numerous optional dependencies:
@@ -226,14 +226,14 @@ Also, [CUDA](#cuda-support) needs to be active for GPU applications.
 ## Automatic Code Generation {#codegen-setup}
 
 Most recent benchmark and showcase applications built with waLBerla are making heavy use of
-automatic code generation using [pystencils](https://pycodegen.pages.i10git.cs.fau.de/pystencils/)
-and [lbmpy](https://pycodegen.pages.i10git.cs.fau.de/lbmpy/).
+automatic code generation using [pystencils](https://cs10.gp.rrze.fau.de/pycodegen/pystencils/)
+and [lbmpy](https://cs10.gp.rrze.fau.de/pycodegen/lbmpy/).
 Code generation takes place during the build process.
 
 There are currently two separate code generation systems in place within waLBerla:
 
 -  The legacy code generators, implemented in the `pystencils_waLBerla` and `lbmpy_waLBerla`
-   Python modules, based on the pystencils and lbmpy 1.3 version line
+   Python modules, based on the pystencils and lbmpy 1.4 version line
 -  The brand-new `SweepGen` code generator, based on pystencils 2.0 and meant to fully
    replace the former in the near future.
 
@@ -253,7 +253,7 @@ e.g. in a preset:
 }
 ```
 
-SweepGen requires an installation of Python >= 3.10.
+SweepGen requires an installation of Python >= \walberlaPythonMinVersion.
 Make sure that one is available, e.g. by setting the `Python_ROOT_DIR` variable to point
 at the root of your Python installation (see also [FindPython](https://cmake.org/cmake/help/latest/module/FindPython.html)).
 
@@ -268,7 +268,7 @@ To enable the legacy code generators,
 you need to manually install the required packages into your local Python environment
 and point waLBerla's build system at the correct Python interpreter.
 
-You are going to need at least Python 3.10.
+You are going to need at least Python \walberlaPythonMinVersion.
 If in doubt, run the query `python3 --version`
 to find out the version of your Python installation.
 
@@ -277,7 +277,7 @@ to find out the version of your Python installation.
 There are multiple providers for virtual Python environments out there.
 We recommend using either the built-in [venv](https://docs.python.org/3/library/venv.html)
 or the more versatile [virtualenv](https://virtualenv.pypa.io) module.
-However, these only work if you already have an installation of Python 3.10 or newer on your machine;
+However, these only work if you already have an installation of Python \walberlaPythonMinVersion or newer on your machine;
 which might not be the case on certain HPC clusters, or on outdated Linux distributions.
 In that case, you could use [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install)
 to manage your Python environment.
@@ -292,26 +292,26 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-Next, install pystencils and lbmpy (version 1.3), as well as jinja2 into that environment:
+Next, install pystencils and lbmpy (version 1.4), as well as jinja2 into that environment:
 
 ```bash
-pip install pystencils~=1.3 lbmpy~=1.3 jinja2
+pip install pystencils~=1.4 lbmpy~=1.4 jinja2
 ```
 
 ##### Using Conda
 
-Create a new Conda environment, using Python 3.10 and `pip`, located in the `conda-envs` subfolder of
+Create a new Conda environment, using Python \walberlaPythonMinVersion and `pip`, located in the `conda-envs` subfolder of
 your project directory. Then, activate the environment:
 
 ```
-conda create -p ./conda-envs -n waLBerla-codegen python=3.10 pip
+conda create -p ./conda-envs -n waLBerla-codegen python=3.12 pip
 conda activate ./conda-envs/waLBerla-codegen
 ```
 
-Then, use `pip` to install pystencils and lbmpy (version 1.3) and jinja2:
+Then, use `pip` to install pystencils and lbmpy (version 1.4) and jinja2:
 
 ```bash
-pip install pystencils~=1.3 lbmpy~=1.3 jinja2
+pip install pystencils~=1.4 lbmpy~=1.4 jinja2
 ```
 
 > [!note]
@@ -367,15 +367,18 @@ Here is a minimal working CMake preset for code generation, using `venv`:
 
 WaLBerla offers the option to run Python scripts in an embedded Python interpreter to configure and
 parametrize simulations.
-This requires that both CPython >= 3.10 and the Python development headers are installed.
+This requires that both CPython >= \walberlaPythonMinVersion and the Python development headers are installed.
 When this is the case, you may activate the Python coupling by setting the `WALBERLA_BUILD_WITH_PYTHON`
 build option to `true`.
 
-To use the embedded Python interpreter, waLBerla needs the Python package pybind11, which is usually fetched automatically.
+To use the embedded Python interpreter, waLBerla needs pybind11 in version 2.13 or newer.
+If an installed pybind11 2.13 or newer is found by CMake (e.g. via `CMAKE_PREFIX_PATH` or a Spack environment), it is used.
+Otherwise, pybind11 2.13.6 is fetched automatically from GitHub.
 
 But there are systems, on which pybind11 can not be fetched automatically, because no network connection is possible.
-In this case, download the version 2.13.6 of the pybind11 source from https://github.com/pybind/pybind11/tree/v2.13,
-copy it to the system without internet connection and set the CMake option ’CMAKE_PYBIND11_SOURCE_DIR’ to your local pybind11 source directory.
+In this case, either install pybind11 2.13 or newer on that system, or download the pybind11 source (2.13 or newer) from https://github.com/pybind/pybind11/releases,
+copy it to the system without internet connection and set the CMake option `FETCHCONTENT_SOURCE_DIR_PYBIND11` to your local pybind11 source directory.
+The same mechanism works for OpenMesh via `FETCHCONTENT_SOURCE_DIR_OPENMESH`.
 
 ## CUDA Support {#cuda-support}
 

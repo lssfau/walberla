@@ -109,7 +109,7 @@ contact:
    - email: cs10-walberla@fau.de
      name: waLBerla project
 license: GPL-3.0
-repository-code: https://i10git.cs.fau.de/walberla/walberla
+repository-code: https://gitos.rrze.fau.de/cs10/walberla/walberla
 identifiers:
    - type: doi
      value: 10.5281/zenodo.16760078

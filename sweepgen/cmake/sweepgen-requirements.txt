@@ -1,11 +1,14 @@
 #   Requirements list for waLBerla build-time code generation
+#   Temporarily pinned to the last working release set, see cs10/walberla/walberla#342
 
 #   pystencils
-git+https://i10git.cs.fau.de/pycodegen/pystencils.git@master
+# git+https://gitos.rrze.fau.de/cs10/pycodegen/pystencils.git@master
+pystencils == 2.0
 
 #   lbmpy
-# git+https://i10git.cs.fau.de/pycodegen/lbmpy.git@v2.0
+# git+https://gitos.rrze.fau.de/cs10/pycodegen/lbmpy.git@v2.0
 lbmpy == 2.0
 
 #   pystencils-sfg
-git+https://i10git.cs.fau.de/pycodegen/pystencils-sfg.git@master
+# git+https://gitos.rrze.fau.de/cs10/pycodegen/pystencils-sfg.git@master
+pystencilssfg == 0.3

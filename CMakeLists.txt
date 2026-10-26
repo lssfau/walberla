@@ -20,7 +20,7 @@
 ##
 ############################################################################################################################
 
-cmake_minimum_required (VERSION 3.26)
+cmake_minimum_required (VERSION 3.28)
 
 project (walberla)
 
@@ -29,6 +29,9 @@ set (CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${walberla_SOURCE_DIR}/cmake ${walbe
 include (waLBerlaFunctions)
 
 set_version (7 3)
+
+# Minimum Python version for the Python coupling and the code generation
+set (WALBERLA_PYTHON_MIN_VERSION 3.12)
 
 include (CMakeParseArguments)
 
@@ -371,7 +374,7 @@ endif()
 if(WALBERLA_BUILD_WITH_CODEGEN OR WALBERLA_BUILD_WITH_PYTHON)
     cmake_policy (SET CMP0094 NEW)
     set (Python_FIND_FRAMEWORK LAST)
-    find_package (Python COMPONENTS Interpreter Development)
+    find_package (Python ${WALBERLA_PYTHON_MIN_VERSION} COMPONENTS Interpreter Development)
 endif()
 
 ############################################################################################################################
@@ -421,21 +424,30 @@ if(WALBERLA_BUILD_WITH_PYTHON)
 
     set (PYBIND11_FINDPYTHON ON) # Force FindPython mode
 
+    # Deprecated alias for the built-in FetchContent override FETCHCONTENT_SOURCE_DIR_PYBIND11
     if(DEFINED WALBERLA_PYBIND11_SOURCE_DIR)
-        message (STATUS "Using local pybind11 from: ${WALBERLA_PYBIND11_SOURCE_DIR}. The version has to be pybind11 v2.13.6!"
-        )
-        FetchContent_Declare (pybind11 SOURCE_DIR ${WALBERLA_PYBIND11_SOURCE_DIR})
-
-    else()
-        message (STATUS "Fetching pybind11 from GitHub")
-        FetchContent_Declare (
-            pybind11
-            GIT_REPOSITORY https://github.com/pybind/pybind11.git
-            GIT_TAG v2.13.6
-        )
+        message (DEPRECATION "WALBERLA_PYBIND11_SOURCE_DIR is deprecated, use FETCHCONTENT_SOURCE_DIR_PYBIND11 instead.")
+        set (FETCHCONTENT_SOURCE_DIR_PYBIND11 ${WALBERLA_PYBIND11_SOURCE_DIR})
     endif()
 
+    # An installed pybind11 (e.g. from spack) in version 2.13 or newer is preferred.
+    # Only if find_package fails, pybind11 is cloned from GitHub; a clone needs a fixed tag, hence v2.13.6.
+    # Local sources (at least v2.13) can be provided via FETCHCONTENT_SOURCE_DIR_PYBIND11.
+    FetchContent_Declare (
+        pybind11
+        GIT_REPOSITORY https://github.com/pybind/pybind11.git
+        GIT_TAG v2.13.6
+        SYSTEM
+        FIND_PACKAGE_ARGS 2.13 CONFIG
+    )
+
     FetchContent_MakeAvailable (pybind11)
+
+    if(pybind11_SOURCE_DIR)
+        message (STATUS "Using pybind11 sources from: ${pybind11_SOURCE_DIR}")
+    else()
+        message (STATUS "Using installed pybind11 from: ${pybind11_DIR}")
+    endif()
 
     # a python module is a shared library - so everything has to be compiled to position independent code
     # otherwise linking the static libs into the shared lib will result in errors
@@ -574,22 +586,21 @@ endif()
 
 if(WALBERLA_BUILD_WITH_OPENMESH)
 
+    # Deprecated alias for the built-in FetchContent override FETCHCONTENT_SOURCE_DIR_OPENMESH
     if(DEFINED WALBERLA_OPENMESH_SOURCE_DIR)
-        message (STATUS "Using local OpenMesh from: ${WALBERLA_OPENMESH_SOURCE_DIR}")
-        FetchContent_Declare (
-            OpenMesh
-            SOURCE_DIR ${WALBERLA_OPENMESH_SOURCE_DIR}
-            EXCLUDE_FROM_ALL SYSTEM
-        )
-    else()
-        message (STATUS "Fetching OpenMesh from GitLab")
-        FetchContent_Declare (
-            OpenMesh
-            GIT_REPOSITORY https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh.git
-            GIT_TAG OpenMesh-11.0
-            EXCLUDE_FROM_ALL SYSTEM
-        )
+        message (DEPRECATION "WALBERLA_OPENMESH_SOURCE_DIR is deprecated, use FETCHCONTENT_SOURCE_DIR_OPENMESH instead.")
+        set (FETCHCONTENT_SOURCE_DIR_OPENMESH ${WALBERLA_OPENMESH_SOURCE_DIR})
     endif()
+
+    # An installed OpenMesh is preferred; it is only cloned from GitLab if find_package fails.
+    # OpenMesh installs a plain target export without a version file, hence no version is requested here.
+    FetchContent_Declare (
+        OpenMesh
+        GIT_REPOSITORY https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh.git
+        GIT_TAG OpenMesh-11.0
+        EXCLUDE_FROM_ALL SYSTEM
+        FIND_PACKAGE_ARGS CONFIG
+    )
 
     set (CMAKE_SUPPRESS_DEVELOPER_WARNINGS
          1
@@ -600,8 +611,36 @@ if(WALBERLA_BUILD_WITH_OPENMESH)
          0
          CACHE INTERNAL "Suppress dev warnings"
     )
-    target_compile_options (OpenMeshCore PRIVATE -w)
-    target_compile_options (OpenMeshTools PRIVATE -w)
+
+    if(NOT openmesh_SOURCE_DIR)
+        # The installed package does not define the variables the OpenMesh source build exports to its parent scope
+        message (STATUS "Using installed OpenMesh from: ${OpenMesh_DIR}")
+        set (OPENMESH_FOUND TRUE)
+        set (OPENMESH_LIBRARIES OpenMeshCore OpenMeshTools)
+    else()
+        message (STATUS "Using OpenMesh sources from: ${openmesh_SOURCE_DIR}")
+
+        get_property (
+            openmesh_core_targets
+            DIRECTORY "${openmesh_SOURCE_DIR}/src/OpenMesh/Core"
+            PROPERTY BUILDSYSTEM_TARGETS
+        )
+
+        message (STATUS "OpenMesh Core targets: ${openmesh_core_targets}")
+
+        get_property (
+            openmesh_tools_targets
+            DIRECTORY "${openmesh_SOURCE_DIR}/src/OpenMesh/Tools"
+            PROPERTY BUILDSYSTEM_TARGETS
+        )
+
+        message (STATUS "OpenMesh Tools targets: ${openmesh_tools_targets}")
+
+        foreach(target IN LISTS openmesh_tools_targets openmesh_core_targets)
+            target_compile_options (${target} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:--no-warnings>)
+        endforeach()
+    endif()
+
 endif()
 
 ############################################################################################################################
@@ -781,7 +820,7 @@ if(WALBERLA_BUILD_DOC)
 
     # Build documentation using Doxygen (www.doxygen.org)
     ############################################################################################################################
-    find_package (Doxygen)
+    find_package (Doxygen 1.16)
     find_package (HTMLHelp)
 
     if(HTML_HELP_COMPILER EQUAL "")

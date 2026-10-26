@@ -8,8 +8,8 @@ dependencies = [ "numpy>=1.8.0" , "sympy>=1.9,<=1.12.1" ]
 
 [project.urls]
 Homepage = "https://www.walberla.net"
-Repository = "https://i10git.cs.fau.de/walberla/walberla"
-Issues = "https://i10git.cs.fau.de/walberla/walberla/-/issues/"
+Repository = "https://gitos.rrze.fau.de/cs10/walberla/walberla"
+Issues = "https://gitos.rrze.fau.de/cs10/walberla/walberla/-/issues/"
 
 [build-system]
 requires = ["setuptools>=61.0"]

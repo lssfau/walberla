@@ -49,5 +49,5 @@ reference/BoundaryHandling
 :::
 
 
-[pystencils]: https://pycodegen.pages.i10git.cs.fau.de/docs/pystencils/2.0dev/
-[lbmpy]: https://pycodegen.pages.i10git.cs.fau.de/lbmpy/
+[pystencils]: https://cs10.gp.rrze.fau.de/pycodegen/docs/pystencils/2.0dev/
+[lbmpy]: https://cs10.gp.rrze.fau.de/pycodegen/lbmpy/

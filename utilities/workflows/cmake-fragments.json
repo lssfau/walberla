@@ -28,6 +28,7 @@
                 "WALBERLA_BUILD_WITH_FFTW": true,
                 "WALBERLA_BUILD_WITH_OPENMESH": true,
                 "WALBERLA_BUILD_WITH_PYTHON": true,
+                "CMAKE_REQUIRE_FIND_PACKAGE_pybind11": true,
                 "WARNING_ERROR": true,
                 "WALBERLA_LOGLEVEL": "INFO",
                 "MPIEXEC_PREFLAGS": "$env{MPIEXEC_PREFLAGS}",
@@ -112,7 +113,8 @@
                 "WALBERLA_BUILD_WITH_PARMETIS": false,
                 "WALBERLA_BUILD_WITH_FFTW": false,
                 "WALBERLA_BUILD_WITH_OPENMESH": false,
-                "WALBERLA_OPTIMIZE_FOR_LOCALHOST": false
+                "WALBERLA_OPTIMIZE_FOR_LOCALHOST": false,
+                "CMAKE_REQUIRE_FIND_PACKAGE_pybind11": false
             }
         },
         {
