@@ -10,7 +10,9 @@ stages:
   # - Code Quality Preview
   - Test Matrix
   - Documentation
-  - deploy
+  # The documentation is no longer deployed via GitLab pages (artifacts too large).
+  # https://documentation.walberla.net pulls the `documentation` job artifacts from master once a day.
+  # - deploy
   - benchmark
 
 ####################################################################################################
@@ -223,9 +225,13 @@ trigger-test-matrix:
     strategy: depend
 
 ####################################################################################################
-#       Documentation & Pages
+#       Documentation
 ####################################################################################################
 
+# The artifacts of this job on master are downloaded once a day by a cron job on the web server
+# hosting https://documentation.walberla.net. Do not rename the job or change the artifact paths
+# without adapting that script. The latest successful master artifacts are kept beyond `expire_in`
+# by GitLab's "Keep artifacts from most recent successful jobs" project setting.
 documentation:
   image: $CI_CONTAINER_REPOSITORY:i10ci-gcc15-ubuntu24.04-none
   stage: Documentation
@@ -293,22 +299,24 @@ documentation:
 #   script:
 #     - echo "Stopping environment doc/${CI_COMMIT_REF_SLUG}"
 
-pages:
-  image: alpine:latest
-  stage: deploy
-  needs:
-    - "documentation"
-    # - "gcc-15 [cuda-hybrid-coverage]"
-  script:
-    - mv build/documentation/doc/html public
-    # - mv coverage public/coverage
-  artifacts:
-    paths:
-      - public
-  rules:
-    - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  tags:
-    - docker
+# Disabled: GitLab pages deployment failed because the artifacts are too large.
+# https://documentation.walberla.net now pulls the `documentation` job artifacts from master instead.
+# pages:
+#   image: alpine:latest
+#   stage: deploy
+#   needs:
+#     - "documentation"
+#     # - "gcc-15 [cuda-hybrid-coverage]"
+#   script:
+#     - mv build/documentation/doc/html public
+#     # - mv coverage public/coverage
+#   artifacts:
+#     paths:
+#       - public
+#   rules:
+#     - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+#   tags:
+#     - docker
 
 # ###############################################################################
 # ##                                                                           ##

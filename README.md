@@ -8,7 +8,7 @@ near-perfect efficiency.
 
 ## Getting Started with waLBerla
 
-Refer to our [Setup Guide](https://cs10.gp.rrze.fau.de/walberla/walberla/setup-instructions.html) for instructions
+Refer to our [Setup Guide](https://documentation.walberla.net/setup-instructions.html) for instructions
 on setting up and building waLBerla.
 
 ## Documentation and Tutorials
@@ -16,7 +16,7 @@ on setting up and building waLBerla.
 You can find our framework documentation, guides, tutorials, and examples on the following pages:
 
 - Latest Release: [C++ Framework](http://walberla.net/doxygen/index.html), [Python Interface](http://walberla.net/sphinx/index.html)
-- Current Development Revision: [C++ Framework](cs10.gp.rrze.fau.de/walberla/walberla/)
+- Current Development Revision: [C++ Framework](https://documentation.walberla.net/)
 
 ## Get involved
 
