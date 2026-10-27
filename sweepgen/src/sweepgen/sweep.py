@@ -368,30 +368,9 @@ class Sweep(CustomGenerator):
         symbolic_kernel: SymbolicKernel,
         config: CreateKernelConfig | None = None,
     ):
-        if config is not None:
-            cfg = config.copy()
-
-            if cfg.get_option("ghost_layers") is not None:
-                raise ValueError(
-                    "Specifying `ghost_layers` in your codegen config is invalid when generating a waLBerla sweep."
-                )
-
-            if (
-                cfg.get_option("iteration_slice") is None
-                and cfg.get_option("index_field") is None
-            ):
-                cfg.ghost_layers = 0
-        else:
-            cfg = CreateKernelConfig(ghost_layers=0)
-
-        manual_grid: bool = cfg.gpu.get_option("manual_launch_grid")
-        if manual_grid:
-            raise ValueError(
-                "Setting `gpu.manual_launch_grid = True` is invalid for waLBerla sweeps."
-            )
-
         self._name = name
-        self._gen_config = cfg
+
+        #   Normalize kernel
 
         self._symbolic_kernel: AssignmentCollection | Flowgraph
         match symbolic_kernel:
@@ -401,6 +380,34 @@ class Sweep(CustomGenerator):
                 self._symbolic_kernel = tie(symbolic_kernel, name=name)
             case _:
                 self._symbolic_kernel = AssignmentCollection(symbolic_kernel)  # type: ignore
+
+        #   Prepare codegen config
+        if isinstance(self._symbolic_kernel, AssignmentCollection):
+            if config is not None:
+                cfg = config.copy()
+
+                if cfg.get_option("ghost_layers") is not None:
+                    raise ValueError(
+                        "Specifying `ghost_layers` in your codegen config is invalid when generating a waLBerla sweep."
+                    )
+
+                if (
+                    cfg.get_option("iteration_slice") is None
+                    and cfg.get_option("index_field") is None
+                ):
+                    cfg.ghost_layers = 0
+            else:
+                cfg = CreateKernelConfig(ghost_layers=0)
+        else:
+            cfg = CreateKernelConfig()
+
+        manual_grid: bool = cfg.gpu.get_option("manual_launch_grid")
+        if manual_grid:
+            raise ValueError(
+                "Setting `gpu.manual_launch_grid = True` is invalid for waLBerla sweeps."
+            )
+
+        self._gen_config = cfg
 
         #   Set only later once the full codegen config is known
         self._glfield_type: type[GpuFieldPtr] | type[GhostLayerFieldPtr]

@@ -5,9 +5,9 @@ authors = [
     {name = "Frederik Hennig", email = "frederik.hennig@fau.de"},
 ]
 dependencies = [
-    "pystencils~=2.0",
-    "pystencilssfg~=0.2",
-    "lbmpy~=2.0",
+    "pystencils==2.1",
+    "pystencilssfg==0.3",
+    "lbmpy==2.1.1",
     "py-cpuinfo>=9.0"
 ]
 requires-python = ">=3.12"
