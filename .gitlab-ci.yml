@@ -296,10 +296,12 @@ documentation:
 pages:
   image: alpine:latest
   stage: deploy
-  needs: ["documentation", "gcc-15 [cuda-hybrid-coverage]"]
+  needs:
+    - "documentation"
+    # - "gcc-15 [cuda-hybrid-coverage]"
   script:
     - mv build/documentation/doc/html public
-    - mv coverage public/coverage
+    # - mv coverage public/coverage
   artifacts:
     paths:
       - public
