@@ -1,5 +1,21 @@
 # Changelog
 
+## [7.4] - 2026-10-27
+
+### Infrastructure
+
+ - The main waLBerla repository has moved to https://gitos.rrze.fau.de/cs10/walberla/walberla. Most weblinks were updated accordingly
+
+### CMake
+
+ - Minimum CMake version raised to 3.28
+
+### Code Generation
+
+ - Minimum required Python version raised to 3.12
+ - Raise pystencils & lbmpy versions to 2.1
+ - Add support for `pystencils.grids.TensorField` and features from `pystencils.flow` to SweepGen (!851, !859)
+
 ## [7.3] - 2026-07-21
 
 ### CMake & C++

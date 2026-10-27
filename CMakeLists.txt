@@ -28,7 +28,7 @@ set (CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${walberla_SOURCE_DIR}/cmake ${walbe
 
 include (waLBerlaFunctions)
 
-set_version (7 3)
+set_version (7 4)
 
 # Minimum Python version for the Python coupling and the code generation
 set (WALBERLA_PYTHON_MIN_VERSION 3.12)
