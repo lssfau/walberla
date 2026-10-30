@@ -152,6 +152,13 @@ Maintainers should do their best to check and enforce this.
 
 ## Automatic Code Formatter {#automatic-formatting}
 
+> [!tip]
+> The recommended formatters listed in `utilities/developer-tools/requirements.txt`:
+>
+> ```bash
+> pip install -r utilities/developer-tools/requirements.txt
+> ```
+
 ### CMake {#formatting-cmake-format}
 
 > [!caution] **If you touch a CMake file, format it.**

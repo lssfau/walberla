@@ -5,7 +5,6 @@
 pystencils == 2.1
 
 #   lbmpy
-# git+https://i10git.cs.fau.de/pycodegen/lbmpy.git@v2.0
 lbmpy == 2.1.1
 
 #   pystencils-sfg

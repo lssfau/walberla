@@ -23,17 +23,19 @@ class Reference:
         self._section_name: str = section_name
 
 
-def reference_representer(dumper: yaml.SafeDumper, reference: Reference) -> yaml.nodes.SequenceNode:
+def reference_representer(
+    dumper: yaml.SafeDumper, reference: Reference
+) -> yaml.nodes.SequenceNode:
     """Represent an empty GitLab CI YAML reference Tag."""
-    return dumper.represent_sequence("!reference", [reference._job_name, reference._section_name], flow_style=True)
+    return dumper.represent_sequence(
+        "!reference", [reference._job_name, reference._section_name], flow_style=True
+    )
 
 
 def get_dumper() -> yaml.SafeDumper:
     """Get a YAML SafeDumper with custom representers registered."""
     safe_dumper = yaml.SafeDumper
-    safe_dumper.default_flow_style = (
-        True  # Enable default flow style (inline) representation for collected representers
-    )
+    safe_dumper.default_flow_style = True  # Enable default flow style (inline) representation for collected representers
     safe_dumper.add_representer(Reference, reference_representer)
     return safe_dumper
 
@@ -66,7 +68,9 @@ class CMakePresets:
             targets = []
 
         self.configurePresets.append(cpreset)
-        self.buildPresets.append(BuildPreset.for_configure_preset(cpreset, targets=targets))
+        self.buildPresets.append(
+            BuildPreset.for_configure_preset(cpreset, targets=targets)
+        )
         self.testPresets.append(TestPreset.for_configure_preset(cpreset))
         self.workflowPresets.append(WorkflowPreset.for_configure_preset(cpreset))
 
@@ -121,7 +125,9 @@ class TestPreset:
 
     @staticmethod
     def for_configure_preset(preset: ConfigurePreset, **kwargs):
-        return TestPreset(preset.name, preset.name, inherits=[".ci-test-base"], **kwargs)
+        return TestPreset(
+            preset.name, preset.name, inherits=[".ci-test-base"], **kwargs
+        )
 
 
 @dataclass
@@ -133,7 +139,10 @@ class WorkflowPreset:
     def for_configure_preset(preset: ConfigurePreset):
         return WorkflowPreset(
             preset.name,
-            [{"type": ptype, "name": preset.name} for ptype in ("configure", "build", "test")],
+            [
+                {"type": ptype, "name": preset.name}
+                for ptype in ("configure", "build", "test")
+            ],
         )
 
 
@@ -141,7 +150,9 @@ class WorkflowPreset:
 class CompilerSpec:
     id: str  # Used for the job name and the CI image tag, e.g. "clang19"
     family: str  # Compiler family the job adjustments are matched against, e.g. "clang", "gcc", "icx", "AppleClang"
-    version: int | None  # Major version, or None if not applicable (e.g. the bootstrap compiler)
+    version: (
+        int | None
+    )  # Major version, or None if not applicable (e.g. the bootstrap compiler)
     cc: str
     cxx: str
 
@@ -194,12 +205,18 @@ class CiConfig:
                 spec.image = None
             case "clang", _:
                 # The clang from spack cannot fine omp without the patch.
-                spec.before_script.append(Reference(".clang-library-path-patch", "before_script"))
+                spec.before_script.append(
+                    Reference(".clang-library-path-patch", "before_script")
+                )
                 # Since `extends` is overriding lists instead of merging them, we need to re-append the right before_script.
                 if "cuda" in preset.name:
-                    spec.before_script.append(Reference(".testsuite-base-linux-cuda", "before_script"))
+                    spec.before_script.append(
+                        Reference(".testsuite-base-linux-cuda", "before_script")
+                    )
                 else:
-                    spec.before_script.append(Reference(".testsuite-common", "before_script"))
+                    spec.before_script.append(
+                        Reference(".testsuite-common", "before_script")
+                    )
             case "gcc", int(version) if version < 13 and "cuda" in preset.name:
                 # There are problems with older GCC versions as CUDA host compiler,
                 # so we set the CUDAHOSTCXX images base compiler wich currently is g++-13.
@@ -221,7 +238,9 @@ class CiConfig:
         obj = obj | {
             name: asdict(
                 spec,
-                dict_factory=lambda d: {k: v for (k, v) in d if v},  # Remove None or empty lists items
+                dict_factory=lambda d: {
+                    k: v for (k, v) in d if v
+                },  # Remove None or empty lists items
             )
             for name, spec in self.jobspecs.items()
         }
@@ -235,7 +254,9 @@ class CiConfig:
 
 
 MATRIX_CONFIGURE_PRESETS = [
-    ConfigurePreset.from_fragments("cuda", "hybrid", "debugOptimized", "singlePrecision"),
+    ConfigurePreset.from_fragments(
+        "cuda", "hybrid", "debugOptimized", "singlePrecision"
+    ),
     ConfigurePreset.from_fragments("cuda", "hybrid", "make"),
     ConfigurePreset.from_fragments("cpuonly", "mpionly", "debugOptimized"),
     ConfigurePreset.from_fragments("cpuonly", "hybrid", "singlePrecision", "make"),
@@ -262,7 +283,10 @@ CI_MATRIX = {
     "clang21": ["cpuonly-omponly-debugOptimized"],
     "icx2024": ["cpuonly-omponly-singlePrecision-make"],
     "icx2025": ["cuda-hybrid-make", "cpuonly-mpionly-debugOptimized"],
-    "gccbootstrap": ["cpuonly-hybrid-singlePrecision-make", "cpuonly-omponly-debugOptimized"],
+    "gccbootstrap": [
+        "cpuonly-hybrid-singlePrecision-make",
+        "cpuonly-omponly-debugOptimized",
+    ],
     "gcc14": ["cpuonly-mpionly-debugOptimized"],
 }
 # Cases that are currently tested before merging to master:
@@ -277,7 +301,9 @@ def get_cmake_presets() -> CMakePresets:
 
     #   GCC + Coverage Testsuite preset chain
     presets.add_preset_chain(
-        ConfigurePreset.from_fragments("hybrid", "cuda", "gcov", name=".ci-testsuite-gcc-coverage"),
+        ConfigurePreset.from_fragments(
+            "hybrid", "cuda", "gcov", name=".ci-testsuite-gcc-coverage"
+        ),
         targets="waLBerlaTestsuite",
     )
 
@@ -360,7 +386,9 @@ def generate_ci_test_matrix(args):
             preset_ids = [preset_ids]
 
         for preset_id in preset_ids:
-            preset = next(filter(lambda p: p.name == f".ci-{preset_id}", MATRIX_CONFIGURE_PRESETS))
+            preset = next(
+                filter(lambda p: p.name == f".ci-{preset_id}", MATRIX_CONFIGURE_PRESETS)
+            )
             ci_config.add_job_for_preset(preset, compiler)
 
     config_filepath = Path(args.output_file).resolve()
@@ -395,4 +423,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

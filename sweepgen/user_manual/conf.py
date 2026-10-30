@@ -61,10 +61,7 @@ intersphinx_mapping = {
 WALBERLA_DOXYGEN_HTTP_ROOT = os.environ.get("WALBERLA_DOXYGEN_HTTP_ROOT", "")
 
 extlinks = {
-    "walberla-example-app": (
-        f"{WALBERLA_DOXYGEN_HTTP_ROOT}/example-%s.html",
-        "%s"
-    )
+    "walberla-example-app": (f"{WALBERLA_DOXYGEN_HTTP_ROOT}/example-%s.html", "%s")
 }
 
 # -- Options for HTML output -------------------------------------------------

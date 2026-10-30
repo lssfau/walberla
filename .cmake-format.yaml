@@ -11,6 +11,7 @@ parse:
         SOURCE_DIR: 1
         URL: 1
         DOWNLOAD_EXTRACT_TIMESTAMP: 1
+        FIND_PACKAGE_ARGS: "*"
       flags:
         - EXCLUDE_FROM_ALL
         - SYSTEM
@@ -123,12 +124,12 @@ format:
     - If the statement spelling length (including space and
     - parenthesis) is smaller than this amount, then force reject
     - nested layouts.
-  min_prefix_chars: 10
+  min_prefix_chars: 0
   _help_max_prefix_chars:
     - If the statement spelling length (including space and
     - parenthesis) is larger than the tab width by more than this
     - amount, then force reject un-nested layouts.
-  max_prefix_chars: 40
+  max_prefix_chars: 0
   _help_max_lines_hwrap:
     - If a candidate layout is wrapped horizontally but it exceeds
     - this many lines, then reject the layout.

@@ -2,4 +2,4 @@ cmakelang[YAML]
 clang-format
 black
 jsonschema
-pre-commit
+#pre-commit
