@@ -107,26 +107,29 @@ option ( WALBERLA_BUILD_WITH_HALF_PRECISION_SUPPORT "Experimental half precision
 # cmake-format: on
 
 # Installation Directory
-set (CMAKE_INSTALL_PREFIX
-     /usr/local/waLBerla
-     CACHE STRING "The default installation directory."
+set (
+    CMAKE_INSTALL_PREFIX
+    /usr/local/waLBerla
+    CACHE STRING "The default installation directory."
 )
 
 # Default build type
 if(NOT CMAKE_BUILD_TYPE)
-    set (CMAKE_BUILD_TYPE
-         Release
-         CACHE STRING "Build Types: Debug Release DebugOptimized RelWithDebInfo MinSizeRel." FORCE
+    set (
+        CMAKE_BUILD_TYPE
+        Release
+        CACHE STRING "Build Types: Debug Release DebugOptimized RelWithDebInfo MinSizeRel." FORCE
     )
 endif()
 set_property (
     CACHE CMAKE_BUILD_TYPE
-    PROPERTY STRINGS
-             Debug
-             Release
-             DebugOptimized
-             RelWithDebInfo
-             MinSizeRel
+    PROPERTY
+        STRINGS
+        Debug
+        Release
+        DebugOptimized
+        RelWithDebInfo
+        MinSizeRel
 )
 set (CMAKE_TRY_COMPILE_CONFIGURATION ${CMAKE_BUILD_TYPE})
 
@@ -150,9 +153,10 @@ option ( WALBERLA_SANITIZE_UNDEFINED  "Enables undefined behavior sanitizer in g
 # Here the src/ folder is added to this list, where all modules are located
 list (APPEND WALBERLA_MODULE_DIRS "${walberla_SOURCE_DIR}/src" "${walberla_SOURCE_DIR}/tests")
 list (REMOVE_DUPLICATES WALBERLA_MODULE_DIRS)
-set (WALBERLA_MODULE_DIRS
-     ${WALBERLA_MODULE_DIRS}
-     CACHE INTERNAL "All folders that contain modules or tests"
+set (
+    WALBERLA_MODULE_DIRS
+    ${WALBERLA_MODULE_DIRS}
+    CACHE INTERNAL "All folders that contain modules or tests"
 )
 
 # target_link_libraries needs to called with keywords everywhere if it is called with keywords once
@@ -229,11 +233,12 @@ else()
 endif()
 mark_as_advanced (WALBERLA_CXX_COMPILER_IS_IBM)
 
-if(CMAKE_CXX_COMPILER MATCHES "clang"
-   OR CMAKE_CXX_COMPILER_ARG1 MATCHES "clang"
-   OR CMAKE_CXX_COMPILER MATCHES "hipcc"
-   OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang"
-   OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang"
+if(
+    CMAKE_CXX_COMPILER MATCHES "clang"
+    OR CMAKE_CXX_COMPILER_ARG1 MATCHES "clang"
+    OR CMAKE_CXX_COMPILER MATCHES "hipcc"
+    OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang"
+    OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang"
 )
     option (WALBERLA_CXX_COMPILER_IS_CLANG "Use clang compiler" ON)
     include (Clang)
@@ -296,25 +301,30 @@ set( CMAKE_MODULE_LINKER_FLAGS_DEBUGOPTIMIZED ${CMAKE_MODULE_LINKER_FLAGS_DEBUG}
 
 set_property (GLOBAL PROPERTY DEBUG_CONFIGURATIONS Debug DebugOptimized)
 
-set (CMAKE_C_FLAGS_DEBUGOPTIMIZED
-     ${CMAKE_C_FLAGS_DEBUGOPTIMIZED}
-     CACHE STRING "Flags used by the compiler during DebugOptimized builds"
+set (
+    CMAKE_C_FLAGS_DEBUGOPTIMIZED
+    ${CMAKE_C_FLAGS_DEBUGOPTIMIZED}
+    CACHE STRING "Flags used by the compiler during DebugOptimized builds"
 )
-set (CMAKE_CXX_FLAGS_DEBUGOPTIMIZED
-     ${CMAKE_CXX_FLAGS_DEBUGOPTIMIZED}
-     CACHE STRING "Flags used by the compiler during DebugOptimized builds"
+set (
+    CMAKE_CXX_FLAGS_DEBUGOPTIMIZED
+    ${CMAKE_CXX_FLAGS_DEBUGOPTIMIZED}
+    CACHE STRING "Flags used by the compiler during DebugOptimized builds"
 )
-set (CMAKE_EXE_LINKER_FLAGS_DEBUGOPTIMIZED
-     ${CMAKE_EXE_LINKER_FLAGS_DEBUGOPTIMIZED}
-     CACHE STRING "Flags used by the linker for executables during DebugOptimized builds"
+set (
+    CMAKE_EXE_LINKER_FLAGS_DEBUGOPTIMIZED
+    ${CMAKE_EXE_LINKER_FLAGS_DEBUGOPTIMIZED}
+    CACHE STRING "Flags used by the linker for executables during DebugOptimized builds"
 )
-set (CMAKE_SHARED_LINKER_FLAGS_DEBUGOPTIMIZED
-     ${CMAKE_SHARED_LINKER_FLAGS_DEBUGOPTIMIZED}
-     CACHE STRING "Flags used by the linker for shared libraries during DebugOptimized builds"
+set (
+    CMAKE_SHARED_LINKER_FLAGS_DEBUGOPTIMIZED
+    ${CMAKE_SHARED_LINKER_FLAGS_DEBUGOPTIMIZED}
+    CACHE STRING "Flags used by the linker for shared libraries during DebugOptimized builds"
 )
-set (CMAKE_MODULE_LINKER_FLAGS_DEBUGOPTIMIZED
-     ${CMAKE_MODULE_LINKER_FLAGS_DEBUGOPTIMIZED}
-     CACHE STRING "Flags used by the linker for loadable modules during DebugOptimized builds"
+set (
+    CMAKE_MODULE_LINKER_FLAGS_DEBUGOPTIMIZED
+    ${CMAKE_MODULE_LINKER_FLAGS_DEBUGOPTIMIZED}
+    CACHE STRING "Flags used by the linker for loadable modules during DebugOptimized builds"
 )
 
 mark_as_advanced (
@@ -329,9 +339,10 @@ mark_as_advanced (
 if(CMAKE_CONFIGURATION_TYPES)
     list (APPEND CMAKE_CONFIGURATION_TYPES DebugOptimized)
     list (REMOVE_DUPLICATES CMAKE_CONFIGURATION_TYPES)
-    set (CMAKE_CONFIGURATION_TYPES
-         "${CMAKE_CONFIGURATION_TYPES}"
-         CACHE STRING "Semicolon separated list of supported types
+    set (
+        CMAKE_CONFIGURATION_TYPES
+        "${CMAKE_CONFIGURATION_TYPES}"
+        CACHE STRING "Semicolon separated list of supported types
                       [Debug|Release|MinSizeRel|RelWithDebInfo|ReleaseNoOutfiles|DebugOptimized]" FORCE
     )
 endif()
@@ -390,13 +401,15 @@ if(WALBERLA_BUILD_WITH_CODEGEN)
         OUTPUT_VARIABLE LBMPY_VERSION
     )
     if(NOT LBMPY_FOUND EQUAL 0)
-        message (FATAL_ERROR "WALBERLA_BUILD_WITH_CODEGEN activated but pystencils or lbmpy package not found.
+        message (
+            FATAL_ERROR "WALBERLA_BUILD_WITH_CODEGEN activated but pystencils or lbmpy package not found.
                             Please install lbmpy e.g.: 'pip3 install lbmpy'"
         )
     elseif(LBMPY_VERSION VERSION_LESS LBMPY_MIN_VERSION)
         string (STRIP ${LBMPY_VERSION} LBMPY_VERSION_STRIP)
-        message (WARNING "lbmpy version ${LBMPY_VERSION_STRIP} was found.\n"
-                         "We recommend to use at least version ${LBMPY_MIN_VERSION}."
+        message (
+            WARNING "lbmpy version ${LBMPY_VERSION_STRIP} was found.\n"
+                    "We recommend to use at least version ${LBMPY_MIN_VERSION}."
         )
     endif()
     execute_process (
@@ -408,7 +421,8 @@ if(WALBERLA_BUILD_WITH_CODEGEN)
 
     execute_process (COMMAND ${Python_EXECUTABLE} -c "import jinja2" RESULT_VARIABLE JINJA2_FOUND)
     if(NOT JINJA2_FOUND EQUAL 0)
-        message (FATAL_ERROR "WALBERLA_BUILD_WITH_CODEGEN activated and jinja2 package not found.
+        message (
+            FATAL_ERROR "WALBERLA_BUILD_WITH_CODEGEN activated and jinja2 package not found.
        Please install jinja2 e.g.: 'pip3 install jinja2'"
         )
     endif()
@@ -426,7 +440,9 @@ if(WALBERLA_BUILD_WITH_PYTHON)
 
     # Deprecated alias for the built-in FetchContent override FETCHCONTENT_SOURCE_DIR_PYBIND11
     if(DEFINED WALBERLA_PYBIND11_SOURCE_DIR)
-        message (DEPRECATION "WALBERLA_PYBIND11_SOURCE_DIR is deprecated, use FETCHCONTENT_SOURCE_DIR_PYBIND11 instead.")
+        message (
+            DEPRECATION "WALBERLA_PYBIND11_SOURCE_DIR is deprecated, use FETCHCONTENT_SOURCE_DIR_PYBIND11 instead."
+        )
         set (FETCHCONTENT_SOURCE_DIR_PYBIND11 ${WALBERLA_PYBIND11_SOURCE_DIR})
     endif()
 
@@ -513,9 +529,10 @@ if(NOT DEFINED CACHE{WALBERLA_MPIEXEC_PREFLAGS})
     if(mpi_version_result EQUAL 0 AND mpi_version_output MATCHES "\\(Open(RTE| MPI)\\) ([3-9]\\.|1[0-9])")
         list (APPEND _INIT_WALBERLA_MPIEXEC_PREFLAGS "-oversubscribe")
     endif()
-    set (WALBERLA_MPIEXEC_PREFLAGS
-         "${_INIT_WALBERLA_MPIEXEC_PREFLAGS}"
-         CACHE STRING ""
+    set (
+        WALBERLA_MPIEXEC_PREFLAGS
+        "${_INIT_WALBERLA_MPIEXEC_PREFLAGS}"
+        CACHE STRING ""
     )
 endif()
 ############################################################################################################################
@@ -528,9 +545,10 @@ endif()
 
 if(WALBERLA_BUILD_WITH_METIS OR WALBERLA_BUILD_WITH_PARMETIS)
     # metis is required for parmetis
-    set (WALBERLA_BUILD_WITH_METIS
-         TRUE
-         CACHE BOOL "" FORCE
+    set (
+        WALBERLA_BUILD_WITH_METIS
+        TRUE
+        CACHE BOOL "" FORCE
     )
     find_package (Metis REQUIRED)
     include_directories (${METIS_INCLUDE_DIRS})
@@ -559,9 +577,10 @@ if(WALBERLA_BUILD_WITH_FFTW)
         find_package (FFTW3)
         set (FFT_REQUIRED_LIBRARIES pfft fftw3_mpi fftw3)
         if(PFFT_FOUND AND FFTW3_MPI_FOUND)
-            set (WALBERLA_BUILD_WITH_FFT
-                 TRUE
-                 CACHE INTERNAL "Build with FFT"
+            set (
+                WALBERLA_BUILD_WITH_FFT
+                TRUE
+                CACHE INTERNAL "Build with FFT"
             )
             include_directories (SYSTEM ${PFFT_INCLUDE_DIR} ${FFTW3_MPI_INCLUDE_DIR})
         endif()
@@ -569,9 +588,10 @@ if(WALBERLA_BUILD_WITH_FFTW)
         find_package (FFTW3)
         set (FFT_REQUIRED_LIBRARIES fftw3)
         if(FFTW3_FOUND)
-            set (WALBERLA_BUILD_WITH_FFT
-                 TRUE
-                 CACHE INTERNAL "Build with FFT"
+            set (
+                WALBERLA_BUILD_WITH_FFT
+                TRUE
+                CACHE INTERNAL "Build with FFT"
             )
             include_directories (SYSTEM ${FFTW3_INCLUDE_DIR})
         endif()
@@ -588,7 +608,9 @@ if(WALBERLA_BUILD_WITH_OPENMESH)
 
     # Deprecated alias for the built-in FetchContent override FETCHCONTENT_SOURCE_DIR_OPENMESH
     if(DEFINED WALBERLA_OPENMESH_SOURCE_DIR)
-        message (DEPRECATION "WALBERLA_OPENMESH_SOURCE_DIR is deprecated, use FETCHCONTENT_SOURCE_DIR_OPENMESH instead.")
+        message (
+            DEPRECATION "WALBERLA_OPENMESH_SOURCE_DIR is deprecated, use FETCHCONTENT_SOURCE_DIR_OPENMESH instead."
+        )
         set (FETCHCONTENT_SOURCE_DIR_OPENMESH ${WALBERLA_OPENMESH_SOURCE_DIR})
     endif()
 
@@ -602,14 +624,16 @@ if(WALBERLA_BUILD_WITH_OPENMESH)
         FIND_PACKAGE_ARGS CONFIG
     )
 
-    set (CMAKE_SUPPRESS_DEVELOPER_WARNINGS
-         1
-         CACHE INTERNAL "Suppress dev warnings"
+    set (
+        CMAKE_SUPPRESS_DEVELOPER_WARNINGS
+        1
+        CACHE INTERNAL "Suppress dev warnings"
     )
     FetchContent_MakeAvailable (OpenMesh)
-    set (CMAKE_SUPPRESS_DEVELOPER_WARNINGS
-         0
-         CACHE INTERNAL "Suppress dev warnings"
+    set (
+        CMAKE_SUPPRESS_DEVELOPER_WARNINGS
+        0
+        CACHE INTERNAL "Suppress dev warnings"
     )
 
     if(NOT openmesh_SOURCE_DIR)
@@ -652,9 +676,10 @@ endif()
 option (WALBERLA_THREAD_SAFE_LOGGING "Enables/Disables thread-safe logging" ON)
 
 if(WALBERLA_BUILD_WITH_OPENMP AND NOT OpenMP_FOUND)
-    if(APPLE
-       AND EXISTS /opt/local/lib/libomp
-       AND EXISTS /opt/local/include/libomp
+    if(
+        APPLE
+        AND EXISTS /opt/local/lib/libomp
+        AND EXISTS /opt/local/include/libomp
     ) # find libomp from MacPorts
         set (CMAKE_FRAMEWORK_PATH /opt/local/lib/libomp)
         set (CMAKE_INCLUDE_PATH /opt/local/include/libomp)
@@ -678,7 +703,8 @@ if(WALBERLA_BUILD_WITH_CUDA)
 
     if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
         set (CMAKE_CUDA_ARCHITECTURES OFF)
-        message (WARNING "CMAKE_CUDA_ARCHITECTURES was not set. It is automatically set to: ${CMAKE_CUDA_ARCHITECTURES}"
+        message (
+            WARNING "CMAKE_CUDA_ARCHITECTURES was not set. It is automatically set to: ${CMAKE_CUDA_ARCHITECTURES}"
         )
     endif()
 endif()
@@ -716,14 +742,16 @@ endif()
 ############################################################################################################################
 
 if(WALBERLA_BUILD_WITH_HIP OR WALBERLA_BUILD_WITH_CUDA)
-    set (WALBERLA_BUILD_WITH_GPU_SUPPORT
-         TRUE
-         CACHE BOOL ""
+    set (
+        WALBERLA_BUILD_WITH_GPU_SUPPORT
+        TRUE
+        CACHE BOOL ""
     )
 else()
-    set (WALBERLA_BUILD_WITH_GPU_SUPPORT
-         FALSE
-         CACHE BOOL ""
+    set (
+        WALBERLA_BUILD_WITH_GPU_SUPPORT
+        FALSE
+        CACHE BOOL ""
     )
 endif()
 mark_as_advanced (WALBERLA_BUILD_WITH_GPU_SUPPORT)
@@ -744,9 +772,10 @@ if(WALBERLA_BUILD_WITH_LIKWID_MARKERS AND NOT LIKWID_FOUND)
         add_definitions ("-DLIKWID_PERFMON")
     else()
         message (WARNING "likwid marker library not found. Set environment variable LIKWID_ROOT")
-        set (WALBERLA_BUILD_WITH_LIKWID_MARKERS
-             OFF
-             CACHE BOOL "Compile in markers for likwid-perfctr" FORCE
+        set (
+            WALBERLA_BUILD_WITH_LIKWID_MARKERS
+            OFF
+            CACHE BOOL "Compile in markers for likwid-perfctr" FORCE
         )
     endif()
 endif()
@@ -804,8 +833,9 @@ if(WALBERLA_BUILD_WITH_HALF_PRECISION_SUPPORT)
     )
     ## message( STATUS ${TRY_COMPILE_OUTPUT} )
     if(NOT WALBERLA_SUPPORT_HALF_PRECISION)
-        message (FATAL_ERROR
-                     "Compiler: ${CMAKE_CXX_COMPILER} Version: ${CMAKE_CXX_COMPILER_VERSION} does not support half precision"
+        message (
+            FATAL_ERROR
+                "Compiler: ${CMAKE_CXX_COMPILER} Version: ${CMAKE_CXX_COMPILER_VERSION} does not support half precision"
         )
     endif()
 

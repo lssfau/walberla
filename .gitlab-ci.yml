@@ -7,7 +7,6 @@ variables:
 stages:
   - Testsuite
   - Code Quality
-  # - Code Quality Preview
   - Test Matrix
   - Documentation
   # The documentation is no longer deployed via GitLab pages (artifacts too large).
@@ -95,68 +94,36 @@ clang-tidy [llvm22-cuda-hybrid-debug]:
     - cd build/${cmakePresetName}
     - cmake --build . --target codegen
     - python3 utilities/clang-tidy/analyze.py -p utilities/clang-tidy/analyze.yml -r ../.. -c compile_commands.json -o clang-tidy-output --html
-    # Save the current Job ID to a file so the next job can use it
-    - echo "BUILD_JOB_ID=$CI_JOB_ID" >> $CI_PROJECT_DIR/build.env
   after_script:
     - echo -e "[After build] Collect clang-tidy output."
     - mv $CI_PROJECT_DIR/build/${cmakePresetName}/clang-tidy-output $CI_PROJECT_DIR/clang-tidy-output
     - cd $CI_PROJECT_DIR/clang-tidy-output
     - tree -H . > index.html
+    # GitLab renders HTML artifacts on the pages domain. The URL is passed to `environment:url` via dotenv.
+    - echo "PREVIEW_URL=https://${CI_PROJECT_ROOT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_PATH#*/}/-/jobs/${CI_JOB_ID}/artifacts/clang-tidy-output/index.html" > $CI_PROJECT_DIR/preview.env
+    - cat $CI_PROJECT_DIR/preview.env
     - !reference [.debugging, after_script]
   variables:
     cmakePresetName: .ci-clang-tidy
     CC: "clang"
     CXX: "clang++"
     WALBERLA_CI_CUDA_ARCHITECTURES: "60"
+  # Shows a link to the rendered report in the merge request widget once this job has finished.
+  environment:
+    name: clang-tidy/$CI_COMMIT_REF_SLUG
+    url: $PREVIEW_URL
+    deployment_tier: development
+    auto_stop_in: 1 week
   artifacts:
-    reports:
-      dotenv: build.env # This makes $BUILD_JOB_ID available in downstream jobs
     when: always
     paths:
-      - clang-tidy-output
+      - clang-tidy-output/
       - debug/
-    expire_in: 2 days
+    reports:
+      dotenv: preview.env
+    expire_in: 1 week
   tags:
     - docker
-
-# TODO adjust the preview
-# clang-tidy:preview:
-#   stage: "Code Quality Preview"
-#   needs:
-#     - job: "clang-tidy [llvm22-cuda-hybrid-debug]"
-#       artifacts: true
-#   variables:
-#     # Constructing the URL using the ID from the build job (exported via dotenv)
-#     REVIEW_URL: "https://cs10.gp.rrze.fau.de/walberla/-/walberla/-/jobs/${CI_JOB_ID}/artifacts/stored-clang-tidy-output/index.html"
-#   environment:
-#     name: clang-tidy/${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}
-#     url: $REVIEW_URL
-#     on_stop: clang-tidy:preview:stop
-#     auto_stop_in: 1 month
-#   rules:
-#     - if: $CI_MERGE_REQUEST_ID
-#       when: always
-#   script:
-#     - echo "Copy clang-tidy output of job ${BUILD_JOB_ID} for longer storage."
-#     - cp -r clang-tidy-output stored-clang-tidy-output
-#     - echo "View clang-tidy output at ${REVIEW_URL}"
-#   artifacts:
-#     paths:
-#       - stored-clang-tidy-output
-
-# TODO adjust the preview
-# clang-tidy:preview:stop:
-#   stage: "Code Quality Preview"
-#   dependencies: [] # This job does not need any artifacts from previous jobs, as it is only responsible for stopping the environment.
-#   environment:
-#     name: clang-tidy/${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}
-#     action: stop
-#   rules:
-#     - if: $CI_MERGE_REQUEST_ID
-#       when: manual
-#       allow_failure: true
-#   script:
-#     - echo "Stopping environment clang-tidy/${CI_COMMIT_REF_SLUG}"
 
 python-static-checks:
   image: gitos.rrze.fau.de:4567/cs10/pycodegen/infra/nox:alpine
@@ -248,56 +215,26 @@ documentation:
     - cmake -S . -B build/documentation
     - cd build/documentation
     - cmake --build . --target walberla_doc
-    # Save the current Job ID to a file so the next job can use it
-    - echo "BUILD_JOB_ID=$CI_JOB_ID" >> $CI_PROJECT_DIR/build.env
+  after_script:
+    # GitLab renders HTML artifacts on the pages domain. The URL is passed to `environment:url` via dotenv.
+    - echo "PREVIEW_URL=https://${CI_PROJECT_ROOT_NAMESPACE}.${CI_PAGES_DOMAIN}/-/${CI_PROJECT_PATH#*/}/-/jobs/${CI_JOB_ID}/artifacts/build/documentation/doc/html/index.html" > $CI_PROJECT_DIR/preview.env
+    - cat $CI_PROJECT_DIR/preview.env
   tags:
     - docker
+  # Shows a link to the rendered documentation in the merge request widget once this job has finished.
+  environment:
+    name: documentation/$CI_COMMIT_REF_SLUG
+    url: $PREVIEW_URL
+    deployment_tier: development
+    auto_stop_in: 1 week
   artifacts:
-    reports:
-      dotenv: build.env # This makes $BUILD_JOB_ID available in downstream jobs
     paths:
-      - build/documentation/doc
+      - build/documentation/doc/
       - build/documentation/DoxygenWarnings.txt
-    expire_in: 2 days
+    reports:
+      dotenv: preview.env
+    expire_in: 1 week
     when: always
-
-# TODO adjust the preview
-# documentation:preview:
-#   stage: Documentation
-#   needs:
-#     - job: documentation
-#       artifacts: true
-#   variables:
-#     # Constructing the URL using the ID from the build job (exported via dotenv)
-#     REVIEW_URL: "https://cs10.gp.rrze.fau.de/walberla/-/walberla/-/jobs/${CI_JOB_ID}/artifacts/stored-html/index.html"
-#   environment:
-#     name: doc/${CI_COMMIT_REF_SLUG}
-#     url: $REVIEW_URL
-#     on_stop: documentation:preview:stop
-#     auto_stop_in: 1 month
-#   rules:
-#     - if: $CI_MERGE_REQUEST_ID
-#   script:
-#     - echo "Copy documentation output of job ${BUILD_JOB_ID} for longer storage."
-#     - cp -r build/documentation/doc/html stored-html
-#     - echo "View documentation at ${REVIEW_URL}"
-#   artifacts:
-#     paths:
-#       - stored-html
-
-# TODO adjust the preview
-# documentation:preview:stop:
-#   stage: Documentation
-#   dependencies: [] # This job does not need any artifacts from previous jobs, as it is only responsible for stopping the environment.
-#   environment:
-#     name: doc/${CI_COMMIT_REF_SLUG}
-#     action: stop
-#   rules:
-#     - if: $CI_MERGE_REQUEST_ID
-#       when: manual
-#       allow_failure: true
-#   script:
-#     - echo "Stopping environment doc/${CI_COMMIT_REF_SLUG}"
 
 # Disabled: GitLab pages deployment failed because the artifacts are too large.
 # https://documentation.walberla.net now pulls the `documentation` job artifacts from master instead.
