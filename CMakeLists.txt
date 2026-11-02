@@ -33,6 +33,12 @@ set_version (7 4)
 # Minimum Python version for the Python coupling and the code generation
 set (WALBERLA_PYTHON_MIN_VERSION 3.12)
 
+# Minimum versions of the parallelization and GPU dependencies (major.minor, as tested in the CI images).
+# MPI refer to the implemented standard / specification version, not to a library release.
+set (WALBERLA_MPI_MIN_VERSION 3.1)
+set (WALBERLA_CUDA_MIN_VERSION 12.8)
+set (WALBERLA_HIP_MIN_VERSION 6.1)
+
 include (CMakeParseArguments)
 
 # Enable CTest
@@ -508,7 +514,7 @@ endif()
 ############################################################################################################################
 
 if(WALBERLA_BUILD_WITH_MPI AND NOT WALBERLA_CXX_COMPILER_IS_MPI_WRAPPER)
-    find_package (MPI REQUIRED)
+    find_package (MPI ${WALBERLA_MPI_MIN_VERSION} REQUIRED)
     add_flag (CMAKE_CXX_FLAGS "${MPI_CXX_COMPILE_FLAGS}")
     add_flag (CMAKE_C_FLAGS "${MPI_C_COMPILE_FLAGS}")
 
@@ -699,7 +705,7 @@ if(WALBERLA_BUILD_WITH_CUDA)
     endif()
 
     enable_language (CUDA)
-    find_package (CUDAToolkit REQUIRED)
+    find_package (CUDAToolkit ${WALBERLA_CUDA_MIN_VERSION} REQUIRED)
 
     if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
         set (CMAKE_CUDA_ARCHITECTURES OFF)
@@ -729,7 +735,7 @@ if(WALBERLA_BUILD_WITH_HIP)
     endif()
 
     enable_language (HIP)
-    find_package (hip REQUIRED)
+    find_package (hip ${WALBERLA_HIP_MIN_VERSION} REQUIRED)
 
     # since waLBerla also supports CUDA we only use HIP on an AMD platform
     add_compile_definitions (__HIP_PLATFORM_AMD__)

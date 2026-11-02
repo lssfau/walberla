@@ -20,10 +20,11 @@ To develop waLBerla, you will need at least the following software installed on 
 - An up-to-date C++ compiler
 - `cmake` \walberlaCMakeMinVersion or later and `make` or `ninja`: To invoke the build process.
 - `python` \walberlaPythonMinVersion or later: To use our supplementary developer tools and codegeneration.
-- Optionally, a MPI library for multi process development.
+- Optionally, an MPI library implementing the MPI standard \walberlaMPIMinVersion or later for multi process development.
+- Optionally, a compiler supporting OpenMP for multi-threaded development.
 - Optionally, for GPU development:
-  - At least CUDA 12.8 for Nvidia GPUs, or
-  - At least ROCm/HIP 6.1 for AMD GPUs.
+  - At least CUDA \walberlaCUDAMinVersion for Nvidia GPUs, or
+  - At least ROCm/HIP \walberlaHIPMinVersion for AMD GPUs.
 
 ### Virtual Python Environment
 
