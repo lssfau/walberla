@@ -231,6 +231,9 @@ TAB_SIZE               = 8
 ALIASES                = viewOnGitlab{1}="<a href='https://gitos.rrze.fau.de/cs10/walberla/walberla/-/tree/master/\1' class='viewOnGitlab'> <img src='gitlab-logo-500-rgb.svg' class='inline'/>View on GitLab</a>"
 ALIASES               += walberlaCMakeMinVersion="@CMAKE_MINIMUM_REQUIRED_VERSION@"
 ALIASES               += walberlaPythonMinVersion="@WALBERLA_PYTHON_MIN_VERSION@"
+ALIASES               += walberlaMPIMinVersion="@WALBERLA_MPI_MIN_VERSION@"
+ALIASES               += walberlaCUDAMinVersion="@WALBERLA_CUDA_MIN_VERSION@"
+ALIASES               += walberlaHIPMinVersion="@WALBERLA_HIP_MIN_VERSION@"
 
 # This tag can be used to specify a number of word-keyword mappings (TCL only).
 # A mapping has the form "name=value". For example adding "class=itcl::class"

@@ -10,7 +10,7 @@ To build waLBerla, you are going to need at least:
 
 -  A recent C++20 compiler
 -  CMake >= \walberlaCMakeMinVersion
--  An up-to-date MPI library for shared-memory parallel computing
+-  An MPI library implementing the MPI standard \walberlaMPIMinVersion or later for distributed-memory parallel computing
 
 WaLBerla also has numerous optional dependencies:
 
@@ -384,7 +384,7 @@ The same mechanism works for OpenMesh via `FETCHCONTENT_SOURCE_DIR_OPENMESH`.
 
 ### Prerequisites
 
-For a CUDA support in CMake, installing the NVIDIA GPU drivers and the CUDA Toolkit is required.
+For a CUDA support in CMake, installing the NVIDIA GPU drivers and the CUDA Toolkit (\walberlaCUDAMinVersion or later) is required.
 You can verify your installation by running
 
 ```bash
@@ -458,7 +458,7 @@ cmake \
 
 ### Prerequisites
 
-For a HIP support in CMake, installing the AMDGPU drivers and the ROCm package is required.
+For a HIP support in CMake, installing the AMDGPU drivers and the ROCm package (HIP \walberlaHIPMinVersion or later) is required.
 You can find installation instructions [here](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/quick-start.html).
 You can verify your installation by running
 
