@@ -11,7 +11,12 @@ import yaml
 from pathlib import Path
 from typing import Any
 
-IMAGE_PATTERN = "$CI_CONTAINER_REPOSITORY:i10ci-{compiler_id}-ubuntu24.04-{gpu_id}"
+IMAGE_PATTERN = "$CI_CONTAINER_REPOSITORY:i10ci-{compiler_id}-{setup_id}"
+#   CI image setup `<accelerator>-<os>` per accelerator, see the cs10/ci/images repository.
+SETUP_IDS = {
+    "none": "none-ubuntu24.04",
+    "cuda": "cuda12.9-ubuntu24.04",
+}
 SCRIPT_DIR = Path(__file__).parent
 
 
@@ -86,6 +91,13 @@ class ConfigurePreset:
     displayName: str | None = None
     cacheVariables: dict[str, str] = field(default_factory=dict)
     generator: str = "Ninja"
+
+    def accelerator(self) -> str:
+        """Accelerator selected by the inherited device fragment: "cuda", "hip" or "none"."""
+        for accelerator in ("cuda", "hip"):
+            if f".{accelerator}" in self.inherits:
+                return accelerator
+        return "none"
 
     @staticmethod
     def from_fragments(*frags: str, name: str | None = None, **kwargs):
@@ -179,17 +191,18 @@ class CiConfig:
         preset: ConfigurePreset,
         compiler: CompilerSpec,
     ):
-        def get_accelerator_tag(preset: ConfigurePreset) -> str:
-            if "cuda" in preset.name:
-                return "cuda12.8.1"
-            return "none"
+        accelerator = preset.accelerator()
+        if accelerator not in SETUP_IDS:
+            raise ValueError(
+                f"No CI image setup for accelerator '{accelerator}' (preset {preset.name})"
+            )
 
         spec = CiJobSpec(
             extends=".testsuite-base-linux",
             image=IMAGE_PATTERN.format(
                 compiler_id=compiler.id,
-                gpu_id=get_accelerator_tag(preset),
-            ),  # TODO change here the image pattern once necessary
+                setup_id=SETUP_IDS[accelerator],
+            ),
             variables={
                 "cmakePresetName": preset.name,
                 "CC": compiler.cc,
@@ -209,7 +222,7 @@ class CiConfig:
                     Reference(".clang-library-path-patch", "before_script")
                 )
                 # Since `extends` is overriding lists instead of merging them, we need to re-append the right before_script.
-                if "cuda" in preset.name:
+                if accelerator == "cuda":
                     spec.before_script.append(
                         Reference(".testsuite-base-linux-cuda", "before_script")
                     )
@@ -217,13 +230,8 @@ class CiConfig:
                     spec.before_script.append(
                         Reference(".testsuite-common", "before_script")
                     )
-            case "gcc", int(version) if version < 13 and "cuda" in preset.name:
-                # There are problems with older GCC versions as CUDA host compiler,
-                # so we set the CUDAHOSTCXX images base compiler wich currently is g++-13.
-                # This should be updated if the CUDA host compiler base image is updated.
-                spec.variables["CUDAHOSTCXX"] = "g++-13"
 
-        if "cuda" in preset.name:
+        if accelerator == "cuda":
             spec.extends += "-cuda"
 
         self.jobspecs[f"{compiler.id} [{preset.displayName}]"] = spec
@@ -288,6 +296,7 @@ CI_MATRIX = {
         "cpuonly-omponly-debugOptimized",
     ],
     "gcc14": ["cpuonly-mpionly-debugOptimized"],
+    "gcc15": ["cpuonly-serial-make"],
 }
 # Cases that are currently tested before merging to master:
 # gnu: (cuda: mpi&omp, ninja, Release, fp64); (cpu: mpi&omp, mpi(ON,OFF), omp(ON/OFF), (make/ninja), (Debug/Release))

@@ -455,6 +455,8 @@ if(WALBERLA_BUILD_WITH_PYTHON)
     # An installed pybind11 (e.g. from spack) in version 2.13 or newer is preferred.
     # Only if find_package fails, pybind11 is cloned from GitHub; a clone needs a fixed tag, hence v2.13.6.
     # Local sources (at least v2.13) can be provided via FETCHCONTENT_SOURCE_DIR_PYBIND11.
+    # Set CMAKE_REQUIRE_FIND_PACKAGE_pybind11=ON to make find_package REQUIRED and fail instead of cloning.
+    # The CI does this (.ci-base in utilities/workflows/cmake-fragments.json) to test the pybind11 of its images.
     FetchContent_Declare (
         pybind11
         GIT_REPOSITORY https://github.com/pybind/pybind11.git
@@ -622,6 +624,8 @@ if(WALBERLA_BUILD_WITH_OPENMESH)
 
     # An installed OpenMesh is preferred; it is only cloned from GitLab if find_package fails.
     # OpenMesh installs a plain target export without a version file, hence no version is requested here.
+    # Set CMAKE_REQUIRE_FIND_PACKAGE_OpenMesh=ON to make find_package REQUIRED and fail instead of cloning.
+    # The CI does this (.ci-base in utilities/workflows/cmake-fragments.json) to test the OpenMesh of its images.
     FetchContent_Declare (
         OpenMesh
         GIT_REPOSITORY https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh.git

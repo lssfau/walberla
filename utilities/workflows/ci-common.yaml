@@ -63,7 +63,7 @@ workflow:
       {
         echo -e "[Before build] LD_LIBRARY_PATH is:\n$LD_LIBRARY_PATH"
         ls -l /usr/local/cuda/lib64/libcudart.so || echo "CUDA runtime library not found."
-      } | tee $DEBUG_SYSTEM_FILE
+      } | tee -a $DEBUG_SYSTEM_FILE
     - | # Check software versions
       {
         $CXX --version
@@ -73,7 +73,7 @@ workflow:
         ccache --version
         mpirun --version
         python3 --version
-      } | tee $DEBUG_SYSTEM_FILE
+      } | tee -a $DEBUG_SYSTEM_FILE
 
 
 .testsuite-common:
@@ -135,6 +135,8 @@ workflow:
     - pip install cupy-cuda12x
   variables:
     WALBERLA_CI_CUDA_ARCHITECTURES: "60"
+    # nvcc always uses the image's system g++ as host compiler, independent of the compiler under test.
+    CUDAHOSTCXX: "/usr/bin/g++"
   tags:
     - cudaComputeCapability6.1
     - docker
