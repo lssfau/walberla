@@ -88,7 +88,11 @@ It is automatically generated during each CI run.
 
 ### Docker Images
 
-WaLBerla's CI uses the Docker images from the [ci/images](https://i10git.cs.fau.de/ci/images)
+WaLBerla's CI uses the Docker images from the [cs10/ci/images](https://gitos.rrze.fau.de/cs10/ci/images)
 repository. To recreate the CI build environments locally for debugging,
 you can pull these images and work inside them
-(for the CI commands, see the [container registry](https://i10git.cs.fau.de/ci/images/container_registry)).
+(for the CI commands, see the [container registry](https://gitos.rrze.fau.de/cs10/ci/images/container_registry)).
+
+The images are tagged `i10ci-<compiler>-<accelerator>-<os>`, e.g. `i10ci-clang22-none-ubuntu26.04`
+for CPU-only jobs and `i10ci-gcc15-cuda12.9-ubuntu24.04` for CUDA jobs.
+CUDA jobs use the image's system compiler `/usr/bin/g++` as CUDA host compiler (`CUDAHOSTCXX`).

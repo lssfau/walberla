@@ -19,7 +19,7 @@ stages:
 ####################################################################################################
 
 clang-22 [cpu-hybrid]:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-clang22-ubuntu24.04-none
+  image: $CI_CONTAINER_REPOSITORY:i10ci-clang22-none-ubuntu24.04
   stage: Testsuite
   extends: .testsuite-base-linux
   before_script:
@@ -31,7 +31,7 @@ clang-22 [cpu-hybrid]:
     CXX: clang++
 
 icx-2025 [cpu-hybrid]:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-icx2025-ubuntu24.04-none
+  image: $CI_CONTAINER_REPOSITORY:i10ci-icx2025-none-ubuntu24.04
   stage: Testsuite
   extends: .testsuite-base-linux
   variables:
@@ -40,7 +40,7 @@ icx-2025 [cpu-hybrid]:
     CXX: icpx
 
 gcc-15 [cuda-hybrid-coverage]:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-gcc15-ubuntu24.04-cuda12.8.1
+  image: $CI_CONTAINER_REPOSITORY:i10ci-gcc15-cuda12.9-ubuntu24.04
   stage: Testsuite
   extends: .testsuite-base-linux-cuda
   before_script:
@@ -64,7 +64,6 @@ gcc-15 [cuda-hybrid-coverage]:
     cmakePresetName: .ci-testsuite-gcc-coverage
     CC: gcc
     CXX: g++
-    CUDAHOSTCXX: "g++-13"
   coverage: /^\s*lines:\s*\d+.\d+\%/
   artifacts:
     when: always
@@ -82,7 +81,7 @@ gcc-15 [cuda-hybrid-coverage]:
 ####################################################################################################
 
 clang-tidy [llvm22-cuda-hybrid-debug]:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-clang22-ubuntu24.04-cuda12.8.1
+  image: $CI_CONTAINER_REPOSITORY:i10ci-clang22-cuda12.9-ubuntu24.04
   stage: "Code Quality"
   needs: [] # Allows out of order execution of this job, so that it can run in parallel to the testsuite jobs.
   before_script:
@@ -107,7 +106,9 @@ clang-tidy [llvm22-cuda-hybrid-debug]:
     cmakePresetName: .ci-clang-tidy
     CC: "clang"
     CXX: "clang++"
-    WALBERLA_CI_CUDA_ARCHITECTURES: "60"
+    # Take the CUDA settings from the CUDA testsuite base without extending it.
+    WALBERLA_CI_CUDA_ARCHITECTURES: !reference [.testsuite-base-linux-cuda, variables, WALBERLA_CI_CUDA_ARCHITECTURES]
+    CUDAHOSTCXX: !reference [.testsuite-base-linux-cuda, variables, CUDAHOSTCXX]
   # Shows a link to the rendered report in the merge request widget once this job has finished.
   environment:
     name: clang-tidy/$CI_COMMIT_REF_SLUG
@@ -200,7 +201,7 @@ trigger-test-matrix:
 # without adapting that script. The latest successful master artifacts are kept beyond `expire_in`
 # by GitLab's "Keep artifacts from most recent successful jobs" project setting.
 documentation:
-  image: $CI_CONTAINER_REPOSITORY:i10ci-gcc15-ubuntu24.04-none
+  image: $CI_CONTAINER_REPOSITORY:i10ci-gcc15-none-ubuntu24.04
   stage: Documentation
   needs: [] # Allows out of order execution of this job, so that it can run in parallel to the testsuite jobs.
   variables:
