@@ -21,7 +21,7 @@ def get_directory_filter(include_dirs: list[pathlib.Path]):
         if not src_dir.exists():
             raise ValueError(f"Source directory {src_dir} does not exist")
 
-        absolute_dirs.append(src_dir.absolute())
+        absolute_dirs.append(src_dir.resolve())
 
     def filter(entry: dict):
         fp = pathlib.Path(entry["file"])
@@ -67,7 +67,7 @@ HTML_PRE = "<html><body><pre>\n"
 HTML_POST = "\n</pre></body></html>"
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser("analyze.py")
 
     parser.add_argument(
@@ -146,14 +146,12 @@ def main():
         dest="verbosity",
         default=0,
         type=int,
-        help="Verbosity level"
+        help="Verbosity level",
     )
 
     args = parser.parse_args()
 
     walberla_root = pathlib.Path(args.project_root).resolve()
-    src_dir = walberla_root / "src"
-    tests_dir = walberla_root / "tests"
     apps_dir = walberla_root / "apps"
 
     output_dir = pathlib.Path(args.output_directory)
@@ -238,7 +236,11 @@ def main():
             result = subprocess.run(clang_tidy_args, capture_output=True, text=True)
 
             with errfile.open("w") as efile:
-                err = HTML_PRE + result.stderr + HTML_POST if args.html_output else result.stderr
+                err = (
+                    HTML_PRE + result.stderr + HTML_POST
+                    if args.html_output
+                    else result.stderr
+                )
                 efile.write(err)
 
             with outfile.open("w") as ofile:
@@ -268,35 +270,21 @@ def main():
             print("\n\n", end="")
             return counts.total() == 0
 
-        for module_spec in params.get("modules", []):
+        for module in params.get("modules", []):
             include_paths: list[pathlib.Path] = []
-            module_name: str
+            module_name = module
+            module_base: pathlib.Path = walberla_root / module
             exclude_tests: bool = False
 
-            match module_spec:
-                case str():
-                    module_name = module_spec
-                case dict():
-                    module_name, settings = next(iter(module_spec.items()))
-                    exclude_tests = settings.get("exclude-tests", False)
-                case _:
-                    assert False
-
-            include_paths = []
-
-            module_sources = src_dir / module_name
-
+            module_sources = module_base / "src"
             if module_sources.exists():
                 include_paths.append(module_sources)
-            
-            if not exclude_tests:
-                match module_name.split("/"):
-                    case ["walberla", mod]:
-                        include_paths.append(tests_dir / mod)
-                    case _:
-                        include_paths.append(tests_dir / module_name)
 
-            header_filter = rf".*/(src|include)/{module_name}/.*"
+            if not exclude_tests:
+                module_tests = module_base / "tests"
+                include_paths.append(module_tests)
+
+            header_filter = f"{module_base}/include/.*"
 
             succ = run_clang_tidy(
                 orig_db,

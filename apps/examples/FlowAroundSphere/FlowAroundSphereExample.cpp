@@ -18,17 +18,17 @@
 //
 //======================================================================================================================
 
-#include "core/all.h"
-#include "blockforest/all.h"
-#include "geometry/all.h"
-#include "lbm/lattice_model/CollisionModel.h"
-#include "stencil/all.h"
-#include "field/all.h"
-#include "timeloop/all.h"
+#include "walberla/core/all.h"
+#include "walberla/blockforest/all.h"
+#include "walberla/geometry/all.h"
+#include "walberla/lbm/lattice_model/CollisionModel.h"
+#include "walberla/stencil/all.h"
+#include "walberla/field/all.h"
+#include "walberla/timeloop/all.h"
 
-#include "blockforest/communication/UniformBufferedScheme.h"
-#include "field/communication/StencilRestrictedPackInfo.h"
-#include "domain_decomposition/SharedSweep.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/field/communication/StencilRestrictedPackInfo.h"
+#include "walberla/domain_decomposition/SharedSweep.h"
 
 #include "walberla/v8/HaloExchange.hpp"
 #include "walberla/v8/Memory.hpp"

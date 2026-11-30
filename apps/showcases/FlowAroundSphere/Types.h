@@ -19,8 +19,8 @@
 //======================================================================================================================
 # pragma once
 
-#include "domain_decomposition/BlockDataID.h"
-#include "lbm_generated/field/PdfField.h"
+#include "walberla/domain_decomposition/BlockDataID.h"
+#include "walberla/lbm_generated/field/PdfField.h"
 #include "FlowAroundSphereInfoHeader.h"
 
 using namespace walberla;

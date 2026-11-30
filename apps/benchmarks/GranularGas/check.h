@@ -20,9 +20,9 @@
 
 #include <mesa_pd/data/ParticleStorage.h>
 
-#include <blockforest/BlockForest.h>
-#include <core/grid_generator/SCIterator.h>
-#include <core/logging/Logging.h>
+#include <walberla/blockforest/BlockForest.h>
+#include <walberla/core/grid_generator/SCIterator.h>
+#include <walberla/core/logging/Logging.h>
 
 namespace walberla {
 namespace mesa_pd {

@@ -23,14 +23,14 @@
 #include <string>
 #include <iostream>
 
-#include <blockforest/all.h>
-#include <core/all.h>
-#include <domain_decomposition/all.h>
-#include <field/all.h>
-#include <field/vtk/VTKWriter.h>
-#include <geometry/all.h>
-#include <timeloop/all.h>
-#include <lbm/all.h>
+#include <walberla/blockforest/all.h>
+#include <walberla/core/all.h>
+#include <walberla/domain_decomposition/all.h>
+#include <walberla/field/all.h>
+#include <walberla/field/vtk/VTKWriter.h>
+#include <walberla/geometry/all.h>
+#include <walberla/timeloop/all.h>
+#include <walberla/lbm/all.h>
 
 //    Codegen Includes
 #include "CodegenIncludes.h"

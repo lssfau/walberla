@@ -20,12 +20,12 @@
 //======================================================================================================================
 
 
-#include "core/all.h"
-#include "blockforest/all.h"
-#include "field/all.h"
-#include "geometry/all.h"
-#include "lbm/all.h"
-#include "timeloop/all.h"
+#include "walberla/core/all.h"
+#include "walberla/blockforest/all.h"
+#include "walberla/field/all.h"
+#include "walberla/geometry/all.h"
+#include "walberla/lbm/all.h"
+#include "walberla/timeloop/all.h"
 
 
 

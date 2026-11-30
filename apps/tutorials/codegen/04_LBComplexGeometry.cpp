@@ -21,64 +21,64 @@
 //
 //======================================================================================================================
 
-#include "blockforest/all.h"
+#include "walberla/blockforest/all.h"
 
-#include "core/all.h"
+#include "walberla/core/all.h"
 
-#include "domain_decomposition/all.h"
+#include "walberla/domain_decomposition/all.h"
 
-#include "field/all.h"
+#include "walberla/field/all.h"
 
-#include "geometry/all.h"
-
-#ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
-   #include "gpu/AddGPUFieldToStorage.h"
-   #include "gpu/DeviceSelectMPI.h"
-   #include "gpu/FieldCopy.h"
-   #include "gpu/GPUWrapper.h"
-   #include "gpu/HostFieldAllocator.h"
-   #include "gpu/ParallelStreams.h"
-   #include "gpu/communication/UniformGPUScheme.h"
-   #include "gpu/timeloop/DeviceSweepTimeloop.h"
-   #include "gpu/timing/DeviceTimingPool.h"
-#endif
-
-#include "lbm/all.h"
-
-#include "lbm_generated/field/PdfField.h"
-#include "lbm_generated/field/AddToStorage.h"
-#include "lbm_generated/evaluation/PerformanceEvaluation.h"
-#include "lbm_generated/communication/UniformGeneratedPdfPackInfo.h"
+#include "walberla/geometry/all.h"
 
 #ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
-   #include "lbm_generated/gpu/UniformGeneratedGPUPdfPackInfo.h"
-   #include "lbm_generated/gpu/GPUPdfField.h"
-   #include "lbm_generated/gpu/AddToStorage.h"
+   #include "walberla/gpu/AddGPUFieldToStorage.h"
+   #include "walberla/gpu/DeviceSelectMPI.h"
+   #include "walberla/gpu/FieldCopy.h"
+   #include "walberla/gpu/GPUWrapper.h"
+   #include "walberla/gpu/HostFieldAllocator.h"
+   #include "walberla/gpu/ParallelStreams.h"
+   #include "walberla/gpu/communication/UniformGPUScheme.h"
+   #include "walberla/gpu/timeloop/DeviceSweepTimeloop.h"
+   #include "walberla/gpu/timing/DeviceTimingPool.h"
 #endif
 
-#include "mesh_common/DistanceComputations.h"
-#include "mesh_common/DistanceFunction.h"
-#include "mesh_common/MatrixVectorOperations.h"
-#include "mesh_common/MeshIO.h"
-#include "mesh_common/MeshOperations.h"
-#include "mesh_common/TriangleMeshes.h"
-#include "mesh_common/distance_octree/DistanceOctree.h"
-#include "mesh_common/vtk/CommonDataSources.h"
-#include "mesh_common/vtk/VTKMeshWriter.h"
-#include "mesh/blockforest/BlockForestInitialization.h"
-#include "mesh/boundary/BoundaryInfo.h"
-#include "mesh/boundary/BoundaryLocation.h"
-#include "mesh/boundary/BoundaryLocationFunction.h"
-#include "mesh/boundary/BoundarySetup.h"
-#include "mesh/boundary/BoundaryUIDFaceDataSource.h"
-#include "mesh/boundary/ColorToBoundaryMapper.h"
-#include "mesh_common/MeshBodyWallDistanceCallback.h"
+#include "walberla/lbm/all.h"
 
-#include "python_coupling/CreateConfig.h"
-#include "python_coupling/DictWrapper.h"
-#include "python_coupling/PythonCallback.h"
+#include "walberla/lbm_generated/field/PdfField.h"
+#include "walberla/lbm_generated/field/AddToStorage.h"
+#include "walberla/lbm_generated/evaluation/PerformanceEvaluation.h"
+#include "walberla/lbm_generated/communication/UniformGeneratedPdfPackInfo.h"
 
-#include "timeloop/all.h"
+#ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
+   #include "walberla/lbm_generated/gpu/UniformGeneratedGPUPdfPackInfo.h"
+   #include "walberla/lbm_generated/gpu/GPUPdfField.h"
+   #include "walberla/lbm_generated/gpu/AddToStorage.h"
+#endif
+
+#include "walberla/mesh/DistanceComputations.h"
+#include "walberla/mesh/DistanceFunction.h"
+#include "walberla/mesh/MatrixVectorOperations.h"
+#include "walberla/mesh/MeshIO.h"
+#include "walberla/mesh/MeshOperations.h"
+#include "walberla/mesh/TriangleMeshes.h"
+#include "walberla/mesh/distance_octree/DistanceOctree.h"
+#include "walberla/mesh/vtk/CommonDataSources.h"
+#include "walberla/mesh/vtk/VTKMeshWriter.h"
+#include "walberla/mesh/blockforest/BlockForestInitialization.h"
+#include "walberla/mesh/boundary/BoundaryInfo.h"
+#include "walberla/mesh/boundary/BoundaryLocation.h"
+#include "walberla/mesh/boundary/BoundaryLocationFunction.h"
+#include "walberla/mesh/boundary/BoundarySetup.h"
+#include "walberla/mesh/boundary/BoundaryUIDFaceDataSource.h"
+#include "walberla/mesh/boundary/ColorToBoundaryMapper.h"
+#include "walberla/mesh/MeshBodyWallDistanceCallback.h"
+
+#include "walberla/python_coupling/CreateConfig.h"
+#include "walberla/python_coupling/DictWrapper.h"
+#include "walberla/python_coupling/PythonCallback.h"
+
+#include "walberla/timeloop/all.h"
 
 #include "InfoHeader.h"
 

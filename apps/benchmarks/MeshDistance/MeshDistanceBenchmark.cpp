@@ -19,21 +19,21 @@
 //
 //======================================================================================================================
 
-#include "core/debug/TestSubsystem.h"
-#include "core/logging/Logging.h"
-#include "core/mpi/Environment.h"
-#include "core/stringToNum.h"
-#include "core/timing/Timer.h"
+#include "walberla/core/debug/TestSubsystem.h"
+#include "walberla/core/logging/Logging.h"
+#include "walberla/core/mpi/Environment.h"
+#include "walberla/core/stringToNum.h"
+#include "walberla/core/timing/Timer.h"
 
-#include "geometry/containment_octree/ContainmentOctree.h"
-#include "geometry/mesh/TriangleMesh.h"
-#include "geometry/mesh/TriangleMeshIO.h"
+#include "walberla/geometry/containment_octree/ContainmentOctree.h"
+#include "walberla/geometry/mesh/TriangleMesh.h"
+#include "walberla/geometry/mesh/TriangleMeshIO.h"
 
-#include "mesh_common/TriangleMeshes.h"
-#include "mesh_common/MeshOperations.h"
-#include "mesh_common/DistanceComputations.h"
-#include "mesh_common/distance_octree/DistanceOctree.h"
-#include "mesh_common/MeshIO.h"
+#include "walberla/mesh/TriangleMeshes.h"
+#include "walberla/mesh/MeshOperations.h"
+#include "walberla/mesh/DistanceComputations.h"
+#include "walberla/mesh/distance_octree/DistanceOctree.h"
+#include "walberla/mesh/MeshIO.h"
 
 #include <random>
 

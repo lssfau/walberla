@@ -49,8 +49,8 @@ The left ghost layer is located at coordinates (-1,y,z), and the right at (x_siz
 of the inner part of the field do not change!
 
 \code
-//#include "field/Field.h" // not required any more
-#include "field/GhostLayerField.h"
+//#include "walberla/field/Field.h" // not required any more
+#include "walberla/field/GhostLayerField.h"
 
 ...
 
@@ -73,8 +73,8 @@ Since one often wants to add GhostLayerFields to blocks, and the writing of an i
 would be cumbersome, there is a shortcut for this:
 
 \code
-//#include "field/GhostLayerField.h" // not required any more
-#include "field/AddToStorage.h"
+//#include "walberla/field/GhostLayerField.h" // not required any more
+#include "walberla/field/AddToStorage.h"
 
 ...
 // no initialization function any more!
@@ -107,9 +107,9 @@ The scheme that communicates with all direct neighbors is the blockforest::commu
 So let us setup the communication for our GhostLayerField:
 
 \code
-#include "blockforest/communication/UniformBufferedScheme.h"
-#include "field/communication/PackInfo.h"
-#include "stencil/D2Q9.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/field/communication/PackInfo.h"
+#include "walberla/stencil/D2Q9.h"
 
 // create the scheme in the main() function ...
 blockforest::communication::UniformBufferedScheme<stencil::D2Q9> myCommScheme( blocks );

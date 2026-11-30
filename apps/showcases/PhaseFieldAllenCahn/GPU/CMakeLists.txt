@@ -18,6 +18,5 @@ waLBerla_generate_target_from_python(NAME PhaseFieldCodeGenGPU
 
 add_executable ( multiphaseGPU multiphase.cpp PythonExports.cpp InitializerFunctions.cpp util.cpp
         multiphase_codegen.py )
-target_link_libraries (multiphaseGPU walberla::blockforest walberla::core walberla::gpu walberla::field
-        walberla::postprocessing walberla::python_coupling walberla::lbm walberla::geometry walberla::timeloop
-        PhaseFieldCodeGenGPU )
+target_link_libraries (multiphaseGPU PRIVATE walberla::walberla walberla::gpu walberla::python_coupling walberla::lbm
+        PhaseFieldCodeGenGPU walberla::compiler_flags )

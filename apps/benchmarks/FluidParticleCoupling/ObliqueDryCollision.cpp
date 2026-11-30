@@ -31,8 +31,8 @@
 #include "mesa_pd/kernel/LinearSpringDashpot.h"
 #include "mesa_pd/mpi/ReduceContactHistory.h"
 
-#include "core/Environment.h"
-#include "core/logging/Logging.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/logging/Logging.h"
 
 #include <iostream>
 

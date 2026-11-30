@@ -20,15 +20,15 @@
 //======================================================================================================================
 #pragma once
 
-#include "blockforest/SetupBlock.h"
-#include "blockforest/SetupBlockForest.h"
-#include "blockforest/StructuredBlockForest.h"
+#include "walberla/blockforest/SetupBlock.h"
+#include "walberla/blockforest/SetupBlockForest.h"
+#include "walberla/blockforest/StructuredBlockForest.h"
 
-#include "core/all.h"
+#include "walberla/core/all.h"
 
-#include "field/FlagField.h"
+#include "walberla/field/FlagField.h"
 
-#include "field/FlagUID.h"
+#include "walberla/field/FlagUID.h"
 
 using namespace walberla;
 

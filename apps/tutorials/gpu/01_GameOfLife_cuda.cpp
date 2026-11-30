@@ -19,26 +19,26 @@
 //======================================================================================================================
 
 #include "01_GameOfLife_kernels.h"
-#include "blockforest/Initialization.h"
+#include "walberla/blockforest/Initialization.h"
 
-#include "core/Environment.h"
+#include "walberla/core/Environment.h"
 
-#include "gpu/HostFieldAllocator.h"
-#include "gpu/FieldCopy.h"
-#include "gpu/GPUField.h"
-#include "gpu/AddGPUFieldToStorage.h"
-#include "gpu/communication/MemcpyPackInfo.h"
-#include "gpu/communication/UniformGPUScheme.h"
+#include "walberla/gpu/HostFieldAllocator.h"
+#include "walberla/gpu/FieldCopy.h"
+#include "walberla/gpu/GPUField.h"
+#include "walberla/gpu/AddGPUFieldToStorage.h"
+#include "walberla/gpu/communication/MemcpyPackInfo.h"
+#include "walberla/gpu/communication/UniformGPUScheme.h"
 
-#include "field/AddToStorage.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
-#include "geometry/initializer/ScalarFieldFromGrayScaleImage.h"
-#include "geometry/structured/GrayScaleImage.h"
+#include "walberla/geometry/initializer/ScalarFieldFromGrayScaleImage.h"
+#include "walberla/geometry/structured/GrayScaleImage.h"
 
-#include "stencil/D2Q9.h"
+#include "walberla/stencil/D2Q9.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
 
 using namespace walberla;

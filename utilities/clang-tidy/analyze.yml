@@ -1,26 +1,11 @@
 modules:
-  - core
-  - domain_decomposition
-  - blockforest
-  - boundary
-  - communication:
-      exclude-tests: true
-  - field
-  - fft
-  - geometry
-  - gpu
-  - lbm_mesapd_coupling
-  - mesh
-  - mesh_common:
-      exclude-tests: true
-  - postprocessing
-  - sqlite
-  - stencil
-  - timeloop
-  - vtk:
-      exclude-tests: true
-  - walberla/sweepgen
-  - walberla/v8
+  - lib/walberla
+  - lib/walberla_gpu
+  - lib/lbm_mesapd_coupling
+  - lib/sqlite
+  - extra/v8
+  - extra/sweepgen
+  - extra/mesh
 
 apps:
   - "examples/DoubleShearLayer"

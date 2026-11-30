@@ -1,0 +1,171 @@
+//======================================================================================================================
+//
+//  This file is part of waLBerla. waLBerla is free software: you can
+//  redistribute it and/or modify it under the terms of the GNU General Public
+//  License as published by the Free Software Foundation, either version 3 of
+//  the License, or (at your option) any later version.
+//
+//  waLBerla is distributed in the hope that it will be useful, but WITHOUT
+//  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+//  FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+//  for more details.
+//
+//  You should have received a copy of the GNU General Public License along
+//  with waLBerla (see COPYING.txt). If not, see <http://www.gnu.org/licenses/>.
+//
+//! \file
+//! \author Sebastian Eibl <sebastian.eibl@fau.de>
+//
+//======================================================================================================================
+
+#include <mesa_pd/collision_detection/AnalyticContactDetection.h>
+#include <mesa_pd/data/ParticleAccessorWithShape.h>
+#include <mesa_pd/data/ParticleStorage.h>
+#include <mesa_pd/data/ShapeStorage.h>
+#include <mesa_pd/kernel/DoubleCast.h>
+
+#include <walberla/core/Environment.h>
+#include <walberla/core/logging/Logging.h>
+
+#include <cmath>
+#include <iostream>
+#include <memory>
+
+namespace walberla {
+namespace mesa_pd {
+
+void checkRotation( const Vec3& from, const Vec3& to )
+{
+   WALBERLA_LOG_DEVEL_VAR(from);
+   WALBERLA_LOG_DEVEL_VAR(to);
+   real_t cos = dot(from, to) / from.length() / to.length();
+   real_t angle = std::acos(cos);
+   WALBERLA_LOG_DEVEL_VAR(angle);
+   Vec3 axis = cross(from, to);
+   Rot3 rot;
+   rot.rotate(axis, angle);
+   WALBERLA_LOG_DEVEL_VAR( rot );
+
+   auto res = rot.getMatrix() * from;
+
+   WALBERLA_LOG_DEVEL_VAR(res);
+
+   WALBERLA_CHECK_FLOAT_EQUAL( res, to );
+}
+
+void checkSphereSphereCollision( )
+{
+   //init data structures
+   auto ps = std::make_shared<data::ParticleStorage>(100);
+   auto ss = std::make_shared<data::ShapeStorage>();
+   data::ParticleAccessorWithShape ac(ps, ss);
+
+   //initialize particles
+   const real_t radius  = 0.5_r;
+   auto smallSphere = ss->create<data::Sphere>( radius );
+   ss->shapes[smallSphere]->updateMassAndInertia(2707_r);
+
+   data::Particle&& sp0        = *ps->create();
+   sp0.setPosition( Vec3(0_r, 0_r, 0_r) );
+   sp0.setShapeID(  smallSphere );
+
+   auto dir = Vec3(1_r, 2_r, 3_r).getNormalized();
+   real_t shift = real_c(0.75);
+   data::Particle&& sp1        = *ps->create();
+   sp1.setPosition( dir * shift );
+   sp1.setShapeID(  smallSphere );
+
+   collision_detection::AnalyticContactDetection         acd;
+   kernel::DoubleCast               double_cast;
+
+   bool isInContact = false;
+   isInContact = double_cast(0, 1, ac, acd, ac );
+
+   //check two spheres in contact
+   WALBERLA_CHECK( isInContact );
+   WALBERLA_CHECK_EQUAL( acd.getIdx1(), 0);
+   WALBERLA_CHECK_EQUAL( acd.getIdx2(), 1);
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getContactPoint(), dir * shift * 0.5_r);
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getContactNormal(), -dir );
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getPenetrationDepth(), shift - 1_r );
+
+   //check order invariance
+   collision_detection::AnalyticContactDetection         acd2;
+   WALBERLA_CHECK( double_cast(1, 0, ac, acd2, ac ) );
+   WALBERLA_CHECK_EQUAL( acd.getIdx1(), acd2.getIdx1());
+   WALBERLA_CHECK_EQUAL( acd.getIdx2(), acd2.getIdx2());
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getContactPoint(), acd2.getContactPoint() );
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getContactNormal(), acd2.getContactNormal() );
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getPenetrationDepth(), acd2.getPenetrationDepth() );
+
+   //no collision
+   sp1.setPosition( dir * 1.1_r );
+   WALBERLA_CHECK( !double_cast(1, 0, ac, acd, ac ) );
+}
+
+void checkSphereHalfSpaceCollision( )
+{
+   //init data structures
+   auto ps = std::make_shared<data::ParticleStorage>(100);
+   auto ss = std::make_shared<data::ShapeStorage>();
+   data::ParticleAccessorWithShape ac(ps, ss);
+
+   //initialize particles
+   const real_t radius  = 1.0_r;
+   auto smallSphere = ss->create<data::Sphere>( radius );
+   ss->shapes[smallSphere]->updateMassAndInertia(2707_r);
+
+   data::Particle&& sp0        = *ps->create();
+   sp0.setPosition( Vec3(0_r, 0_r, 0_r) );
+   sp0.setShapeID(  smallSphere );
+
+   auto dir = Vec3(1_r, 2_r, 3_r).getNormalized();
+   real_t shift = real_c(0.75);
+   auto p1              = ps->create(true);
+   p1->setPosition( dir * shift );
+   p1->setShapeID(  ss->create<data::HalfSpace>( -dir ) );
+
+   collision_detection::AnalyticContactDetection         acd;
+   kernel::DoubleCast               double_cast;
+
+   bool isInContact = false;
+   isInContact = double_cast(0, 1, ac, acd, ac );
+
+   //check sphere - half space contact
+   WALBERLA_CHECK( isInContact );
+   WALBERLA_CHECK_EQUAL( acd.getIdx1(), 0);
+   WALBERLA_CHECK_EQUAL( acd.getIdx2(), 1);
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getContactPoint(), dir * shift * 1.0_r);
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getContactNormal(), -dir );
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getPenetrationDepth(), shift - 1_r );
+
+   auto pos = Vec3(shift, 0_r, 0_r);
+   p1->setPosition(pos);
+   p1->setShapeID(  ss->create<data::HalfSpace>( -Vec3(1_r, 0_r, 0_r) ) );
+   isInContact = double_cast(0, 1, ac, acd, ac );
+   WALBERLA_CHECK( isInContact );
+   WALBERLA_CHECK_EQUAL( acd.getIdx1(), 0);
+   WALBERLA_CHECK_EQUAL( acd.getIdx2(), 1);
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getContactPoint(), pos);
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getContactNormal(), -Vec3(1_r, 0_r, 0_r) );
+   WALBERLA_CHECK_FLOAT_EQUAL( acd.getPenetrationDepth(), pos[0] - 1_r );
+}
+
+} //namespace mesa_pd
+} //namespace walberla
+
+int main( int argc, char ** argv )
+{
+   walberla::Environment env(argc, argv);
+   WALBERLA_UNUSED(env);
+   walberla::mpi::MPIManager::instance()->useWorldComm();
+
+   using namespace walberla;
+   using namespace walberla::mesa_pd;
+   walberla::mesa_pd::checkRotation( Vec3(1_r, 0_r, 0_r),
+                                     Vec3(0_r, 1_r, 0_r) );
+   walberla::mesa_pd::checkSphereSphereCollision();
+   walberla::mesa_pd::checkSphereHalfSpaceCollision();
+
+   return EXIT_SUCCESS;
+}

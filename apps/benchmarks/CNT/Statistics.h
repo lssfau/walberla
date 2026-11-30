@@ -22,7 +22,7 @@
 
 #pragma once
 
-#include "core/mpi/Reduce.h"
+#include "walberla/core/mpi/Reduce.h"
 
 #include <string>
 #include <vector>

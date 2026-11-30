@@ -1,0 +1,24 @@
+[project]
+name="waLBerla"
+authors=[
+   {name="Markus Holzer", email="markus.holzer@fau.de"}
+]
+version="${WALBERLA_VERSION}"
+dependencies = [ "numpy>=1.8.0" , "sympy>=1.9,<=1.12.1", "matplotlib", "pint" ]
+
+[project.urls]
+Homepage = "https://www.walberla.net"
+Repository = "https://gitos.rrze.fau.de/cs10/walberla/walberla"
+Issues = "https://gitos.rrze.fau.de/cs10/walberla/walberla/-/issues/"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["waLBerla", "waLBerla.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"*"=["${pythonModuleFilename}"]

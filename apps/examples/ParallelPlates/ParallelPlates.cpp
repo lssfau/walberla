@@ -18,18 +18,18 @@
 //
 //======================================================================================================================
 
-#include "blockforest/all.h"
+#include "walberla/blockforest/all.h"
 
-#include "core/DataTypes.h"
-#include "core/all.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/all.h"
 
-#include "domain_decomposition/SharedSweep.h"
+#include "walberla/domain_decomposition/SharedSweep.h"
 
-#include "stencil/all.h"
+#include "walberla/stencil/all.h"
 
-#include "timeloop/all.h"
+#include "walberla/timeloop/all.h"
 
-#include "vtk/all.h"
+#include "walberla/vtk/all.h"
 
 #include <limits>
 
@@ -208,7 +208,7 @@ void run(int argc, char** argv)
    WALBERLA_LOG_INFO_ON_ROOT("Lmax error of x-velocity: " << *velocityErrorLmax);
 
    WALBERLA_ROOT_SECTION() { 
-      testing::assert_greater_equal(*velocityErrorLmax, 0.);
+      testing::assert_greater_equal(*velocityErrorLmax, real_t(0.));
       testing::assert_less(*velocityErrorLmax, errorThreshold);
    }
 }

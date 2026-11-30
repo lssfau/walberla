@@ -25,9 +25,9 @@
 #include "mesa_pd/data/shape/Sphere.h"
 
 #include <algorithm>
-#include <core/mpi/Broadcast.h>
-#include <core/mpi/MPITextFile.h>
-#include <core/mpi/Reduce.h>
+#include <walberla/core/mpi/Broadcast.h>
+#include <walberla/core/mpi/MPITextFile.h>
+#include <walberla/core/mpi/Reduce.h>
 #include <functional>
 #include <iterator>
 

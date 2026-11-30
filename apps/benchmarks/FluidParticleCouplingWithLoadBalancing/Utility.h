@@ -1,6 +1,6 @@
 #pragma once
 
-#include "lbm_mesapd_coupling/amr/BlockInfo.h"
+#include "walberla/lbm_mesapd_coupling/amr/BlockInfo.h"
 
 namespace walberla {
 namespace lbm_mesapd_coupling  {

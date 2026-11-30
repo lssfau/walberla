@@ -17,13 +17,13 @@
 //! \author Markus Holzer <markus.holzer@fau.de>
 //
 //======================================================================================================================
-#include "core/cell/Cell.h"
-#include "core/math/Constants.h"
-#include "core/math/Random.h"
+#include "walberla/core/cell/Cell.h"
+#include "walberla/core/math/Constants.h"
+#include "walberla/core/math/Random.h"
 
-#include "field/FlagField.h"
-#include "field/communication/PackInfo.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/communication/PackInfo.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
 #include <queue>
 namespace walberla

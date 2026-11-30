@@ -37,10 +37,8 @@ if( WALBERLA_BUILD_WITH_CODEGEN )
                     )
 
                     add_executable( TurbulentChannel_Application_${config} TurbulentChannel.cpp )
-                    target_link_libraries( TurbulentChannel_Application_${config}
-                            walberla::blockforest walberla::core walberla::domain_decomposition walberla::field
-                            walberla::geometry walberla::timeloop walberla::lbm walberla::stencil walberla::vtk
-                            TurbulentChannel_CodeGeneration_${config} )
+                    target_link_libraries( TurbulentChannel_Application_${config} PRIVATE walberla::walberla
+                            walberla::lbm TurbulentChannel_CodeGeneration_${config} walberla::compiler_flags )
                 endforeach ()
             endforeach ()
         endforeach ()

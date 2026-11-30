@@ -21,15 +21,9 @@ waLBerla_generate_target_from_python (
 
 add_executable (AdaptiveMeshRefinementExample AdaptiveMeshRefinementExample.cpp)
 target_link_libraries (
-    AdaptiveMeshRefinementExample
-    walberla::blockforest
-    walberla::boundary
-    walberla::core
-    walberla::domain_decomposition
-    walberla::field
-    walberla::geometry
+    AdaptiveMeshRefinementExample PRIVATE
+    walberla::walberla
     walberla::lbm_generated
-    walberla::timeloop
-    walberla::vtk
     AdaptiveMeshRefinementExampleCodeGen
+    walberla::compiler_flags
 )

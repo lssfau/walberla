@@ -20,11 +20,11 @@
 
 #include "SQLProperties.h"
 
-#include <blockforest/BlockForest.h>
-#include <blockforest/loadbalancing/DynamicDiffusive.h>
-#include <blockforest/loadbalancing/DynamicParMetis.h>
-#include <core/DataTypes.h>
-#include <core/waLBerlaBuildInfo.h>
+#include <walberla/blockforest/BlockForest.h>
+#include <walberla/blockforest/loadbalancing/DynamicDiffusive.h>
+#include <walberla/blockforest/loadbalancing/DynamicParMetis.h>
+#include <walberla/core/DataTypes.h>
+#include <walberla/core/waLBerlaBuildInfo.h>
 
 namespace walberla {
 namespace mesa_pd {

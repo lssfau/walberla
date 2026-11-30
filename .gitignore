@@ -46,7 +46,6 @@ CMakeLists.txt.user.*
 
 # Binary Files
 /bin/
-/lib/
 *.a
 /build*
 
@@ -82,7 +81,6 @@ CTestTestfile.cmake
 cmake_install.cmake
 CMakeDefs.h
 /moduleStatistics.json
-/walberla-config.cmake
 cmake-build-*
 
 # Python build files

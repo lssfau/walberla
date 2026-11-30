@@ -28,7 +28,7 @@
 
 #pragma once
 
-#include "core/config/Config.h"
+#include "walberla/core/config/Config.h"
 
 #include <string>
 

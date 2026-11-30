@@ -22,8 +22,8 @@
 
 #pragma once
 
-#include <blockforest/BlockForest.h>
-#include <core/DataTypes.h>
+#include <walberla/blockforest/BlockForest.h>
+#include <walberla/core/DataTypes.h>
 
 #include <map>
 #include <string>

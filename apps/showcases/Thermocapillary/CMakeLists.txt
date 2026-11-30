@@ -33,8 +33,7 @@ waLBerla_generate_target_from_python(NAME ThermocapillaryGen
         GenDefines.h)
 
 
-set ( ThermoCapillary_DEPENDENCIES walberla::blockforest walberla::core walberla::field
-        walberla::postprocessing walberla::lbm walberla::geometry walberla::timeloop
+set ( ThermoCapillary_DEPENDENCIES walberla::walberla walberla::lbm
         walberla::python_coupling ThermocapillaryGen )
 
 if ( WALBERLA_BUILD_WITH_GPU_SUPPORT )
@@ -43,4 +42,4 @@ endif ()
 
 add_executable ( thermocapillary thermocapillary.cpp PythonExports.cpp InitializerFunctions.cpp
         thermocapillary_codegen.py )
-target_link_libraries ( thermocapillary ${ThermoCapillary_DEPENDENCIES} )
+target_link_libraries ( thermocapillary PRIVATE ${ThermoCapillary_DEPENDENCIES} walberla::compiler_flags )

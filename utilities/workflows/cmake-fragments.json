@@ -38,7 +38,9 @@
                 "Python_ROOT_DIR": "${sourceDir}/.venv/",
                 "WALBERLA_ENABLE_V8CORE": true,
                 "WALBERLA_ENABLE_SWEEPGEN": true,
-                "CMAKE_EXPORT_COMPILE_COMMANDS": true
+                "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+                "WALBERLA_SUPPRESS_DEPRECATIONS": true,
+                "WALBERLA_TEST_DEPRECATED_MODULES": true
             }
         },
         {
@@ -104,19 +106,6 @@
             "environment": {
                 "CC": "icx",
                 "CXX": "icpx"
-            }
-        },
-        {
-            "name": ".mac",
-            "hidden": true,
-            "cacheVariables": {
-                "WALBERLA_BUILD_WITH_METIS": false,
-                "WALBERLA_BUILD_WITH_PARMETIS": false,
-                "WALBERLA_BUILD_WITH_FFTW": false,
-                "WALBERLA_BUILD_WITH_OPENMESH": false,
-                "WALBERLA_OPTIMIZE_FOR_LOCALHOST": false,
-                "CMAKE_REQUIRE_FIND_PACKAGE_pybind11": false,
-                "CMAKE_REQUIRE_FIND_PACKAGE_OpenMesh": false
             }
         },
         {
@@ -215,15 +204,7 @@
             "name": ".singlePrecision",
             "hidden": true,
             "cacheVariables": {
-                "WALBERLA_BUILD_WITH_DOUBLE_ACCURACY": false
-            }
-        },
-        {
-            "displayName": "Enable half-precision support",
-            "name": ".fp16",
-            "hidden": true,
-            "cacheVariables": {
-                "WALBERLA_BUILD_WITH_HALF_PRECISION_SUPPORT": true
+                "WALBERLA_DOUBLE_ACCURACY": false
             }
         },
         {
@@ -241,6 +222,14 @@
             "cacheVariables": {
                 "WALBERLA_BUILD_WITH_CODEGEN": true,
                 "Python_ROOT_DIR": "${sourceDir}/.venv/"
+            }
+        },
+        {
+            "displayName": "Disable legacy code generation",
+            "name": ".no-codegen",
+            "hidden": true,
+            "cacheVariables": {
+                "WALBERLA_BUILD_WITH_CODEGEN": false
             }
         },
         {
@@ -277,6 +266,15 @@
             "cacheVariables": {
                 "WALBERLA_BUILD_WITH_PARMETIS": true,
                 "WALBERLA_BUILD_WITH_MPI": true
+            }
+        },
+        {
+            "displayName": "Disable (Par)Metis",
+            "name": ".no-metis",
+            "hidden": true,
+            "cacheVariables": {
+                "WALBERLA_BUILD_WITH_METIS": false,
+                "WALBERLA_BUILD_WITH_PARMETIS": false
             }
         },
         {

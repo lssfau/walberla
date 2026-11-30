@@ -4,7 +4,8 @@ if ( WALBERLA_BUILD_WITH_OPENMESH )
     waLBerla_link_files_to_builddir( "*.conf" )
 
     add_executable ( ComplexGeometry ComplexGeometry.cpp )
-    target_link_libraries ( ComplexGeometry walberla::boundary walberla::core walberla::lbm walberla::mesh walberla::vtk )
+    target_link_libraries ( ComplexGeometry PRIVATE walberla::walberla walberla::lbm walberla::mesh
+            walberla::compiler_flags )
 
     ##############
     # Some tests #

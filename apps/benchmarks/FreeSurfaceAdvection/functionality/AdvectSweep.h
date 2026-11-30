@@ -23,22 +23,22 @@
 
 #pragma once
 
-#include "core/DataTypes.h"
-#include "core/math/Vector3.h"
-#include "core/mpi/Reduce.h"
-#include "core/timing/TimingPool.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/math/Vector3.h"
+#include "walberla/core/mpi/Reduce.h"
+#include "walberla/core/timing/TimingPool.h"
 
-#include "field/FieldClone.h"
-#include "field/FlagField.h"
+#include "walberla/field/FieldClone.h"
+#include "walberla/field/FlagField.h"
 
-#include "lbm/free_surface/FlagInfo.h"
-#include "lbm/free_surface/bubble_model/BubbleModel.h"
-#include "lbm/free_surface/dynamics/PdfReconstructionModel.h"
-#include "lbm/free_surface/dynamics/functionality/AdvectMass.h"
-#include "lbm/free_surface/dynamics/functionality/FindInterfaceCellConversion.h"
-#include "lbm/free_surface/dynamics/functionality/GetOredNeighborhood.h"
-#include "lbm/free_surface/dynamics/functionality/ReconstructInterfaceCellABB.h"
-#include "lbm/sweeps/StreamPull.h"
+#include "walberla/lbm/free_surface/FlagInfo.h"
+#include "walberla/lbm/free_surface/bubble_model/BubbleModel.h"
+#include "walberla/lbm/free_surface/dynamics/PdfReconstructionModel.h"
+#include "walberla/lbm/free_surface/dynamics/functionality/AdvectMass.h"
+#include "walberla/lbm/free_surface/dynamics/functionality/FindInterfaceCellConversion.h"
+#include "walberla/lbm/free_surface/dynamics/functionality/GetOredNeighborhood.h"
+#include "walberla/lbm/free_surface/dynamics/functionality/ReconstructInterfaceCellABB.h"
+#include "walberla/lbm/sweeps/StreamPull.h"
 
 namespace walberla
 {

@@ -18,13 +18,13 @@
 //! \brief Compute the relative geometrical error in free-surface advection test cases.
 //======================================================================================================================
 
-#include "blockforest/StructuredBlockForest.h"
+#include "walberla/blockforest/StructuredBlockForest.h"
 
-#include "core/DataTypes.h"
+#include "walberla/core/DataTypes.h"
 
-#include "domain_decomposition/BlockDataID.h"
+#include "walberla/domain_decomposition/BlockDataID.h"
 
-#include "field/iterators/IteratorMacros.h"
+#include "walberla/field/iterators/IteratorMacros.h"
 
 namespace walberla
 {

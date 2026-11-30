@@ -1,13 +1,13 @@
 #pragma once
-#include "core/DataTypes.h"
-#include "core/logging/Logging.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/logging/Logging.h"
 
-#include "gpu/FieldIndexing.h"
+#include "walberla/gpu/FieldIndexing.h"
 
-#include "field/SwapableCompare.h"
-#include "domain_decomposition/BlockDataID.h"
-#include "domain_decomposition/IBlock.h"
-#include "domain_decomposition/StructuredBlockStorage.h"
+#include "walberla/field/SwapableCompare.h"
+#include "walberla/domain_decomposition/BlockDataID.h"
+#include "walberla/domain_decomposition/IBlock.h"
+#include "walberla/domain_decomposition/StructuredBlockStorage.h"
 
 namespace walberla {
 

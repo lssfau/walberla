@@ -23,7 +23,7 @@
 #include "Statistics.h"
 #include "TerminalColors.h"
 
-#include "core/logging/Logging.h"
+#include "walberla/core/logging/Logging.h"
 
 #include <fstream>
 

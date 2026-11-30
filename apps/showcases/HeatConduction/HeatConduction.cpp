@@ -57,19 +57,19 @@
 #include "ContactDetection.h"
 #include "ThermalExpansion.h"
 
-#include <blockforest/Initialization.h>
-#include <core/Abort.h>
-#include <core/Environment.h>
-#include <core/math/Random.h>
-#include <core/mpi/Reduce.h>
-#include <core/grid_generator/SCIterator.h>
-#include <core/logging/Logging.h>
-#include <core/OpenMP.h>
-#include <core/timing/Timer.h>
-#include <core/timing/TimingPool.h>
-#include <core/waLBerlaBuildInfo.h>
-#include <sqlite/SQLite.h>
-#include <vtk/VTKOutput.h>
+#include <walberla/blockforest/Initialization.h>
+#include <walberla/core/Abort.h>
+#include <walberla/core/Environment.h>
+#include <walberla/core/math/Random.h>
+#include <walberla/core/mpi/Reduce.h>
+#include <walberla/core/grid_generator/SCIterator.h>
+#include <walberla/core/logging/Logging.h>
+#include <walberla/core/OpenMP.h>
+#include <walberla/core/timing/Timer.h>
+#include <walberla/core/timing/TimingPool.h>
+#include <walberla/core/waLBerlaBuildInfo.h>
+#include <walberla/sqlite/SQLite.h>
+#include <walberla/vtk/VTKOutput.h>
 
 #include <functional>
 #include <memory>

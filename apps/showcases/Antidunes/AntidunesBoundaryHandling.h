@@ -23,25 +23,25 @@
 
 #pragma once
 
-#include "blockforest/StructuredBlockForest.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/blockforest/StructuredBlockForest.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
 
-#include "boundary/BoundaryHandling.h"
+#include "walberla/boundary/BoundaryHandling.h"
 
-#include "field/GhostLayerField.h"
+#include "walberla/field/GhostLayerField.h"
 
-#include "geometry/initializer/InitializationManager.h"
-#include "geometry/initializer/OverlapFieldFromBody.h"
+#include "walberla/geometry/initializer/InitializationManager.h"
+#include "walberla/geometry/initializer/OverlapFieldFromBody.h"
 
-#include "lbm/boundary/all.h"
-#include "lbm/field/PdfField.h"
-#include "lbm/free_surface/FlagInfo.h"
-#include "lbm/free_surface/InitFunctions.h"
-#include "lbm/free_surface/InterfaceFromFillLevel.h"
-#include "lbm/free_surface/boundary/SimplePressureWithFreeSurface.h"
+#include "walberla/lbm/boundary/all.h"
+#include "walberla/lbm/field/PdfField.h"
+#include "walberla/lbm/free_surface/FlagInfo.h"
+#include "walberla/lbm/free_surface/InitFunctions.h"
+#include "walberla/lbm/free_surface/InterfaceFromFillLevel.h"
+#include "walberla/lbm/free_surface/boundary/SimplePressureWithFreeSurface.h"
 
-#include "lbm_mesapd_coupling/momentum_exchange_method/boundary/CurvedLinear.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/boundary/SimpleBB.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/boundary/CurvedLinear.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/boundary/SimpleBB.h"
 
 namespace walberla
 {

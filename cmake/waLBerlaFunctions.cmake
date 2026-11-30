@@ -18,6 +18,7 @@ add_custom_target (waLBerlaTestsuite)
 function(waLBerla_add_test_executable)
     add_executable (${ARGV})
     add_dependencies (waLBerlaTestsuite ${ARGV0})
+    target_link_libraries (${ARGV0} PRIVATE walberla::compiler_flags walberla::coverage)
 endfunction()
 
 #######################################################################################################################
@@ -64,7 +65,7 @@ endfunction(waLBerla_link_files_to_builddir)
 
 #######################################################################################################################
 #
-# Links all files in PROJECT_ROOT_DIR/geometry matching a globbing expression to the build directory
+# Links all files in PROJECT_ROOT_DIR/extra/mesh/data matching a globbing expression to the build directory
 #
 # first parameter is glob expression
 #
@@ -78,7 +79,7 @@ endfunction(waLBerla_link_files_to_builddir)
 
 function(waLBerla_link_geometry_to_builddir globExpression)
 
-    set (GEOMETRY_DIR ${walberla_SOURCE_DIR}/geometry)
+    set (GEOMETRY_DIR ${walberla_SOURCE_DIR}/extra/mesh/data)
 
     file (GLOB filesToLink "${GEOMETRY_DIR}/${globExpression}")
 
@@ -99,36 +100,29 @@ endfunction(waLBerla_link_geometry_to_builddir)
 
 #######################################################################################################################
 #
-# Determine Module name using the current folder
-#
-# moduleFolder is the current source directory relative to a folder in WALBERLA_MODULE_DIRS
-# The variable moduleName will be set in PARENT_SCOPE and is the first folder in WALBERLA_MODULE_DIRS
-# Example:
-#    If CMAKE_CURRENT_SOURCE_DIR is /src/core/field and /src/ is an element in WALBERLA_MODULE_DIRS,
-#    then moduleName is "core"
+# Determine the name of the module the current source directory belongs to.
+# The result will be stored into the variable `moduleName`.
 #
 #######################################################################################################################
 
 function(waLBerla_current_module_name)
-    foreach(moduleDir ${ARGN} ${WALBERLA_MODULE_DIRS})
-        file (RELATIVE_PATH moduleFolder ${moduleDir} ${CMAKE_CURRENT_SOURCE_DIR})
-        if(NOT ${moduleFolder} MATCHES "\\.\\./.*")
-            #append / to make cmake_path also work with one directory only
-            string (REGEX REPLACE "(.*)/.*" "\\1" moduleNameOut ${moduleFolder})
-            set (moduleName
-                 walberla::${moduleNameOut}
-                 PARENT_SCOPE
-            )
-            return ()
+    list(APPEND submoduleRoots "lib" "extra")
+    set(thisDir ${CMAKE_CURRENT_SOURCE_DIR})
+    foreach(submoduleRoot ${submoduleRoots})
+        set(submoduleRoot ${walberla_SOURCE_DIR}/${submoduleRoot})
+        cmake_path(IS_PREFIX submoduleRoot ${thisDir} isValidDir)
+        if(${isValidDir})    
+            file (RELATIVE_PATH relativeToRoot ${submoduleRoot} ${thisDir})
+            string (REGEX REPLACE "^([a-zA-Z0-9_]*)(/.*)*" "\\1" moduleNameOut ${relativeToRoot})
+            set (moduleName walberla::${moduleNameOut} PARENT_SCOPE)
+            return()
         endif()
     endforeach()
 
-    message (WARNING "Called get_current_module_name, in a directory "
-                     "that is not a subdirectory of WALBERLA_MODULE_DIRS\n"
-                     "Module Dirs: ${WALBERLA_MODULE_DIRS} \n"
-                     "Current Dir: ${CMAKE_CURRENT_SOURCE_DIR}"
+    message(
+        WARNING 
+        "Could not determine current waLBerla module - current source directory ${thisDir} is not a subfolder of ${walberla_SOURCE_DIR}/(${submoduleRoots})."
     )
-
 endfunction(waLBerla_current_module_name)
 
 #######################################################################################################################
@@ -219,7 +213,7 @@ function(waLBerla_execute_test)
         set_tests_properties (${ARG_NAME} PROPERTIES LABELS "${ARG_LABELS}")
     else()
         walberla_current_module_name ()
-        set_tests_properties (${ARG_NAME} PROPERTIES LABELS "${moduleName} ${ARG_LABELS}")
+        set_tests_properties (${ARG_NAME} PROPERTIES LABELS "${moduleName};${ARG_LABELS}")
     endif()
 
     set_tests_properties (${ARG_NAME} PROPERTIES PROCESSORS ${numProcesses})

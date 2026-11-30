@@ -6,8 +6,8 @@
 
 #pragma once
 
-#include <core/DataTypes.h>
-#include <core/logging/Logging.h>
+#include <walberla/core/DataTypes.h>
+#include <walberla/core/logging/Logging.h>
 
 using namespace walberla;
 using walberla::real_t;

@@ -375,7 +375,7 @@ Otherwise, this output would appear multiple times when running in parallel. Fee
 
 Solving linear systems of equations is a very common task in various applications. 
 Thus, waLBerla already provides ready-to-use implementations of some iterative solvers: Jacobi method, Red-Black Gauss-Seidel method, and Conjugate gradients.
-You find the implementations in the `src/pde/` folder and how to use them is shown in the test cases under `src/tests/pde/`.
+You find the implementations in the `lib/pde/` folder and how to use them is shown in the test cases under `lib/pde/tests/`.
 Even the more involved CG method can be implemented with the concepts we developed until now.
 
 \tableofcontents

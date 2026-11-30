@@ -1,6 +1,9 @@
-if(WALBERLA_ENABLE_SWEEPGEN)
+if(WALBERLA_ENABLE_SWEEPGEN AND WALBERLA_DOUBLE_ACCURACY)
+    #   FIXME examples are currently broken in single-precision builds
     add_subdirectory (DoubleShearLayer)
-    add_subdirectory (FlowAroundSphere)
+    if(WALBERLA_BUILD_LEGACY_LBM)
+        add_subdirectory (FlowAroundSphere)
+    endif()
     add_subdirectory (ParallelPlates)
 endif()
 

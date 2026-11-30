@@ -40,17 +40,17 @@
  * oooooooooooooooooooooooooooo                      v
  * */
 
-#include "blockforest/Initialization.h"
-#include "blockforest/StructuredBlockForest.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/StructuredBlockForest.h"
 
 #include "mesa_pd/vtk/ConvexPolyhedron/data_sources/SurfaceVelocityVertexDataSource.h"
 
-#include "vtk/all.h"
+#include "walberla/vtk/all.h"
 
 #include <OpenMesh/Core/IO/MeshIO.hh>
-#include <core/Environment.h>
-#include <core/grid_generator/SCIterator.h>
-#include <core/logging/Logging.h>
+#include <walberla/core/Environment.h>
+#include <walberla/core/grid_generator/SCIterator.h>
+#include <walberla/core/logging/Logging.h>
 #include <mesa_pd/collision_detection/GeneralContactDetection.h>
 #include <mesa_pd/common/ParticleFunctions.h>
 #include <mesa_pd/data/DataTypes.h>
@@ -66,8 +66,8 @@
 #include <mesa_pd/mpi/ReduceProperty.h>
 #include <mesa_pd/mpi/notifications/ForceTorqueNotification.h>
 #include <mesa_pd/vtk/ParticleVtkOutput.h>
-#include <mesh_common/MeshOperations.h>
-#include <mesh_common/vtk/DistributedVTKMeshWriter.h>
+#include <walberla/mesh/MeshOperations.h>
+#include <walberla/mesh/vtk/DistributedVTKMeshWriter.h>
 
 #include "mesa_pd/data/ParticleAccessorWithShape.h"
 #include "mesa_pd/data/ParticleStorage.h"
@@ -78,11 +78,11 @@
 #include "mesa_pd/kernel/ParticleSelector.h"
 #include "mesa_pd/mpi/SyncNextNeighbors.h"
 #include "mesa_pd/vtk/ConvexPolyhedron/MeshParticleVTKOutput.h"
-#include "mesh_common/DistanceComputations.h"
-#include "mesh_common/MeshIO.h"
-#include "mesh_common/MeshOperations.h"
-#include "mesh_common/PolyMeshes.h"
-#include "mesh_common/TriangleMeshes.h"
+#include "walberla/mesh/DistanceComputations.h"
+#include "walberla/mesh/MeshIO.h"
+#include "walberla/mesh/MeshOperations.h"
+#include "walberla/mesh/PolyMeshes.h"
+#include "walberla/mesh/TriangleMeshes.h"
 
 namespace walberla {
 

@@ -22,8 +22,8 @@ where every process can have one or more local blocks.
 The following snippet shows how to create a simple domain decomposition that results in a uniform block grid: 
 
 \code
-#include "core/Environment.h"
-#include "blockforest/Initialization.h"
+#include "walberla/core/Environment.h"
+#include "walberla/blockforest/Initialization.h"
 
 using namespace walberla;
 
@@ -95,7 +95,7 @@ We have to add one more include to our file for the time loop.
 A detailed description of the time loop follows in the next tutorial.
 
 \code
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 \endcode
 
 In the main function we first create a time loop object, which we run:

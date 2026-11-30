@@ -18,43 +18,43 @@
 //
 //======================================================================================================================
 
-#include "boundary/all.h"
+#include "walberla/boundary/all.h"
 
-#include "blockforest/all.h"
+#include "walberla/blockforest/all.h"
 
-#include "core/all.h"
+#include "walberla/core/all.h"
 
-#include "domain_decomposition/all.h"
+#include "walberla/domain_decomposition/all.h"
 
-#include "field/AddToStorage.h"
-#include "field/communication/PackInfo.h"
-#include "field/vtk/all.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/communication/PackInfo.h"
+#include "walberla/field/vtk/all.h"
 
-#include "lbm/boundary/all.h"
-#include "lbm/communication/PdfFieldPackInfo.h"
-#include "lbm/field/AddToStorage.h"
-#include "lbm/field/PdfField.h"
-#include "lbm/lattice_model/D3Q19.h"
-#include "lbm/sweeps/CellwiseSweep.h"
-#include "lbm/sweeps/SweepWrappers.h"
-#include "lbm/vtk/all.h"
+#include "walberla/lbm/boundary/all.h"
+#include "walberla/lbm/communication/PdfFieldPackInfo.h"
+#include "walberla/lbm/field/AddToStorage.h"
+#include "walberla/lbm/field/PdfField.h"
+#include "walberla/lbm/lattice_model/D3Q19.h"
+#include "walberla/lbm/sweeps/CellwiseSweep.h"
+#include "walberla/lbm/sweeps/SweepWrappers.h"
+#include "walberla/lbm/vtk/all.h"
 
-#include "lbm_mesapd_coupling/mapping/ParticleMapping.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/MovingParticleMapping.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/boundary/SimpleBB.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/boundary/CurvedLinear.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/reconstruction/Reconstructor.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/reconstruction/ExtrapolationDirectionFinder.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/reconstruction/PdfReconstructionManager.h"
-#include "lbm_mesapd_coupling/utility/AddForceOnParticlesKernel.h"
-#include "lbm_mesapd_coupling/utility/ParticleSelector.h"
-#include "lbm_mesapd_coupling/DataTypes.h"
-#include "lbm_mesapd_coupling/utility/AverageHydrodynamicForceTorqueKernel.h"
-#include "lbm_mesapd_coupling/utility/AddHydrodynamicInteractionKernel.h"
-#include "lbm_mesapd_coupling/utility/ResetHydrodynamicForceTorqueKernel.h"
-#include "lbm_mesapd_coupling/utility/OmegaBulkAdaption.h"
-#include "lbm_mesapd_coupling/utility/InspectionProbe.h"
-#include "lbm_mesapd_coupling/utility/InitializeHydrodynamicForceTorqueForAveragingKernel.h"
+#include "walberla/lbm_mesapd_coupling/mapping/ParticleMapping.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/MovingParticleMapping.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/boundary/SimpleBB.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/boundary/CurvedLinear.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/reconstruction/Reconstructor.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/reconstruction/ExtrapolationDirectionFinder.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/reconstruction/PdfReconstructionManager.h"
+#include "walberla/lbm_mesapd_coupling/utility/AddForceOnParticlesKernel.h"
+#include "walberla/lbm_mesapd_coupling/utility/ParticleSelector.h"
+#include "walberla/lbm_mesapd_coupling/DataTypes.h"
+#include "walberla/lbm_mesapd_coupling/utility/AverageHydrodynamicForceTorqueKernel.h"
+#include "walberla/lbm_mesapd_coupling/utility/AddHydrodynamicInteractionKernel.h"
+#include "walberla/lbm_mesapd_coupling/utility/ResetHydrodynamicForceTorqueKernel.h"
+#include "walberla/lbm_mesapd_coupling/utility/OmegaBulkAdaption.h"
+#include "walberla/lbm_mesapd_coupling/utility/InspectionProbe.h"
+#include "walberla/lbm_mesapd_coupling/utility/InitializeHydrodynamicForceTorqueForAveragingKernel.h"
 
 #include "mesa_pd/data/ParticleStorage.h"
 #include "mesa_pd/data/ParticleAccessorWithShape.h"
@@ -74,13 +74,13 @@
 #include "mesa_pd/mpi/notifications/HydrodynamicForceTorqueNotification.h"
 #include "mesa_pd/vtk/ParticleVtkOutput.h"
 
-#include "stencil/D3Q27.h"
+#include "walberla/stencil/D3Q27.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
-#include "vtk/BlockCellDataWriter.h"
-#include "vtk/Initialization.h"
-#include "vtk/VTKOutput.h"
+#include "walberla/vtk/BlockCellDataWriter.h"
+#include "walberla/vtk/Initialization.h"
+#include "walberla/vtk/VTKOutput.h"
 
 #include <functional>
 #include <memory>

@@ -34,6 +34,8 @@ with SourceFileGenerator() as sfg:
     sg.Sweep.use_v8core_fields()
     sfg.namespace("DoubleShearLayer::gen")
 
+    cfg = sg.get_build_config(sfg)
+
     stencil = LBStencil(Stencil.D3Q19)
     lbm_config = LBMConfig(
         stencil=stencil,
@@ -78,7 +80,7 @@ with SourceFileGenerator() as sfg:
     @sg.flow.generate_sweep(sfg)
     def ComputeVorticity(_eq):
         dvx, duy = sp.symbols("dvx, duy")
-        vorticity = ps.fields(f"vorticity: double[{stencil.D}D]", layout="fzyx")
+        vorticity = ps.grids.TensorField("vorticity", stencil.D, (), dtype=cfg.default_dtype, layout="fzyx")
 
         _eq.let[dvx] = (u[1, 0, 0](1) - u[-1, 0, 0](1)) / (2 * cell.dx())
         _eq.let[duy] = (u[0, 1, 0](0) - u[0, -1, 0](0)) / (2 * cell.dy())

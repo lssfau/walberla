@@ -234,6 +234,9 @@ ALIASES               += walberlaPythonMinVersion="@WALBERLA_PYTHON_MIN_VERSION@
 ALIASES               += walberlaMPIMinVersion="@WALBERLA_MPI_MIN_VERSION@"
 ALIASES               += walberlaCUDAMinVersion="@WALBERLA_CUDA_MIN_VERSION@"
 ALIASES               += walberlaHIPMinVersion="@WALBERLA_HIP_MIN_VERSION@"
+ALIASES               += walberlaGNUMinVersion="@WALBERLA_GNU_MIN_VERSION@"
+ALIASES               += walberlaClangMinVersion="@WALBERLA_CLANG_MIN_VERSION@"
+ALIASES               += walberlaIntelLLVMMinVersion="@WALBERLA_INTELLLVM_MIN_VERSION@"
 
 # This tag can be used to specify a number of word-keyword mappings (TCL only).
 # A mapping has the form "name=value". For example adding "class=itcl::class"
@@ -758,14 +761,9 @@ WARN_LOGFILE           = "@CMAKE_CURRENT_BINARY_DIR@/DoxygenWarnings.txt"
 # spaces.
 # Note: If this tag is empty the current directory is searched.
 
-INPUT                  = "@walberla_SOURCE_DIR@/include" \
-                         "@walberla_SOURCE_DIR@/src" \
-                         "@walberla_SOURCE_DIR@/doc" \
+INPUT                  = "@walberla_SOURCE_DIR@/doc" \
                          "@walberla_BINARY_DIR@/doc/input" \
-                         "@walberla_SOURCE_DIR@/apps/tutorials" \
-                         "@walberla_SOURCE_DIR@/apps/examples" \
-                         "@walberla_SOURCE_DIR@/utilities" \
-                         @DOCUMENTATION_INPUT_FROM_APP@
+                          @WALBERLA_DOXYGEN_INPUTS@
 
 # This tag can be used to specify the character encoding of the source files
 # that doxygen parses. Internally doxygen uses the UTF-8 encoding. Doxygen uses
@@ -867,11 +865,9 @@ EXAMPLE_RECURSIVE      = NO
 # that contain images that are to be included in the documentation (see the
 # \image command).
 
-IMAGE_PATH             = "@walberla_SOURCE_DIR@/src" \
-                         "@walberla_SOURCE_DIR@/doc/pics" \
+IMAGE_PATH             = "@walberla_SOURCE_DIR@/doc/pics" \
                          "@walberla_SOURCE_DIR@/doc/_static" \
-                         "@walberla_SOURCE_DIR@/apps/examples/DoubleShearLayer" \
-                         @DOCUMENTATION_INPUT_FROM_APP@
+                          @WALBERLA_DOXYGEN_INPUTS@
 
 # The INPUT_FILTER tag can be used to specify a program that doxygen should
 # invoke to filter for each input file. Doxygen will invoke the filter program

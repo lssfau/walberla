@@ -23,18 +23,18 @@
 
 #pragma once
 
-#include "field/AddToStorage.h"
-#include "field/FlagField.h"
-#include "field/communication/PackInfo.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/communication/PackInfo.h"
 
-#include "geometry/initializer/BoundaryFromCellInterval.h"
-#include "geometry/initializer/BoundaryFromDomainBorder.h"
-#include "geometry/initializer/BoundaryFromImage.h"
-#include "geometry/structured/GrayScaleImage.h"
+#include "walberla/geometry/initializer/BoundaryFromCellInterval.h"
+#include "walberla/geometry/initializer/BoundaryFromDomainBorder.h"
+#include "walberla/geometry/initializer/BoundaryFromImage.h"
+#include "walberla/geometry/structured/GrayScaleImage.h"
 
-#include "lbm/free_surface/FlagInfo.h"
-#include "lbm/free_surface/InterfaceFromFillLevel.h"
-#include "lbm/lattice_model/CollisionModel.h"
+#include "walberla/lbm/free_surface/FlagInfo.h"
+#include "walberla/lbm/free_surface/InterfaceFromFillLevel.h"
+#include "walberla/lbm/lattice_model/CollisionModel.h"
 
 #include "AntidunesBoundaryHandling.h"
 

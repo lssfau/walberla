@@ -11,85 +11,68 @@ if( WALBERLA_BUILD_WITH_CODEGEN )
             )
 
     add_executable ( SphereWallCollision SphereWallCollision.cpp )
-    target_link_libraries ( SphereWallCollision
-            walberla::blockforest walberla::boundary walberla::core walberla::domain_decomposition walberla::field
-            walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd walberla::postprocessing walberla::timeloop
-            walberla::vtk FluidParticleCouplingGeneratedLBM )
+    target_link_libraries ( SphereWallCollision PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+            walberla::mesa_pd FluidParticleCouplingGeneratedLBM walberla::compiler_flags )
 
     add_executable ( SettlingSphereInBox SettlingSphereInBox.cpp )
-    target_link_libraries ( SettlingSphereInBox walberla::blockforest walberla::boundary walberla::core
-            walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-            walberla::postprocessing walberla::timeloop walberla::vtk FluidParticleCouplingGeneratedLBM )
+    target_link_libraries ( SettlingSphereInBox PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+            walberla::mesa_pd FluidParticleCouplingGeneratedLBM walberla::compiler_flags )
 
     add_executable ( SphereMovingWithPrescribedVelocity SphereMovingWithPrescribedVelocity.cpp )
-    target_link_libraries ( SphereMovingWithPrescribedVelocity walberla::blockforest walberla::boundary walberla::core
-            walberla::domain_decomposition walberla::field walberla::lbm walberla::mesa_pd walberla::lbm_mesapd_coupling
-            walberla::postprocessing walberla::timeloop walberla::vtk FluidParticleCouplingGeneratedLBM )
+    target_link_libraries ( SphereMovingWithPrescribedVelocity PRIVATE walberla::walberla walberla::lbm
+            walberla::mesa_pd walberla::lbm_mesapd_coupling FluidParticleCouplingGeneratedLBM walberla::compiler_flags )
 
     add_executable ( LubricationForceEvaluation LubricationForceEvaluation.cpp )
-    target_link_libraries ( LubricationForceEvaluation walberla::blockforest walberla::boundary walberla::core
-            walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-            walberla::postprocessing walberla::timeloop walberla::vtk FluidParticleCouplingGeneratedLBM )
+    target_link_libraries ( LubricationForceEvaluation PRIVATE walberla::walberla walberla::lbm
+            walberla::lbm_mesapd_coupling walberla::mesa_pd FluidParticleCouplingGeneratedLBM walberla::compiler_flags )
 
     add_executable( DragForceSphere DragForceSphere.cpp )
-    target_link_libraries ( DragForceSphere walberla::blockforest walberla::boundary walberla::core
-            walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-            walberla::postprocessing walberla::timeloop walberla::vtk FluidParticleCouplingGeneratedLBMWithForce )
+    target_link_libraries ( DragForceSphere PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+            walberla::mesa_pd FluidParticleCouplingGeneratedLBMWithForce walberla::compiler_flags )
 
     add_executable ( ForcesOnSphereNearPlane ForcesOnSphereNearPlane.cpp )
-    target_link_libraries ( ForcesOnSphereNearPlane walberla::blockforest walberla::boundary walberla::core
-            walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-            walberla::postprocessing walberla::timeloop walberla::vtk FluidParticleCouplingGeneratedLBM )
+    target_link_libraries ( ForcesOnSphereNearPlane PRIVATE walberla::walberla walberla::lbm
+            walberla::lbm_mesapd_coupling walberla::mesa_pd FluidParticleCouplingGeneratedLBM walberla::compiler_flags )
 
     add_executable ( ObliqueWetCollision ObliqueWetCollision.cpp )
-    target_link_libraries ( ObliqueWetCollision walberla::blockforest walberla::boundary walberla::core
-            walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-            walberla::postprocessing walberla::timeloop walberla::vtk FluidParticleCouplingGeneratedLBM )
+    target_link_libraries ( ObliqueWetCollision PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+            walberla::mesa_pd FluidParticleCouplingGeneratedLBM walberla::compiler_flags )
 
     add_executable( MotionSettlingSphere MotionSettlingSphere.cpp )
-    target_link_libraries ( MotionSettlingSphere walberla::blockforest walberla::boundary walberla::core walberla::domain_decomposition
-            walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd walberla::postprocessing
-            walberla::timeloop walberla::vtk FluidParticleCouplingGeneratedLBM )
+    target_link_libraries ( MotionSettlingSphere PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+            walberla::mesa_pd FluidParticleCouplingGeneratedLBM walberla::compiler_flags )
 
 else()
 
 add_executable ( SphereWallCollision SphereWallCollision.cpp )
-target_link_libraries ( SphereWallCollision walberla::blockforest walberla::boundary walberla::core walberla::domain_decomposition
-        walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd walberla::postprocessing
-        walberla::timeloop walberla::vtk )
+target_link_libraries ( SphereWallCollision PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+        walberla::mesa_pd walberla::compiler_flags )
 
 add_executable ( SettlingSphereInBox SettlingSphereInBox.cpp )
-target_link_libraries ( SettlingSphereInBox walberla::blockforest walberla::boundary walberla::core walberla::domain_decomposition
-        walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd walberla::postprocessing
-        walberla::timeloop walberla::vtk )
+target_link_libraries ( SettlingSphereInBox PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+        walberla::mesa_pd walberla::compiler_flags )
 
 add_executable ( SphereMovingWithPrescribedVelocity SphereMovingWithPrescribedVelocity.cpp )
-target_link_libraries ( SphereMovingWithPrescribedVelocity walberla::blockforest walberla::boundary walberla::core walberla::domain_decomposition
-        walberla::field walberla::lbm walberla::mesa_pd walberla::lbm_mesapd_coupling walberla::postprocessing
-        walberla::timeloop walberla::vtk )
+target_link_libraries ( SphereMovingWithPrescribedVelocity PRIVATE walberla::walberla walberla::lbm walberla::mesa_pd
+        walberla::lbm_mesapd_coupling walberla::compiler_flags )
 
 add_executable ( LubricationForceEvaluation LubricationForceEvaluation.cpp )
-target_link_libraries ( LubricationForceEvaluation walberla::blockforest walberla::boundary walberla::core
-        walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-        walberla::postprocessing walberla::timeloop walberla::vtk )
+target_link_libraries ( LubricationForceEvaluation PRIVATE walberla::walberla walberla::lbm
+        walberla::lbm_mesapd_coupling walberla::mesa_pd walberla::compiler_flags )
 
 add_executable ( DragForceSphere DragForceSphere.cpp )
-target_link_libraries ( DragForceSphere walberla::blockforest walberla::boundary walberla::core
-        walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling
-        walberla::mesa_pd walberla::postprocessing walberla::timeloop walberla::vtk )
+target_link_libraries ( DragForceSphere PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+        walberla::mesa_pd walberla::compiler_flags )
 
 add_executable ( ForcesOnSphereNearPlane ForcesOnSphereNearPlane.cpp )
-target_link_libraries ( ForcesOnSphereNearPlane walberla::blockforest walberla::boundary walberla::core
-        walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-        walberla::postprocessing walberla::timeloop walberla::vtk )
+target_link_libraries ( ForcesOnSphereNearPlane PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+        walberla::mesa_pd walberla::compiler_flags )
 
 add_executable ( ObliqueWetCollision ObliqueWetCollision.cpp )
-target_link_libraries ( ObliqueWetCollision walberla::blockforest walberla::boundary walberla::core
-        walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-        walberla::postprocessing walberla::timeloop walberla::vtk )
+target_link_libraries ( ObliqueWetCollision PRIVATE walberla::walberla walberla::lbm walberla::lbm_mesapd_coupling
+        walberla::mesa_pd walberla::compiler_flags )
 
 endif()
 
 add_executable ( ObliqueDryCollision ObliqueDryCollision.cpp )
-target_link_libraries ( ObliqueDryCollision walberla::blockforest walberla::core walberla::mesa_pd
-        walberla::postprocessing )
+target_link_libraries ( ObliqueDryCollision PRIVATE walberla::walberla walberla::mesa_pd walberla::compiler_flags )

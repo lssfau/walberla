@@ -1,0 +1,8 @@
+add_subdirectory(collision_detection)
+add_subdirectory(kernel)
+add_subdirectory(mpi)
+add_subdirectory(domain)
+add_subdirectory(sorting)
+add_subdirectory(vtk)
+add_subdirectory(data)
+add_subdirectory(common)

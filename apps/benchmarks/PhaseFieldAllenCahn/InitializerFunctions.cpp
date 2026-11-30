@@ -17,13 +17,13 @@
 //! \author Markus Holzer <markus.holzer@fau.de>
 //
 //======================================================================================================================
-#include "core/Environment.h"
-#include "core/logging/Initialization.h"
-#include "core/math/Constants.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/logging/Initialization.h"
+#include "walberla/core/math/Constants.h"
 
-#include "field/FlagField.h"
-#include "field/communication/PackInfo.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/communication/PackInfo.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
 namespace walberla
 {

@@ -41,15 +41,6 @@ parse:
         FILE: 1
         CODEGEN_CFG: 1
         OUT_FILES: "*"
-    waLBerla_import:
-      flags:
-        - NO_COMPILER_FLAGS
-        - NO_INCLUDE_DIRS
-        - NO_COMPILE_DEFINITIONS
-    list_minus:
-      kwargs:
-        LIST1: "*"
-        LIST2: "*"
     group_files:
       kwargs:
         FILES: "*"

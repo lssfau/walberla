@@ -28,9 +28,8 @@ foreach(streaming_pattern pull push aa esotwist esopull esopush)
                     )
 
             add_executable ( UniformGridCPU_${config} UniformGridCPU.cpp )
-            target_link_libraries ( UniformGridCPU_${config} walberla::blockforest walberla::boundary
-                    walberla::core walberla::domain_decomposition walberla::field walberla::geometry
-                    walberla::python_coupling walberla::timeloop walberla::vtk UniformGridCPUGenerated_${config} )
+            target_link_libraries ( UniformGridCPU_${config} PRIVATE walberla::walberla walberla::lbm_generated
+                    walberla::python_coupling UniformGridCPUGenerated_${config} walberla::compiler_flags )
 
             # all configs are excluded from all except for pull d3q27.
             if (${streaming_pattern} STREQUAL "pull" AND ${stencil} STREQUAL "d3q27")

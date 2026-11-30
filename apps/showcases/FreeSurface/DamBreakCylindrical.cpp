@@ -20,27 +20,27 @@
 // Martin, Moyce (1952), doi:10.1098/rsta.1952.0006
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
+#include "walberla/blockforest/Initialization.h"
 
-#include "core/Environment.h"
-#include "core/math/DistributedSample.h"
-#include "core/math/Sample.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/math/DistributedSample.h"
+#include "walberla/core/math/Sample.h"
 
-#include "field/Gather.h"
+#include "walberla/field/Gather.h"
 
-#include "lbm/PerformanceLogger.h"
-#include "lbm/field/AddToStorage.h"
-#include "lbm/free_surface/LoadBalancing.h"
-#include "lbm/free_surface/SurfaceMeshWriter.h"
-#include "lbm/free_surface/TotalMassComputer.h"
-#include "lbm/free_surface/VtkWriter.h"
-#include "lbm/free_surface/bubble_model/Geometry.h"
-#include "lbm/free_surface/dynamics/SurfaceDynamicsHandler.h"
-#include "lbm/free_surface/surface_geometry/SurfaceGeometryHandler.h"
-#include "lbm/free_surface/surface_geometry/Utility.h"
-#include "lbm/lattice_model/D3Q19.h"
+#include "walberla/lbm/PerformanceLogger.h"
+#include "walberla/lbm/field/AddToStorage.h"
+#include "walberla/lbm/free_surface/LoadBalancing.h"
+#include "walberla/lbm/free_surface/SurfaceMeshWriter.h"
+#include "walberla/lbm/free_surface/TotalMassComputer.h"
+#include "walberla/lbm/free_surface/VtkWriter.h"
+#include "walberla/lbm/free_surface/bubble_model/Geometry.h"
+#include "walberla/lbm/free_surface/dynamics/SurfaceDynamicsHandler.h"
+#include "walberla/lbm/free_surface/surface_geometry/SurfaceGeometryHandler.h"
+#include "walberla/lbm/free_surface/surface_geometry/Utility.h"
+#include "walberla/lbm/lattice_model/D3Q19.h"
 
-#include "stencil/D3Q27.h"
+#include "walberla/stencil/D3Q27.h"
 
 namespace walberla
 {

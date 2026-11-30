@@ -8,5 +8,5 @@ walberla_generate_sources (DoubleShearLayer SCRIPTS DoubleShearLayerSweeps.py AU
 
 target_link_libraries (
     DoubleShearLayer
-    PRIVATE walberla::v8
+    PRIVATE walberla::v8 walberla::compiler_flags
 )

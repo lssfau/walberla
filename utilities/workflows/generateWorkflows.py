@@ -106,8 +106,8 @@ class ConfigurePreset:
 
         inherits = [f".{frag}" for frag in frags] + [".ci-base"]
 
-        if "mac" in frags:  # V8 and SweepGen don't work right with AppleClang
-            inherits.remove(".sweepgen")
+        if "singlePrecision" in frags:
+            inherits.insert(-1, ".no-metis")
 
         return ConfigurePreset(
             name,
@@ -161,7 +161,7 @@ class WorkflowPreset:
 @dataclass
 class CompilerSpec:
     id: str  # Used for the job name and the CI image tag, e.g. "clang19"
-    family: str  # Compiler family the job adjustments are matched against, e.g. "clang", "gcc", "icx", "AppleClang"
+    family: str  # Compiler family the job adjustments are matched against, e.g. "clang", "gcc", "icx"
     version: (
         int | None
     )  # Major version, or None if not applicable (e.g. the bootstrap compiler)
@@ -213,9 +213,6 @@ class CiConfig:
         # --- Compiler specific adjustments ---
 
         match compiler.family, compiler.version:
-            case "AppleClang", _:
-                spec.extends = ".testsuite-base-MacOS"
-                spec.image = None
             case "clang", _:
                 # The clang from spack cannot fine omp without the patch.
                 spec.before_script.append(
@@ -335,6 +332,7 @@ def get_cmake_presets() -> CMakePresets:
             "debug",
             "hybrid",
             "cuda",
+            "no-codegen",
             name=".ci-clang-tidy",
             generator="Unix Makefiles",
             cacheVariables={

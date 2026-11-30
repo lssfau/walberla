@@ -14,13 +14,11 @@ waLBerla_generate_target_from_python(NAME BenchmarkPhaseFieldCodeGen
 
 if (WALBERLA_BUILD_WITH_GPU_SUPPORT )
     add_executable ( benchmark_multiphase benchmark_multiphase.cpp InitializerFunctions.cpp multiphase_codegen.py )
-    target_link_libraries ( benchmark_multiphase walberla::blockforest walberla::core walberla::gpu walberla::field
-            walberla::postprocessing walberla::python_coupling walberla::lbm_generated walberla::geometry
-            walberla::timeloop BenchmarkPhaseFieldCodeGen )
+    target_link_libraries ( benchmark_multiphase PRIVATE walberla::walberla walberla::gpu walberla::python_coupling
+            walberla::lbm_generated BenchmarkPhaseFieldCodeGen walberla::compiler_flags )
 else ()
     add_executable ( benchmark_multiphase benchmark_multiphase.cpp InitializerFunctions.cpp multiphase_codegen.py )
-    target_link_libraries ( benchmark_multiphase walberla::blockforest walberla::core walberla::field
-            walberla::postprocessing walberla::python_coupling walberla::lbm_generated walberla::geometry
-            walberla::timeloop BenchmarkPhaseFieldCodeGen )
+    target_link_libraries ( benchmark_multiphase PRIVATE walberla::walberla walberla::python_coupling
+            walberla::lbm_generated BenchmarkPhaseFieldCodeGen walberla::compiler_flags )
 endif (WALBERLA_BUILD_WITH_GPU_SUPPORT )
 

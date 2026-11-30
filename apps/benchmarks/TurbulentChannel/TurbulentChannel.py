@@ -25,7 +25,7 @@ info_header = """
 #ifndef TURBULENTCHANNEL_INCLUDES
 #define TURBULENTCHANNEL_INCLUDES
 
-#include <stencil/D{d}Q{q}.h>
+#include <walberla/stencil/D{d}Q{q}.h>
 
 #include "TurbulentChannel_Sweep.h"
 #include "TurbulentChannel_PackInfo.h"

@@ -1,5 +1,5 @@
-#include "core/math/Random.h"
-#include "domain_decomposition/StructuredBlockStorage.h"
+#include "walberla/core/math/Random.h"
+#include "walberla/domain_decomposition/StructuredBlockStorage.h"
 
 
 namespace walberla {

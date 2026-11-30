@@ -19,33 +19,33 @@
 //
 //======================================================================================================================
 
-#include "core/Environment.h"
-#include "core/logging/Initialization.h"
-#include "core/timing/RemainingTimeLogger.h"
-#include "core/timing/TimingPool.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/logging/Initialization.h"
+#include "walberla/core/timing/RemainingTimeLogger.h"
+#include "walberla/core/timing/TimingPool.h"
 
-#include "field/AddToStorage.h"
-#include "field/FlagField.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
-#include "geometry/InitBoundaryHandling.h"
+#include "walberla/geometry/InitBoundaryHandling.h"
 
-#include "python_coupling/CreateConfig.h"
-#include "python_coupling/DictWrapper.h"
-#include "python_coupling/PythonCallback.h"
+#include "walberla/python_coupling/CreateConfig.h"
+#include "walberla/python_coupling/DictWrapper.h"
+#include "walberla/python_coupling/PythonCallback.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
 #include <cmath>
 
 #include "GridGeneration.h"
 #include "LdcSetup.h"
 #include "NonUniformGridCPUInfoHeader.h"
-#include "lbm_generated/communication/NonuniformGeneratedPdfPackInfo.h"
-#include "lbm_generated/evaluation/PerformanceEvaluation.h"
-#include "lbm_generated/field/AddToStorage.h"
-#include "lbm_generated/field/PdfField.h"
-#include "lbm_generated/refinement/BasicRecursiveTimeStep.h"
+#include "walberla/lbm_generated/communication/NonuniformGeneratedPdfPackInfo.h"
+#include "walberla/lbm_generated/evaluation/PerformanceEvaluation.h"
+#include "walberla/lbm_generated/field/AddToStorage.h"
+#include "walberla/lbm_generated/field/PdfField.h"
+#include "walberla/lbm_generated/refinement/BasicRecursiveTimeStep.h"
 
 using namespace walberla;
 

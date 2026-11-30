@@ -18,17 +18,17 @@
 //
 //======================================================================================================================
 
-#include "blockforest/all.h"
+#include "walberla/blockforest/all.h"
 
-#include "core/all.h"
+#include "walberla/core/all.h"
 
-#include "domain_decomposition/SharedSweep.h"
+#include "walberla/domain_decomposition/SharedSweep.h"
 
-#include "stencil/all.h"
+#include "walberla/stencil/all.h"
 
-#include "timeloop/all.h"
+#include "walberla/timeloop/all.h"
 
-#include "vtk/all.h"
+#include "walberla/vtk/all.h"
 
 #include "gen/DoubleShearLayerSweeps.hpp"
 #include "walberla/v8/HaloExchange.hpp"

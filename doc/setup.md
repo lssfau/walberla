@@ -96,13 +96,12 @@ you can define your own user specific presets and workflows as `CMakeUserPresets
 
 ```json
 {
-   "version": 6,
+   "version": 10,
    "cmakeMinimumRequired": {
-      "major": 3,
-      "minor": 25,
+      "major": 4,
+      "minor": 2,
       "patch": 0
    },
-   "include": ["utilities/workflows/cmake-fragments.json"],
    "configurePresets": [],
    "buildPresets": [],
    "testPresets": [],
@@ -136,10 +135,10 @@ content:
 
 ```json
 {
-   "version": 6,
+   "version": 10,
    "cmakeMinimumRequired": {
-      "major": 3,
-      "minor": 24,
+      "major": 4,
+      "minor": 2,
       "patch": 0
    },
    "configurePresets": [
@@ -186,10 +185,10 @@ This will set up the CMake build tree at the `build/debug` subfolder.
 ### Validate the Build
 
 To validate that the build system was correctly configured, navigate to the newly created subfolder `build/debug`.
-There, run the following command to build the `UniformGridBenchmark` target to check if the framework successfully compiles:
+There, run the following command to build the primary library target `walberla_walberla` to check if the framework compiles successfully:
 
 ```bash
-cmake --build . --target UniformGridBenchmark
+cmake --build . --target walberla_walberla
 ```
 
 ### MPI
@@ -521,7 +520,7 @@ cmake \
 
 ## OpenMesh for Geometry Processing
 
-WaLBerla's `mesh_common` and `mesh` modules couple with [OpenMesh](https://www.graphics.rwth-aachen.de/software/openmesh/download),
+WaLBerla's `mesh` module couple with [OpenMesh](https://www.graphics.rwth-aachen.de/software/openmesh/download),
 an open-source tool developed at RWTH Aachen,
 to import and handle surface meshes of geometric objects.
 

@@ -19,8 +19,7 @@ foreach(collision_setup cumulant-allOne cumulant cumulant-L1p000 cumulant-L0p100
             InfoHeader.h
     )
 
-    set( KHI_DEPENDENCIES walberla::blockforest walberla::core walberla::domain_decomposition walberla::field
-            walberla::geometry walberla::timeloop walberla::lbm walberla::stencil walberla::vtk
+    set( KHI_DEPENDENCIES walberla::walberla walberla::lbm walberla::lbm_generated
             walberla::python_coupling KHI_CodeGeneration_${config} )
 
     if(WALBERLA_BUILD_WITH_GPU_SUPPORT)
@@ -28,5 +27,5 @@ foreach(collision_setup cumulant-allOne cumulant cumulant-L1p000 cumulant-L0p100
     endif()
 
     add_executable ( KHI_${config} KHI.cpp )
-    target_link_libraries ( KHI_${config} ${KHI_DEPENDENCIES} )
+    target_link_libraries ( KHI_${config} PRIVATE ${KHI_DEPENDENCIES} walberla::compiler_flags )
 endforeach()

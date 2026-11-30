@@ -1,4 +1,57 @@
-# Changelog
+# Changelog {#changelog}
+
+## [7.5] - in preparation
+
+### Major Repository Refactoring
+
+The 7.5 release of waLBerla brings a drastic and complete refactoring of the project's physical structure and build system.
+This entails a number of **breaking changes** in how waLBerla is included into other projects.
+These are marked below.
+
+#### tl;dr Upgrading from 7.4 to 7.5
+
+When moving your project to waLBerla 7.5, you will have to:
+ - Upgrade your minimum CMake version to >= 4.2
+ - Change all your `#include` statements for walberla headers by prepending `walberla/` to them; e.g. `#include "core/all.h"` becomes `#include "walberla/core/all.h"`
+ - Update your CMake targets to link against the new umbrella library `walberla::walberla`, and remove linkage to the now-deprecated old framework targets (see below)
+
+### Refactored Module Structure
+
+ - **Breaking Change:** `#include` directives for waLBerla header files must now include the prefix `walberla/`; e.g. `#include "walberla/core/all.h"` instead of `#include "core/all.h"`
+ - Introduce the new umbrella library `walberla::walberla` that encapsulates all primary framework modules
+ - The following modules have been subsumed into `walberla::walberla`; their CMake targets are deprecated and will be removed in waLBerla 7.6:
+    - `core`
+    - `blockforest`
+    - `boundary`
+    - `communication`
+    - `domain_decomposition`
+    - `field`
+    - `geometry`
+    - `postprocessing`
+    - `stencil`
+    - `timeloop`
+    - `vtk`
+ - **Breaking Change:** The modules `mesh_common` and `mesh` have been consolidated into a single module `mesh`; `mesh_common` has been removed
+ - The target `walberla::gpu` is now entirely inaccessible if waLBerla is built without GPU support (previously its headers could still be included).
+ - The modules `executiontree`, `fft`, `gather` and `simd` are deprecated and slated for removal in the upcoming release 7.6. 
+
+### CMake
+
+ - Minimum CMake version raised to 4.2
+ - All globally and directory-scoped compiler settings have been removed and including waLBerla will no longer modify the compiler settings of downstream projects
+ - Compiler settings are now managed on a per-target basis using the `walberla::compiler_flags` interface target, which sets compiler and linker options according to waLBerla's build configuration.
+ - Remove support for the following compilers:
+   - Classic Intel C++ Compiler (`icpc`)
+   - Cray Compiler
+   - IBM C++ Compiler
+   - Fujitsu LLVM Compiler
+   - AppleClang
+
+### CUDA + HIP
+
+ - Linking against `walberla::walberla` will now set `-expt-relaxed-constexpr` for CUDA source files
+ - Move the portable standard library proxy `Stdlib.hpp` from `core` to `v8` (now usable via `#include "walberla/v8/Stdlib.hpp"`)
+ - Fix various errors that prevented waLBerla from compiling with ROCm 7.x and 10.x
 
 ## [7.4] - 2026-10-27
 

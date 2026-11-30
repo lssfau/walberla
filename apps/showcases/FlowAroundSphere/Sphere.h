@@ -19,21 +19,21 @@
 //======================================================================================================================
 #pragma once
 
-#include "blockforest/SetupBlock.h"
-#include "blockforest/SetupBlockForest.h"
-#include "blockforest/StructuredBlockForest.h"
+#include "walberla/blockforest/SetupBlock.h"
+#include "walberla/blockforest/SetupBlockForest.h"
+#include "walberla/blockforest/StructuredBlockForest.h"
 
-#include "domain_decomposition/IBlock.h"
+#include "walberla/domain_decomposition/IBlock.h"
 
-#include "field/FlagUID.h"
+#include "walberla/field/FlagUID.h"
 
-#include "core/DataTypes.h"
-#include "core/math/AABB.h"
-#include "core/math/Vector3.h"
-#include "core/cell/Cell.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/math/AABB.h"
+#include "walberla/core/math/Vector3.h"
+#include "walberla/core/cell/Cell.h"
 
-#include "stencil/D3Q7.h"
-#include "stencil/D3Q27.h"
+#include "walberla/stencil/D3Q7.h"
+#include "walberla/stencil/D3Q27.h"
 
 #include "Types.h"
 #include "Setup.h"

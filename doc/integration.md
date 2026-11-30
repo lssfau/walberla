@@ -60,3 +60,20 @@ option( WALBERLA_BUILD_WITH_OPENMP "" ON )
 
 add_subdirectory( walberla )
 ```
+
+## Compiler flags in your project {#consumer-compiler-flags}
+
+waLBerla compiles its own targets with its compiler flags, for example warnings, `-march=native` and sanitizers.
+These flags do not go to your targets when your targets link waLBerla.
+Thus, your own settings for warnings and optimization stay in effect.
+
+Your targets get only the items that are necessary to use waLBerla.
+If you enable `WALBERLA_STL_BOUNDS_CHECKS`, your targets get the debug mode of the standard library.
+If you enable sanitizers, gcov or gprof, your targets get the link flags of these tools.
+
+To build your downstream applications with the same compiler settings as waLBerla,
+link your targets to `walberla::compiler_flags`:
+
+```CMake
+target_link_libraries( my_app PRIVATE walberla::walberla walberla::compiler_flags )
+```

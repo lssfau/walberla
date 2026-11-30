@@ -12,6 +12,17 @@ These are the documentation pages for the project's C++ code base.
 
 @RELEASE_NOTE@
 
+\attention
+\parblock **Breaking Changes in waLBerla 7.5:**
+The 7.5 release of waLBerla brings a complete refactoring of the project's physical structure and build system.
+When moving your project to waLBerla 7.5, you will have to:
+ - Upgrade your minimum CMake version to >= 4.2
+ - Change all your `#include` statements for walberla headers by prepending `walberla/` to them; e.g. `#include "core/all.h"` becomes `#include "walberla/core/all.h"`
+ - Update your CMake targets to link against the new umbrella library `walberla::walberla`, and remove linkage to the now-deprecated old framework targets.
+
+For more details please refer to the \ref changelog.
+\endparblock
+
 \section mainpage-getting-started Getting Started
 
 On the following pages, you can find instructions on downloading and

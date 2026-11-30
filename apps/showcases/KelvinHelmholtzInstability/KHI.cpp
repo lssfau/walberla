@@ -23,46 +23,46 @@
 #include <string>
 #include <iostream>
 
-#include <blockforest/all.h>
+#include <walberla/blockforest/all.h>
 
-#include <core/all.h>
+#include <walberla/core/all.h>
 
-#include <domain_decomposition/all.h>
+#include <walberla/domain_decomposition/all.h>
 
-#include <field/all.h>
-#include <field/vtk/VTKWriter.h>
+#include <walberla/field/all.h>
+#include <walberla/field/vtk/VTKWriter.h>
 
-#include <geometry/all.h>
-
-#ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
-   #include "gpu/AddGPUFieldToStorage.h"
-   #include "gpu/DeviceSelectMPI.h"
-   #include "gpu/FieldCopy.h"
-   #include "gpu/GPUWrapper.h"
-   #include "gpu/HostFieldAllocator.h"
-   #include "gpu/ParallelStreams.h"
-   #include "gpu/communication/UniformGPUScheme.h"
-   #include "gpu/timing/DeviceTimingPool.h"
-   #include "gpu/timeloop/DeviceSweepTimeloop.h"
-#endif
-
-#include <lbm/all.h>
-
-#include "lbm_generated/field/PdfField.h"
-#include "lbm_generated/field/AddToStorage.h"
-#include "lbm_generated/evaluation/PerformanceEvaluation.h"
-#include "lbm_generated/communication/UniformGeneratedPdfPackInfo.h"
+#include <walberla/geometry/all.h>
 
 #ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
-   #include "lbm_generated/gpu/UniformGeneratedGPUPdfPackInfo.h"
-   #include "lbm_generated/gpu/GPUPdfField.h"
-   #include "lbm_generated/gpu/AddToStorage.h"
+   #include "walberla/gpu/AddGPUFieldToStorage.h"
+   #include "walberla/gpu/DeviceSelectMPI.h"
+   #include "walberla/gpu/FieldCopy.h"
+   #include "walberla/gpu/GPUWrapper.h"
+   #include "walberla/gpu/HostFieldAllocator.h"
+   #include "walberla/gpu/ParallelStreams.h"
+   #include "walberla/gpu/communication/UniformGPUScheme.h"
+   #include "walberla/gpu/timing/DeviceTimingPool.h"
+   #include "walberla/gpu/timeloop/DeviceSweepTimeloop.h"
 #endif
 
-#include "python_coupling/CreateConfig.h"
-#include "python_coupling/DictWrapper.h"
+#include <walberla/lbm/all.h>
 
-#include <timeloop/all.h>
+#include "walberla/lbm_generated/field/PdfField.h"
+#include "walberla/lbm_generated/field/AddToStorage.h"
+#include "walberla/lbm_generated/evaluation/PerformanceEvaluation.h"
+#include "walberla/lbm_generated/communication/UniformGeneratedPdfPackInfo.h"
+
+#ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
+   #include "walberla/lbm_generated/gpu/UniformGeneratedGPUPdfPackInfo.h"
+   #include "walberla/lbm_generated/gpu/GPUPdfField.h"
+   #include "walberla/lbm_generated/gpu/AddToStorage.h"
+#endif
+
+#include "walberla/python_coupling/CreateConfig.h"
+#include "walberla/python_coupling/DictWrapper.h"
+
+#include <walberla/timeloop/all.h>
 
 //    Codegen Includes
 #include "InfoHeader.h"

@@ -1,4 +1,4 @@
-# waLBerla Continuous Integration Workflows {#ci-workflows}
+@page ci-workflows waLBerla Continuous Integration Workflows
 
 The directory `utilities/workflows` holds the infrastructure and utilities that power
 waLBerla's continuous integration and testing (CI) workflows.

@@ -1,4 +1,4 @@
-# Using clang-tidy on waLBerla {#clang-tidy}
+@page clang-tidy Using clang-tidy on waLBerla
 
 See also the [Clang-Tidy Documentation](https://clang.llvm.org/extra/clang-tidy/).
 
@@ -25,40 +25,39 @@ a build system that can be used for clang-tidy analysis:
 
 ```JSON
 {
-  "version": 6,
+  "version": 10,
   "cmakeMinimumRequired": {
-    "major": 3,
-    "minor": 23,
+    "major": 4,
+    "minor": 2,
     "patch": 0
   },
   "configurePresets": [
     {
-      "name": "clang-tidy",
-      "generator": "Unix Makefiles",
-      "binaryDir": "${sourceDir}/build/clang-tidy",
+      "name": "my-clang-tidy",
+      "inherits": [
+        ".hybrid",
+        ".sweepgen",
+        ".python",
+        ".make",
+        ".openmesh",
+        ".debug",
+        ".user-base"
+      ],
       "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
-        "WALBERLA_BUFFER_DEBUG": true,
-        "WALBERLA_BUILD_TESTS": true,
-        "WALBERLA_BUILD_BENCHMARKS": true,
-        "WALBERLA_BUILD_TUTORIALS": true,
-        "WALBERLA_BUILD_TOOLS": true,
-        "WALBERLA_BUILD_WITH_MPI": true,
-        "WALBERLA_BUILD_WITH_OPENMP": true,
-        "CMAKE_BUILD_TYPE": "Debug",
-        "WALBERLA_BUILD_WITH_METIS": true,
-        "WALBERLA_BUILD_WITH_PARMETIS": true,
-        "WALBERLA_BUILD_WITH_OPENMESH": true,
-        "WALBERLA_DOUBLE_ACCURACY": true,
-        "WALBERLA_LOGLEVEL": "DETAIL"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true
+      },
+      "environment": {
+        "CC": "clang",
+        "CXX": "clang++"
       }
-    },
+    }
   ]
 }
+
 ```
 
 The above configuration:
- - requires that *OpenMesh* is installed - if you do not plan on analyzing the `mesh_common` and `mesh` modules,
+ - requires that *OpenMesh* is installed - if you do not plan on analyzing the `mesh` module,
    you can set `WALBERLA_BUILD_WITH_OPENMESH` to `false`.
  - requires that *Metis* and *ParMetis* are installed - if you do not plan to analyze the Metis-dependent code
    in `core` and `blockforest`, you can set `WALBERLA_BUILD_WITH_METIS` and `WALBERLA_BUILD_WITH_PARMETIS` to `false`.
