@@ -8,8 +8,8 @@ if( WALBERLA_BUILD_WITH_CODEGEN AND WALBERLA_BUILD_LEGACY_LBM )
         OUT_FILES HeatEquationKernel.cpp HeatEquationKernel.h )
 
     add_executable( 01_CodegenHeatEquation 01_CodegenHeatEquation.cpp )
-    target_link_libraries ( 01_CodegenHeatEquation walberla::blockforest walberla::core walberla::field
-            walberla::stencil walberla::timeloop walberla::vtk walberla::pde CodegenHeatEquationKernel )
+    target_link_libraries ( 01_CodegenHeatEquation PRIVATE walberla::walberla walberla::pde CodegenHeatEquationKernel
+            walberla::compiler_flags )
 
     #   Tutorial 2: lbmpy Lattice Model Generation
     waLBerla_link_files_to_builddir( *.prm )
@@ -20,9 +20,8 @@ if( WALBERLA_BUILD_WITH_CODEGEN AND WALBERLA_BUILD_LEGACY_LBM )
                     SRTPackInfo.cpp SRTPackInfo.h )
 
     add_executable ( 02_LBMLatticeModelGenerationApp 02_LBMLatticeModelGeneration.cpp )
-    target_link_libraries( 02_LBMLatticeModelGenerationApp walberla::blockforest walberla::core
-            walberla::domain_decomposition walberla::field walberla::geometry walberla::timeloop
-            walberla::lbm walberla::stencil walberla::vtk 02_LBMLatticeModelGenerationPython )
+    target_link_libraries( 02_LBMLatticeModelGenerationApp PRIVATE walberla::walberla walberla::lbm
+            02_LBMLatticeModelGenerationPython walberla::compiler_flags )
 
     #   Tutorial 3: Advanced lbmpy Code Generation
     walberla_generate_target_from_python( NAME 03_AdvancedLBMCodegenPython
@@ -34,20 +33,18 @@ if( WALBERLA_BUILD_WITH_CODEGEN AND WALBERLA_BUILD_LEGACY_LBM )
 
     if(WALBERLA_BUILD_WITH_GPU_SUPPORT)
         add_executable ( 03_AdvancedLBMCodegenApp 03_AdvancedLBMCodegen.cpp )
-        target_link_libraries ( 03_AdvancedLBMCodegenApp walberla::blockforest walberla::gpu walberla::core
-                walberla::domain_decomposition walberla::field walberla::geometry walberla::timeloop walberla::lbm
-                walberla::stencil walberla::vtk 03_AdvancedLBMCodegenPython )
+        target_link_libraries ( 03_AdvancedLBMCodegenApp PRIVATE walberla::walberla walberla::gpu walberla::lbm
+                03_AdvancedLBMCodegenPython walberla::compiler_flags )
     else()
         add_executable ( 03_AdvancedLBMCodegenApp 03_AdvancedLBMCodegen.cpp )
-        target_link_libraries ( 03_AdvancedLBMCodegenApp walberla::blockforest walberla::core
-                walberla::domain_decomposition walberla::field walberla::geometry
-                walberla::timeloop walberla::lbm walberla::stencil walberla::vtk 03_AdvancedLBMCodegenPython )
+        target_link_libraries ( 03_AdvancedLBMCodegenApp PRIVATE walberla::walberla walberla::lbm
+                03_AdvancedLBMCodegenPython walberla::compiler_flags )
     endif()
 
     #   Tutorial 4: Advanced lbmpy Code Generation with Complex geometry
     if ( WALBERLA_BUILD_WITH_OPENMESH )
 
-        # Links obj files in PROJECT_ROOT_DIR/geometry to build dir.
+        # Links obj files in PROJECT_ROOT_DIR/extra/mesh/data to build dir.
         waLBerla_link_geometry_to_builddir(cube.obj)
         waLBerla_link_geometry_to_builddir(bunny.obj)
         
@@ -67,9 +64,8 @@ if( WALBERLA_BUILD_WITH_CODEGEN AND WALBERLA_BUILD_LEGACY_LBM )
             InfoHeader.h
         )
 
-        set( TUT4_DEPENDENCIES walberla::blockforest walberla::boundary walberla::core walberla::field
-                walberla::geometry walberla::lbm walberla::lbm_generated walberla::mesh walberla::python_coupling
-                walberla::stencil walberla::timeloop walberla::vtk 04_LBComplexGeometryPython )
+        set( TUT4_DEPENDENCIES walberla::walberla walberla::lbm walberla::lbm_generated walberla::mesh
+                walberla::python_coupling 04_LBComplexGeometryPython )
         
         if(WALBERLA_BUILD_WITH_GPU_SUPPORT)
             list(APPEND TUT4_DEPENDENCIES walberla::gpu)
@@ -83,7 +79,7 @@ if( WALBERLA_BUILD_WITH_CODEGEN AND WALBERLA_BUILD_LEGACY_LBM )
             )
 
         add_executable ( 04_LBComplexGeometryCodeGen 04_LBComplexGeometry.cpp )
-        target_link_libraries( 04_LBComplexGeometryCodeGen ${TUT4_DEPENDENCIES} )
+        target_link_libraries( 04_LBComplexGeometryCodeGen PRIVATE ${TUT4_DEPENDENCIES} walberla::compiler_flags )
     endif()
 
 endif()

@@ -19,35 +19,39 @@
 //
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
 
-#include "core/DataTypes.h"
-#include "core/Environment.h"
-#include "core/grid_generator/SCIterator.h"
-#include "core/logging/all.h"
-#include "core/timing/RemainingTimeLogger.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/grid_generator/SCIterator.h"
+#include "walberla/core/logging/all.h"
+#include "walberla/core/timing/RemainingTimeLogger.h"
 
-#include "field/vtk/all.h"
+#include "walberla/field/vtk/all.h"
 
-#include "geometry/InitBoundaryHandling.h"
+#include "walberla/geometry/InitBoundaryHandling.h"
 
-#include "gpu/DeviceSelectMPI.h"
-#include "gpu/communication/UniformGPUScheme.h"
+#ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
+#   include "walberla/gpu/DeviceSelectMPI.h"
+#   include "walberla/gpu/communication/UniformGPUScheme.h"
+#endif
 
-#include "lbm/PerformanceLogger.h"
-#include "lbm/vtk/all.h"
+#include "walberla/lbm/PerformanceLogger.h"
+#include "walberla/lbm/vtk/all.h"
 
-#include "lbm_generated/communication/UniformGeneratedPdfPackInfo.h"
-#include "lbm_generated/field/AddToStorage.h"
-#include "lbm_generated/field/PdfField.h"
-#include "lbm_generated/gpu/AddToStorage.h"
-#include "lbm_generated/gpu/GPUPdfField.h"
-#include "lbm_generated/gpu/UniformGeneratedGPUPdfPackInfo.h"
+#include "walberla/lbm_generated/communication/UniformGeneratedPdfPackInfo.h"
+#include "walberla/lbm_generated/field/AddToStorage.h"
+#include "walberla/lbm_generated/field/PdfField.h"
+#ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
+#   include "walberla/lbm_generated/gpu/AddToStorage.h"
+#   include "walberla/lbm_generated/gpu/GPUPdfField.h"
+#   include "walberla/lbm_generated/gpu/UniformGeneratedGPUPdfPackInfo.h"
+#endif
 
-#include "lbm_mesapd_coupling/DataTypesCodegen.h"
-#include "lbm_mesapd_coupling/partially_saturated_cells_method/codegen/PSMSweepCollection.h"
-#include "lbm_mesapd_coupling/utility/ParticleSelector.h"
+#include "walberla/lbm_mesapd_coupling/DataTypesCodegen.h"
+#include "walberla/lbm_mesapd_coupling/partially_saturated_cells_method/codegen/PSMSweepCollection.h"
+#include "walberla/lbm_mesapd_coupling/utility/ParticleSelector.h"
 
 #include "mesa_pd/data/DataTypes.h"
 #include "mesa_pd/data/ParticleAccessorWithShape.h"
@@ -58,9 +62,9 @@
 #include "mesa_pd/mpi/SyncNextNeighbors.h"
 #include "mesa_pd/vtk/ParticleVtkOutput.h"
 
-#include "sqlite/SQLite.h"
+#include "walberla/sqlite/SQLite.h"
 
-#include "vtk/all.h"
+#include "walberla/vtk/all.h"
 
 #include "LBM_InfoHeader.h"
 #include "PSMSweep.h"
@@ -80,7 +84,9 @@ using FlagField_T = FlagField< flag_t >;
 
 using StorageSpecification_T = lbm::LBMStorageSpecification;
 using PdfField_T             = lbm_generated::PdfField< StorageSpecification_T >;
-using GPUPdfField_T          = lbm_generated::GPUPdfField< StorageSpecification_T >;
+#ifdef WALBERLA_BUILD_WITH_GPU_SUPPORT
+using GPUPdfField_T = lbm_generated::GPUPdfField< StorageSpecification_T >;
+#endif
 using BoundaryCollection_T   = lbm::LBMBoundaryCollection< FlagField_T >;
 using SweepCollection_T      = lbm::LBMSweepCollection;
 

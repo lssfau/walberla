@@ -19,9 +19,9 @@
 //======================================================================================================================
 #pragma once
 
-#include "core/config/Config.h"
-#include "core/DataTypes.h"
-#include "core/math/Vector3.h"
+#include "walberla/core/config/Config.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/math/Vector3.h"
 
 #include <string>
 

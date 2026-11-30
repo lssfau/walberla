@@ -1,7 +1,7 @@
-#include "domain_decomposition/BlockDataID.h"
-#include "domain_decomposition/IBlock.h"
-#include "field/GhostLayerField.h"
-#include "stencil/Directions.h"
+#include "walberla/domain_decomposition/BlockDataID.h"
+#include "walberla/domain_decomposition/IBlock.h"
+#include "walberla/field/GhostLayerField.h"
+#include "walberla/stencil/Directions.h"
 
 
 namespace walberla {

@@ -17,39 +17,39 @@
 //! \author Markus Holzer <markus.holzer@fau.de>
 //
 //======================================================================================================================
-#include "blockforest/Initialization.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
 
-#include "core/Environment.h"
-#include "core/logging/Initialization.h"
-#include "core/math/Constants.h"
-#include "core/math/IntegerFactorization.h"
-#include "core/timing/RemainingTimeLogger.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/logging/Initialization.h"
+#include "walberla/core/math/Constants.h"
+#include "walberla/core/math/IntegerFactorization.h"
+#include "walberla/core/timing/RemainingTimeLogger.h"
 
 #if defined(WALBERLA_BUILD_WITH_GPU_SUPPORT)
-#include "gpu/GPURAII.h"
-#include "gpu/GPUWrapper.h"
-#include "gpu/ErrorChecking.h"
-#include "gpu/AddGPUFieldToStorage.h"
-#include "gpu/DeviceSelectMPI.h"
-#include "gpu/communication/UniformGPUScheme.h"
+#include "walberla/gpu/GPURAII.h"
+#include "walberla/gpu/GPUWrapper.h"
+#include "walberla/gpu/ErrorChecking.h"
+#include "walberla/gpu/AddGPUFieldToStorage.h"
+#include "walberla/gpu/DeviceSelectMPI.h"
+#include "walberla/gpu/communication/UniformGPUScheme.h"
 #endif
 
-#include "field/AddToStorage.h"
-#include "field/FlagField.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
-#include "geometry/InitBoundaryHandling.h"
-#include "geometry/mesh/TriangleMeshIO.h"
+#include "walberla/geometry/InitBoundaryHandling.h"
+#include "walberla/geometry/mesh/TriangleMeshIO.h"
 
-#include "lbm/PerformanceEvaluation.h"
+#include "walberla/lbm/PerformanceEvaluation.h"
 
-#include "postprocessing/FieldToSurfaceMesh.h"
+#include "walberla/postprocessing/FieldToSurfaceMesh.h"
 
-#include "python_coupling/CreateConfig.h"
-#include "python_coupling/PythonCallback.h"
+#include "walberla/python_coupling/CreateConfig.h"
+#include "walberla/python_coupling/PythonCallback.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
 #include "GenDefines.h"
 #include "InitializerFunctions.h"

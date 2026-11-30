@@ -19,11 +19,11 @@
 //======================================================================================================================
 # pragma once
 
-#include "core/config/Config.h"
-#include "core/math/Constants.h"
-#include "core/math/Sample.h"
+#include "walberla/core/config/Config.h"
+#include "walberla/core/math/Constants.h"
+#include "walberla/core/math/Sample.h"
 
-#include "lbm_generated/field/PdfField.h"
+#include "walberla/lbm_generated/field/PdfField.h"
 
 #include "Types.h"
 #include "Setup.h"

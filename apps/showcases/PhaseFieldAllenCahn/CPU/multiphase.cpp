@@ -17,29 +17,29 @@
 //! \author Markus Holzer <markus.holzer@fau.de>
 //
 //======================================================================================================================
-#include "blockforest/Initialization.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
 
-#include "core/Environment.h"
-#include "core/logging/Initialization.h"
-#include "core/math/Constants.h"
-#include "core/timing/RemainingTimeLogger.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/logging/Initialization.h"
+#include "walberla/core/math/Constants.h"
+#include "walberla/core/timing/RemainingTimeLogger.h"
 
-#include "field/AddToStorage.h"
-#include "field/FlagField.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
-#include "geometry/InitBoundaryHandling.h"
-#include "geometry/mesh/TriangleMeshIO.h"
+#include "walberla/geometry/InitBoundaryHandling.h"
+#include "walberla/geometry/mesh/TriangleMeshIO.h"
 
-#include "lbm/PerformanceEvaluation.h"
+#include "walberla/lbm/PerformanceEvaluation.h"
 
-#include "postprocessing/FieldToSurfaceMesh.h"
+#include "walberla/postprocessing/FieldToSurfaceMesh.h"
 
-#include "python_coupling/CreateConfig.h"
-#include "python_coupling/PythonCallback.h"
+#include "walberla/python_coupling/CreateConfig.h"
+#include "walberla/python_coupling/PythonCallback.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
 #include "GenDefines.h"
 #include "InitializerFunctions.h"

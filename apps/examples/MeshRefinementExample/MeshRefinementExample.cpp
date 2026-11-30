@@ -18,18 +18,18 @@
 //
 //======================================================================================================================
 
-#include "blockforest/all.h"
-#include "core/all.h"
-#include "domain_decomposition/all.h"
-#include "field/all.h"
-#include "geometry/all.h"
-#include "lbm/all.h"
-#include "lbm_generated/field/PdfField.h"
-#include "lbm_generated/field/AddToStorage.h"
-#include "lbm_generated/evaluation/PerformanceEvaluation.h"
-#include "lbm_generated/communication/NonuniformGeneratedPdfPackInfo.h"
-#include "lbm_generated/refinement/BasicRecursiveTimeStep.h"
-#include "timeloop/all.h"
+#include "walberla/blockforest/all.h"
+#include "walberla/core/all.h"
+#include "walberla/domain_decomposition/all.h"
+#include "walberla/field/all.h"
+#include "walberla/geometry/all.h"
+#include "walberla/lbm/all.h"
+#include "walberla/lbm_generated/field/PdfField.h"
+#include "walberla/lbm_generated/field/AddToStorage.h"
+#include "walberla/lbm_generated/evaluation/PerformanceEvaluation.h"
+#include "walberla/lbm_generated/communication/NonuniformGeneratedPdfPackInfo.h"
+#include "walberla/lbm_generated/refinement/BasicRecursiveTimeStep.h"
+#include "walberla/timeloop/all.h"
 
 #include "InfoHeader.h"
 

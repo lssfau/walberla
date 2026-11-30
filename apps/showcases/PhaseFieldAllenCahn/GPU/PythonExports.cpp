@@ -20,13 +20,13 @@
 #include "waLBerlaDefinitions.h"
 #ifdef WALBERLA_BUILD_WITH_PYTHON
 
-#   include "core/math/Constants.h"
+#   include "walberla/core/math/Constants.h"
 
-#   include "field/communication/PackInfo.h"
+#   include "walberla/field/communication/PackInfo.h"
 
-#   include "python_coupling/Manager.h"
-#   include "python_coupling/export/BlockForestExport.h"
-#   include "python_coupling/export/FieldExports.h"
+#   include "walberla/python_coupling/Manager.h"
+#   include "walberla/python_coupling/export/BlockForestExport.h"
+#   include "walberla/python_coupling/export/FieldExports.h"
 
 namespace walberla {
     using flag_t = uint8_t;

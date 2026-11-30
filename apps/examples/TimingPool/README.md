@@ -36,7 +36,7 @@ To inspect Sweep based timer statistics from the Timing Pool,
 the TimingPool header must be included:
 
 ```cpp
-#include "core/timing/TimingPool.h"
+#include "walberla/core/timing/TimingPool.h"
 ```
 
 ### General Scope

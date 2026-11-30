@@ -7,7 +7,7 @@ target_sources (${AppName} PRIVATE ${AppName}.cpp)
 
 target_link_libraries (
     ${AppName}
-    PRIVATE walberla::blockforest walberla::core walberla::field walberla::timeloop
+    PRIVATE walberla::walberla walberla::compiler_flags
 )
 
 add_dependencies (waLBerlaTestsuite ${AppName})

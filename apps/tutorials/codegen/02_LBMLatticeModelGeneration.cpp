@@ -18,23 +18,23 @@
 //
 //======================================================================================================================
 
-#include "blockforest/all.h"
+#include "walberla/blockforest/all.h"
 
-#include "core/all.h"
+#include "walberla/core/all.h"
 
-#include "domain_decomposition/all.h"
+#include "walberla/domain_decomposition/all.h"
 
-#include "field/all.h"
+#include "walberla/field/all.h"
 
-#include "geometry/all.h"
+#include "walberla/geometry/all.h"
 
-#include "lbm/boundary/factories/DefaultBoundaryHandling.h"
-#include "lbm/field/AddToStorage.h"
-#include "lbm/field/PdfField.h"
-#include "lbm/field/initializer/all.h"
-#include "lbm/vtk/VTKOutput.h"
+#include "walberla/lbm/boundary/factories/DefaultBoundaryHandling.h"
+#include "walberla/lbm/field/AddToStorage.h"
+#include "walberla/lbm/field/PdfField.h"
+#include "walberla/lbm/field/initializer/all.h"
+#include "walberla/lbm/vtk/VTKOutput.h"
 
-#include "timeloop/all.h"
+#include "walberla/timeloop/all.h"
 
 //    Codegen Includes
 #include "SRTLatticeModel.h"

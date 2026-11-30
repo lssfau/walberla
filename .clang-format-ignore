@@ -1,0 +1,5 @@
+# Templates for CMake's configure_file(): clang-format would break the placeholder lines.
+**/*.in.h
+**/*.h.in
+**/*.in.cpp
+**/*.cpp.in

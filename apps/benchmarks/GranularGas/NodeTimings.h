@@ -18,12 +18,12 @@
 //
 //======================================================================================================================
 
-#include <core/Abort.h>
-#include <core/Hostname.h>
-#include <core/mpi/Gatherv.h>
-#include <core/logging/Logging.h>
-#include <core/timing/TimingPool.h>
-#include <sqlite/SQLite.h>
+#include <walberla/core/Abort.h>
+#include <walberla/core/Hostname.h>
+#include <walberla/core/mpi/Gatherv.h>
+#include <walberla/core/logging/Logging.h>
+#include <walberla/core/timing/TimingPool.h>
+#include <walberla/sqlite/SQLite.h>
 
 namespace walberla {
 namespace mesa_pd {

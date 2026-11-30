@@ -18,8 +18,8 @@
 //
 //======================================================================================================================
 
-#include "geometry/mesh/TriangleMesh.h"
-#include "geometry/mesh/TriangleMeshIO.h"
+#include "walberla/geometry/mesh/TriangleMesh.h"
+#include "walberla/geometry/mesh/TriangleMeshIO.h"
 
 #include <filesystem>
 #include <fstream>

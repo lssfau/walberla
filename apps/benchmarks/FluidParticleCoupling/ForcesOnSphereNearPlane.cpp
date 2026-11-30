@@ -18,46 +18,46 @@
 //
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
-#include <blockforest/loadbalancing/StaticCurve.h>
-#include <blockforest/SetupBlockForest.h>
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
+#include <walberla/blockforest/loadbalancing/StaticCurve.h>
+#include <walberla/blockforest/SetupBlockForest.h>
 
-#include "boundary/all.h"
+#include "walberla/boundary/all.h"
 
-#include "core/DataTypes.h"
-#include "core/Environment.h"
-#include "core/SharedFunctor.h"
-#include "core/debug/Debug.h"
-#include "core/debug/TestSubsystem.h"
-#include "core/math/all.h"
-#include "core/timing/RemainingTimeLogger.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/SharedFunctor.h"
+#include "walberla/core/debug/Debug.h"
+#include "walberla/core/debug/TestSubsystem.h"
+#include "walberla/core/math/all.h"
+#include "walberla/core/timing/RemainingTimeLogger.h"
 
-#include "domain_decomposition/SharedSweep.h"
+#include "walberla/domain_decomposition/SharedSweep.h"
 
-#include "field/AddToStorage.h"
-#include "field/StabilityChecker.h"
-#include "field/communication/PackInfo.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/StabilityChecker.h"
+#include "walberla/field/communication/PackInfo.h"
 
-#include "lbm/boundary/FreeSlip.h"
-#include "lbm/communication/PdfFieldPackInfo.h"
-#include "lbm/field/AddToStorage.h"
-#include "lbm/field/PdfField.h"
-#include "lbm/lattice_model/D3Q19.h"
-#include "lbm/sweeps/CellwiseSweep.h"
-#include "lbm/sweeps/SweepWrappers.h"
+#include "walberla/lbm/boundary/FreeSlip.h"
+#include "walberla/lbm/communication/PdfFieldPackInfo.h"
+#include "walberla/lbm/field/AddToStorage.h"
+#include "walberla/lbm/field/PdfField.h"
+#include "walberla/lbm/lattice_model/D3Q19.h"
+#include "walberla/lbm/sweeps/CellwiseSweep.h"
+#include "walberla/lbm/sweeps/SweepWrappers.h"
 
-#include "lbm_mesapd_coupling/mapping/ParticleMapping.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/MovingParticleMapping.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/boundary/SimpleBB.h"
-#include "lbm_mesapd_coupling/momentum_exchange_method/boundary/CurvedLinear.h"
-#include "lbm_mesapd_coupling/utility/AddForceOnParticlesKernel.h"
-#include "lbm_mesapd_coupling/utility/ParticleSelector.h"
-#include "lbm_mesapd_coupling/DataTypes.h"
-#include "lbm_mesapd_coupling/utility/AverageHydrodynamicForceTorqueKernel.h"
-#include "lbm_mesapd_coupling/utility/InitializeHydrodynamicForceTorqueForAveragingKernel.h"
-#include "lbm_mesapd_coupling/utility/ResetHydrodynamicForceTorqueKernel.h"
-#include "lbm_mesapd_coupling/utility/OmegaBulkAdaption.h"
+#include "walberla/lbm_mesapd_coupling/mapping/ParticleMapping.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/MovingParticleMapping.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/boundary/SimpleBB.h"
+#include "walberla/lbm_mesapd_coupling/momentum_exchange_method/boundary/CurvedLinear.h"
+#include "walberla/lbm_mesapd_coupling/utility/AddForceOnParticlesKernel.h"
+#include "walberla/lbm_mesapd_coupling/utility/ParticleSelector.h"
+#include "walberla/lbm_mesapd_coupling/DataTypes.h"
+#include "walberla/lbm_mesapd_coupling/utility/AverageHydrodynamicForceTorqueKernel.h"
+#include "walberla/lbm_mesapd_coupling/utility/InitializeHydrodynamicForceTorqueForAveragingKernel.h"
+#include "walberla/lbm_mesapd_coupling/utility/ResetHydrodynamicForceTorqueKernel.h"
+#include "walberla/lbm_mesapd_coupling/utility/OmegaBulkAdaption.h"
 
 #include "mesa_pd/data/ParticleAccessorWithShape.h"
 #include "mesa_pd/data/ParticleStorage.h"
@@ -73,11 +73,11 @@
 #include "mesa_pd/mpi/notifications/HydrodynamicForceTorqueNotification.h"
 #include "mesa_pd/vtk/ParticleVtkOutput.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
-#include "vtk/all.h"
-#include "field/vtk/all.h"
-#include "lbm/vtk/all.h"
+#include "walberla/vtk/all.h"
+#include "walberla/field/vtk/all.h"
+#include "walberla/lbm/vtk/all.h"
 
 #include <functional>
 

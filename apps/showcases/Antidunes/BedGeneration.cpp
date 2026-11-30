@@ -19,12 +19,12 @@
 //
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
+#include "walberla/blockforest/Initialization.h"
 
-#include "core/Environment.h"
-#include "core/grid_generator/HCPIterator.h"
-#include "core/grid_generator/SCIterator.h"
-#include "core/math/Random.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/grid_generator/HCPIterator.h"
+#include "walberla/core/grid_generator/SCIterator.h"
+#include "walberla/core/math/Random.h"
 
 #include "mesa_pd/collision_detection/AnalyticContactDetection.h"
 #include "mesa_pd/data/DataTypes.h"
@@ -44,7 +44,7 @@
 #include "mesa_pd/mpi/SyncNextNeighborsBlockForest.h"
 #include "mesa_pd/vtk/ParticleVtkOutput.h"
 
-#include "vtk/VTKOutput.h"
+#include "walberla/vtk/VTKOutput.h"
 
 #include <mesa_pd/mpi/notifications/ForceTorqueNotification.h>
 

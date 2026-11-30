@@ -18,11 +18,11 @@
 //
 //======================================================================================================================
 
-#include "core/math/Constants.h"
+#include "walberla/core/math/Constants.h"
 
-#include "field/FlagField.h"
-#include "field/communication/PackInfo.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/communication/PackInfo.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
 #pragma once
 

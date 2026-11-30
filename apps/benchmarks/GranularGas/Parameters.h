@@ -26,7 +26,7 @@
 
 #pragma once
 
-#include <core/config/Config.h>
+#include <walberla/core/config/Config.h>
 #include <mesa_pd/data/DataTypes.h>
 
 #include <string>

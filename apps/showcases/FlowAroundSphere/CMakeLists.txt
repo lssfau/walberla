@@ -1,3 +1,7 @@
+if(NOT WALBERLA_DOUBLE_ACCURACY)
+        return()
+endif()
+
 waLBerla_link_files_to_builddir( *.py )
 waLBerla_link_files_to_builddir( *.prm )
 waLBerla_link_files_to_builddir( *.png )
@@ -21,12 +25,11 @@ waLBerla_generate_target_from_python(NAME FlowAroundSphereCodeGen
 
 if (WALBERLA_BUILD_WITH_CUDA OR WALBERLA_BUILD_WITH_HIP)
     add_executable ( FlowAroundSphere FlowAroundSphere.cpp Sphere.cpp Evaluation.cpp GridGeneration.h Types.h )
-    target_link_libraries ( FlowAroundSphere walberla::blockforest walberla::boundary walberla::core walberla::field
-            walberla::gpu walberla::lbm_generated walberla::stencil walberla::timeloop walberla::vtk
-            FlowAroundSphereCodeGen )
+    target_link_libraries ( FlowAroundSphere PRIVATE walberla::walberla walberla::gpu walberla::lbm_generated
+            FlowAroundSphereCodeGen walberla::compiler_flags )
 else()
     add_executable ( FlowAroundSphere FlowAroundSphere.cpp Sphere.cpp Evaluation.cpp GridGeneration.h Types.h )
-    target_link_libraries ( FlowAroundSphere walberla::blockforest walberla::boundary walberla::core walberla::field
-            walberla::lbm_generated walberla::stencil walberla::timeloop walberla::vtk FlowAroundSphereCodeGen )
+    target_link_libraries ( FlowAroundSphere PRIVATE walberla::walberla walberla::lbm_generated FlowAroundSphereCodeGen
+            walberla::compiler_flags )
 
 endif(WALBERLA_BUILD_WITH_CUDA OR WALBERLA_BUILD_WITH_HIP)

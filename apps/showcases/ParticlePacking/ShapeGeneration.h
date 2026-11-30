@@ -20,17 +20,17 @@
 
 #pragma once
 
-#include "core/config/Config.h"
+#include "walberla/core/config/Config.h"
 
 #include "mesa_pd/data/ParticleStorage.h"
 #include "mesa_pd/data/shape/Sphere.h"
 #include "mesa_pd/data/shape/Ellipsoid.h"
 #include "mesa_pd/data/shape/ConvexPolyhedron.h"
 
-#include "mesh_common/TriangleMeshes.h"
-#include "mesh_common/MeshIO.h"
-#include "mesh_common/MeshOperations.h"
-#include "mesh_common/PolyMeshes.h"
+#include "walberla/mesh/TriangleMeshes.h"
+#include "walberla/mesh/MeshIO.h"
+#include "walberla/mesh/MeshOperations.h"
+#include "walberla/mesh/PolyMeshes.h"
 
 #include "Utility.h"
 

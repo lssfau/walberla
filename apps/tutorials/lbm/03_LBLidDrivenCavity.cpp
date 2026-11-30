@@ -18,37 +18,37 @@
 //
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
 
-#include "boundary/BoundaryHandling.h"
+#include "walberla/boundary/BoundaryHandling.h"
 
-#include "core/mpi/Environment.h"
-#include "core/mpi/MPIManager.h"
+#include "walberla/core/mpi/Environment.h"
+#include "walberla/core/mpi/MPIManager.h"
 
-#include "domain_decomposition/SharedSweep.h"
+#include "walberla/domain_decomposition/SharedSweep.h"
 
-#include "field/AddToStorage.h"
-#include "field/FlagField.h"
-#include "field/communication/PackInfo.h"
-#include "field/vtk/FlagFieldCellFilter.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/communication/PackInfo.h"
+#include "walberla/field/vtk/FlagFieldCellFilter.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
-#include "lbm/boundary/NoSlip.h"
-#include "lbm/boundary/SimpleUBB.h"
-#include "lbm/communication/PdfFieldPackInfo.h"
-#include "lbm/field/AddToStorage.h"
-#include "lbm/field/PdfField.h"
-#include "lbm/lattice_model/D3Q19.h"
-#include "lbm/sweeps/CellwiseSweep.h"
-#include "lbm/vtk/Density.h"
-#include "lbm/vtk/Velocity.h"
+#include "walberla/lbm/boundary/NoSlip.h"
+#include "walberla/lbm/boundary/SimpleUBB.h"
+#include "walberla/lbm/communication/PdfFieldPackInfo.h"
+#include "walberla/lbm/field/AddToStorage.h"
+#include "walberla/lbm/field/PdfField.h"
+#include "walberla/lbm/lattice_model/D3Q19.h"
+#include "walberla/lbm/sweeps/CellwiseSweep.h"
+#include "walberla/lbm/vtk/Density.h"
+#include "walberla/lbm/vtk/Velocity.h"
 
-#include "stencil/D3Q27.h"
+#include "walberla/stencil/D3Q27.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
-#include "vtk/VTKOutput.h"
+#include "walberla/vtk/VTKOutput.h"
 
 #include <cstdlib>
 

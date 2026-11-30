@@ -28,10 +28,9 @@ foreach(streaming_pattern pull push aa esotwist esopull esopush)
                     )
 
             add_executable ( UniformGridGPU_${config} UniformGridGPU.cpp )
-            target_link_libraries ( UniformGridGPU_${config} walberla::blockforest walberla::boundary walberla::core
-                    walberla::gpu walberla::domain_decomposition walberla::field walberla::geometry
-                    walberla::lbm_generated walberla::python_coupling walberla::timeloop walberla::vtk
-                    UniformGridGPUGenerated_${config} )
+            target_link_libraries ( UniformGridGPU_${config} PRIVATE walberla::walberla walberla::gpu
+                    walberla::lbm_generated walberla::python_coupling UniformGridGPUGenerated_${config}
+                    walberla::compiler_flags )
 
             # all configs are excluded from all except for pull d3q27.
             if (${streaming_pattern} STREQUAL "pull" AND ${stencil} STREQUAL "d3q27")

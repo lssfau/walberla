@@ -5,6 +5,7 @@
     <tab type="mainpage" visible="yes" title=""/>
     <tab type="pages" visible="yes" title="" intro=""/>
     <tab type="user" title="SweepGen User Manual" url="./sweepgen/index.html" />
+    <tab type="user" title="Python Extension Module" url="./python_module/index.html" />
     <tab type="usergroup" title="API Reference" url="[none]">
       <tab type="topics" visible="yes" title="Modules" intro="Overview of waLBerla's libraries and modules"/>
       <tab type="namespaces" visible="yes" title="">

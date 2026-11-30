@@ -10,7 +10,7 @@ walberla_generate_sources (${AppName} SCRIPTS ParallelPlatesSweeps.py AUTO_LANGU
 
 target_link_libraries (
     ${AppName}
-    PRIVATE walberla::v8
+    PRIVATE walberla::v8 walberla::compiler_flags
 )
 
 add_dependencies (waLBerlaTestsuite ${AppName})

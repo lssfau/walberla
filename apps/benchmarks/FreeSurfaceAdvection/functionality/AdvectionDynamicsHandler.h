@@ -22,30 +22,30 @@
 
 #pragma once
 
-#include "core/DataTypes.h"
+#include "walberla/core/DataTypes.h"
 
-#include "domain_decomposition/StructuredBlockStorage.h"
+#include "walberla/domain_decomposition/StructuredBlockStorage.h"
 
-#include "field/AddToStorage.h"
-#include "field/FlagField.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/FlagField.h"
 
-#include "lbm/blockforest/communication/SimpleCommunication.h"
-#include "lbm/blockforest/communication/UpdateSecondGhostLayer.h"
-#include "lbm/free_surface/BlockStateDetectorSweep.h"
-#include "lbm/free_surface/FlagInfo.h"
-#include "lbm/free_surface/boundary/FreeSurfaceBoundaryHandling.h"
-#include "lbm/free_surface/bubble_model/BubbleModel.h"
-#include "lbm/free_surface/dynamics/CellConversionSweep.h"
-#include "lbm/free_surface/dynamics/ConversionFlagsResetSweep.h"
-#include "lbm/free_surface/dynamics/ExcessMassDistributionModel.h"
-#include "lbm/free_surface/dynamics/ExcessMassDistributionSweep.h"
-#include "lbm/free_surface/dynamics/PdfReconstructionModel.h"
-#include "lbm/sweeps/CellwiseSweep.h"
-#include "lbm/sweeps/SweepWrappers.h"
+#include "walberla/lbm/blockforest/communication/SimpleCommunication.h"
+#include "walberla/lbm/blockforest/communication/UpdateSecondGhostLayer.h"
+#include "walberla/lbm/free_surface/BlockStateDetectorSweep.h"
+#include "walberla/lbm/free_surface/FlagInfo.h"
+#include "walberla/lbm/free_surface/boundary/FreeSurfaceBoundaryHandling.h"
+#include "walberla/lbm/free_surface/bubble_model/BubbleModel.h"
+#include "walberla/lbm/free_surface/dynamics/CellConversionSweep.h"
+#include "walberla/lbm/free_surface/dynamics/ConversionFlagsResetSweep.h"
+#include "walberla/lbm/free_surface/dynamics/ExcessMassDistributionModel.h"
+#include "walberla/lbm/free_surface/dynamics/ExcessMassDistributionSweep.h"
+#include "walberla/lbm/free_surface/dynamics/PdfReconstructionModel.h"
+#include "walberla/lbm/sweeps/CellwiseSweep.h"
+#include "walberla/lbm/sweeps/SweepWrappers.h"
 
-#include "stencil/D3Q27.h"
+#include "walberla/stencil/D3Q27.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
 #include "AdvectSweep.h"
 

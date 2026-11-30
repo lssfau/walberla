@@ -7,7 +7,7 @@ if (
 )
 
     add_executable ( FluidizedBed_PSM_GPU FluidizedBedGPU.cpp )
-    target_link_libraries ( FluidizedBed_PSM_GPU walberla::blockforest walberla::boundary walberla::core walberla::gpu
-            walberla::domain_decomposition walberla::field walberla::lbm walberla::lbm_mesapd_coupling walberla::mesa_pd
-            walberla::timeloop walberla::vtk PSMCodegenPython_srt_sc1 )
+    target_link_libraries ( FluidizedBed_PSM_GPU PRIVATE walberla::walberla walberla::gpu walberla::lbm
+            walberla::lbm_generated walberla::lbm_mesapd_coupling walberla::mesa_pd PSMCodegenPython_srt_sc1
+            walberla::compiler_flags )
 endif ()

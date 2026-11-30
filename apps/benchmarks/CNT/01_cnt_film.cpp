@@ -49,13 +49,13 @@
 #include "mesa_pd/sorting/LinearizedCompareFunctor.h"
 #include "mesa_pd/vtk/ParticleVtkOutput.h"
 
-#include "blockforest/Initialization.h"
-#include "core/Environment.h"
-#include "core/math/Constants.h"
-#include "core/timing/TimingPool.h"
-#include "core/timing/TimingTree.h"
-#include "sqlite/SQLite.h"
-#include "vtk/VTKOutput.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/math/Constants.h"
+#include "walberla/core/timing/TimingPool.h"
+#include "walberla/core/timing/TimingTree.h"
+#include "walberla/sqlite/SQLite.h"
+#include "walberla/vtk/VTKOutput.h"
 
 namespace walberla {
 namespace mesa_pd {

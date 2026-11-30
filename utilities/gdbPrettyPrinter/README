@@ -12,7 +12,6 @@ The pretty printers can be activated for all debug sessions, or only for certain
 
 0) Set your python path
 	make sure the folder utilities is in your python path
-	the utilites/bashhelper/source_me.sh file takes automatically care of that
 
 1) Global Activation
 	- create file "~/.gdbinit" and add the following line to the file:

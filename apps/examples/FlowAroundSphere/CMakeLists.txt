@@ -10,10 +10,7 @@ walberla_generate_sources (${AppName} SCRIPTS ${AppName}.py AUTO_LANGUAGE)
 
 target_link_libraries (
     ${AppName}
-    PRIVATE walberla::core
-            walberla::v8
-            walberla::blockforest
-            walberla::geometry
-            walberla::stencil
-            walberla::vtk
+    PRIVATE walberla::v8
+            walberla::lbm
+            walberla::compiler_flags
 )

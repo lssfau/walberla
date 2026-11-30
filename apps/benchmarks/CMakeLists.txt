@@ -14,7 +14,7 @@ if(WALBERLA_BUILD_LEGACY_LBM)
     add_subdirectory (PoiseuilleChannel)
     add_subdirectory (SchaeferTurek)
     add_subdirectory (UniformGrid)
-    if(WALBERLA_BUILD_WITH_DOUBLE_ACCURACY)
+    if(WALBERLA_DOUBLE_ACCURACY)
         # The vectorized PSM codes are only correctly generated for double precision.
         add_subdirectory (FluidizedBed)
         add_subdirectory (Percolation)

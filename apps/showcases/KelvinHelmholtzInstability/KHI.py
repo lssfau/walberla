@@ -245,5 +245,5 @@ with CodeGeneration() as ctx:
                         'ScalarStencil_T': scalar_stencil}
 
     generate_info_header(ctx, 'InfoHeader',stencil_typedefs=stencil_typedefs,
-                         field_typedefs=field_typedefs, additional_headers={"field/FlagField.h"},
+                         field_typedefs=field_typedefs, additional_headers={"walberla/field/FlagField.h"},
                          additional_code=info_header.format(**info_header_params))

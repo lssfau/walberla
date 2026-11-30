@@ -12,6 +12,5 @@ waLBerla_generate_target_from_python(NAME NonUniformGridCPUGenerated
         NonUniformGridCPUInfoHeader.h)
 
 add_executable( NonUniformGridCPU NonUniformGridCPU.cpp LdcSetup.h GridGeneration.h )
-target_link_libraries ( NonUniformGridCPU walberla::blockforest walberla::boundary walberla::core
-        walberla::domain_decomposition walberla::field walberla::geometry walberla::lbm_generated
-        walberla::python_coupling walberla::timeloop walberla::vtk NonUniformGridCPUGenerated )
+target_link_libraries ( NonUniformGridCPU PRIVATE walberla::walberla walberla::lbm_generated walberla::python_coupling
+        NonUniformGridCPUGenerated walberla::compiler_flags )

@@ -18,26 +18,27 @@
 //
 //======================================================================================================================
 
-#include "blockforest/all.h"
+#include "walberla/blockforest/all.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
 
-#include "core/all.h"
+#include "walberla/core/all.h"
 
 #if defined(WALBERLA_BUILD_WITH_GPU_SUPPORT)
-#   include "gpu/AddGPUFieldToStorage.h"
-#   include "gpu/ParallelStreams.h"
-#   include "gpu/communication/UniformGPUScheme.h"
+#   include "walberla/gpu/AddGPUFieldToStorage.h"
+#   include "walberla/gpu/ParallelStreams.h"
+#   include "walberla/gpu/communication/UniformGPUScheme.h"
 #endif
 
-#include "domain_decomposition/all.h"
+#include "walberla/domain_decomposition/all.h"
 
-#include "field/all.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/all.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
-#include "geometry/all.h"
+#include "walberla/geometry/all.h"
 
-#include "stencil/D2Q9.h"
+#include "walberla/stencil/D2Q9.h"
 
-#include "timeloop/all.h"
+#include "walberla/timeloop/all.h"
 
 //    Codegen Includes
 #include "CumulantMRTNoSlip.h"

@@ -19,37 +19,37 @@
 //
 //======================================================================================================================
 
-#include "blockforest/all.h"
+#include "walberla/blockforest/all.h"
 
-#include "core/all.h"
+#include "walberla/core/all.h"
 
-#include "domain_decomposition/all.h"
+#include "walberla/domain_decomposition/all.h"
 
-#include "field/all.h"
+#include "walberla/field/all.h"
 
-#include "geometry/all.h"
+#include "walberla/geometry/all.h"
 
-#include "lbm/all.h"
+#include "walberla/lbm/all.h"
 
-#include "mesh_common/DistanceComputations.h"
-#include "mesh_common/DistanceFunction.h"
-#include "mesh_common/MatrixVectorOperations.h"
-#include "mesh_common/MeshIO.h"
-#include "mesh_common/MeshOperations.h"
-#include "mesh_common/TriangleMeshes.h"
-#include "mesh_common/distance_octree/DistanceOctree.h"
-#include "mesh_common/vtk/CommonDataSources.h"
-#include "mesh_common/vtk/VTKMeshWriter.h"
-#include "mesh/blockforest/BlockExclusion.h"
-#include "mesh/blockforest/BlockForestInitialization.h"
-#include "mesh/boundary/BoundaryInfo.h"
-#include "mesh/boundary/BoundaryLocation.h"
-#include "mesh/boundary/BoundaryLocationFunction.h"
-#include "mesh/boundary/BoundarySetup.h"
-#include "mesh/boundary/BoundaryUIDFaceDataSource.h"
-#include "mesh/boundary/ColorToBoundaryMapper.h"
+#include "walberla/mesh/DistanceComputations.h"
+#include "walberla/mesh/DistanceFunction.h"
+#include "walberla/mesh/MatrixVectorOperations.h"
+#include "walberla/mesh/MeshIO.h"
+#include "walberla/mesh/MeshOperations.h"
+#include "walberla/mesh/TriangleMeshes.h"
+#include "walberla/mesh/distance_octree/DistanceOctree.h"
+#include "walberla/mesh/vtk/CommonDataSources.h"
+#include "walberla/mesh/vtk/VTKMeshWriter.h"
+#include "walberla/mesh/blockforest/BlockExclusion.h"
+#include "walberla/mesh/blockforest/BlockForestInitialization.h"
+#include "walberla/mesh/boundary/BoundaryInfo.h"
+#include "walberla/mesh/boundary/BoundaryLocation.h"
+#include "walberla/mesh/boundary/BoundaryLocationFunction.h"
+#include "walberla/mesh/boundary/BoundarySetup.h"
+#include "walberla/mesh/boundary/BoundaryUIDFaceDataSource.h"
+#include "walberla/mesh/boundary/ColorToBoundaryMapper.h"
 
-#include "timeloop/all.h"
+#include "walberla/timeloop/all.h"
 
 namespace walberla
 {

@@ -25,8 +25,8 @@
 #include "mesa_pd/kernel/SemiImplicitEuler.h"
 #include "mesa_pd/kernel/VelocityVerlet.h"
 
-#include "core/Environment.h"
-#include "core/math/all.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/math/all.h"
 
 #include <iostream>
 
@@ -265,7 +265,7 @@ int main(int argc, char **argv)
 /*
  * Simulates a harmonic oscillator to test the accuracy of the integrators.
  * Playground for integrator analysis. The corresponding unit test is located at
- * tests/mesa_pd/kernel/IntegratorAccuracy.cpp
+ * lib/mesa_pd/tests/kernel/IntegratorAccuracy.cpp
  */
 int main(int argc, char **argv)
 {

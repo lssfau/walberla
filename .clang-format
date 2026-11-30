@@ -1,25 +1,26 @@
 Language:        Cpp
 AccessModifierOffset: -2
 AlignAfterOpenBracket: Align
-AlignConsecutiveAssignments: true
-AlignConsecutiveDeclarations: false
+AlignConsecutiveAssignments:
+  Enabled: true
+AlignConsecutiveDeclarations:
+  Enabled: false
 AlignEscapedNewlines: DontAlign
-AlignOperands:   true
+AlignOperands: Align
 AlignTrailingComments: true
 AllowAllParametersOfDeclarationOnNextLine: false
-AllowShortBlocksOnASingleLine: true
+AllowShortBlocksOnASingleLine: Empty
 AllowShortCaseLabelsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: All
-AllowShortIfStatementsOnASingleLine: true
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
 AllowShortLoopsOnASingleLine: false
 AlwaysBreakAfterReturnType: None
 AlwaysBreakBeforeMultilineStrings: false
-AlwaysBreakTemplateDeclarations: true
 BinPackArguments: true
-BinPackParameters: true
+BinPackParameters: BinPack
 BraceWrapping:   
   AfterClass:      true
-  AfterControlStatement: true
+  AfterControlStatement: Always
   AfterEnum:       false
   AfterFunction:   true
   AfterNamespace:  true
@@ -33,12 +34,13 @@ BraceWrapping:
   SplitEmptyFunction: false
   SplitEmptyRecord: false
   SplitEmptyNamespace: false
-BreakBeforeBinaryOperators: None
+BreakBeforeBinaryOperators: All
 BreakBeforeBraces: Custom
 BreakBeforeInheritanceComma: false
 BreakBeforeTernaryOperators: false
 BreakConstructorInitializers: BeforeColon
 BreakStringLiterals: true
+BreakTemplateDeclarations: Yes
 ColumnLimit:     120
 CommentPragmas:  '^ IWYU pragma:'
 CompactNamespaces: false
@@ -53,62 +55,52 @@ FixNamespaceComments: true
 ForEachMacros:   [ foreach, Q_FOREACH, BOOST_FOREACH ]
 IncludeBlocks: Regroup
 IncludeCategories: 
-  - Regex:           '^"blockforest/'
-    Priority:        1
-  - Regex:           '^"boundary/'
-    Priority:        2
-  - Regex:           '^"communication/'
-    Priority:        3
-  - Regex:           '^"core/'
-    Priority:        4
-  - Regex:           '^"domain_decomposition/'
-    Priority:        5
-  - Regex:           '^"executiontree/'
-    Priority:        6
-  - Regex:           '^"fft/'
-    Priority:        7
-  - Regex:           '^"field/'
-    Priority:        8
-  - Regex:           '^"gather/'
-    Priority:        9
-  - Regex:           '^"geometry/'
-    Priority:        10
-  - Regex:           '^"gpu/'
-    Priority:        11
-  - Regex:           '^"gpu/'
-    Priority:        12
-  - Regex:           '^"lbm/'
-    Priority:        13
-  - Regex:           '^"lbm_mesapd_coupling/'
-    Priority:        14
-  - Regex:           '^"mesh/'
-    Priority:        15
-  - Regex:           '^"mesa_pd/'
-    Priority:        16
-  - Regex:           '^"pde/'
-    Priority:        17
-  - Regex:           '^"pe/'
-    Priority:        18
-  - Regex:           '^"pe_coupling/'
-    Priority:        19
-  - Regex:           '^"postprocessing/'
-    Priority:        20
-  - Regex:           '^"python_coupling/'
-    Priority:        21
-  - Regex:           '^"simd/'
-    Priority:        22
-  - Regex:           '^"sqlite/'
-    Priority:        23
-  - Regex:           '^"stencil/'
-    Priority:        24
-  - Regex:           '^"timeloop/'
-    Priority:        25
-  - Regex:           '^"vtk/'
-    Priority:        26
-  - Regex:           '^<boost/'
-    Priority:        27
   - Regex:           '^<'
-    Priority:        28
+    Priority:        0
+  - Regex:           '^"walberla/blockforest/'
+    Priority:        1
+  - Regex:           '^"walberla/boundary/'
+    Priority:        2
+  - Regex:           '^"walberla/communication/'
+    Priority:        3
+  - Regex:           '^"walberla/core/'
+    Priority:        4
+  - Regex:           '^"walberla/domain_decomposition/'
+    Priority:        5
+  - Regex:           '^"walberla/field/'
+    Priority:        6
+  - Regex:           '^"walberla/geometry/'
+    Priority:        7
+  - Regex:           '^"walberla/gpu/'
+    Priority:        8
+  - Regex:           '^"walberla/gpu/'
+    Priority:        9
+  - Regex:           '^"walberla/lbm/'
+    Priority:        10
+  - Regex:           '^"walberla/lbm_mesapd_coupling/'
+    Priority:        11
+  - Regex:           '^"walberla/mesh/'
+    Priority:        12
+  - Regex:           '^"walberla/mesa_pd/'
+    Priority:        13
+  - Regex:           '^"walberla/pde/'
+    Priority:        14
+  - Regex:           '^"walberla/postprocessing/'
+    Priority:        15
+  - Regex:           '^"walberla/python_coupling/'
+    Priority:        16
+  - Regex:           '^"walberla/sqlite/'
+    Priority:        17
+  - Regex:           '^"walberla/stencil/'
+    Priority:        18
+  - Regex:           '^"walberla/timeloop/'
+    Priority:        19
+  - Regex:           '^"walberla/vtk/'
+    Priority:        20
+  - Regex:           '^"walberla/v8/'
+    Priority:        21
+  - Regex:           '^"walberla/sweepgen/'
+    Priority:        22
 IndentCaseLabels: false
 IndentPPDirectives: AfterHash
 IndentWidth: 3
@@ -129,20 +121,22 @@ PenaltyBreakString: 1000
 PenaltyExcessCharacter: 1000000
 PenaltyReturnTypeOnItsOwnLine: 60
 PointerAlignment: Left
-ReflowComments:  true
-SortIncludes:    true
-SortUsingDeclarations: true
+ReflowComments:  Always
+SortIncludes:
+  Enabled: true
+  FilesBeforeFolders: true
+SortUsingDeclarations: Lexicographic
 SpaceAfterCStyleCast: true
 SpaceAfterTemplateKeyword: false
 SpaceBeforeAssignmentOperators: true
 SpaceBeforeParens: ControlStatements
 SpaceInEmptyParentheses: false
 SpacesBeforeTrailingComments: 1
-SpacesInAngles:  true
+SpacesInAngles:  Leave
 SpacesInContainerLiterals: true
 SpacesInCStyleCastParentheses: false
 SpacesInParentheses: false
 SpacesInSquareBrackets: false
-Standard:        Cpp11
-TabWidth:        3
+Standard:        c++20
+TabWidth:        2
 UseTab:          Never

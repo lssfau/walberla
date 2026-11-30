@@ -18,62 +18,61 @@
 //
 //======================================================================================================================
 
-#include "blockforest/StructuredBlockForest.h"
-#include "blockforest/communication/NonUniformBufferedScheme.h"
+#include "walberla/blockforest/StructuredBlockForest.h"
+#include "walberla/blockforest/communication/NonUniformBufferedScheme.h"
 
-#include "core/Abort.h"
-#include "core/DataTypes.h"
-#include "core/SharedFunctor.h"
-#include "core/debug/CheckFunctions.h"
-#include "core/logging/Logging.h"
-#include "core/math/Vector3.h"
-#include "core/Environment.h"
-#include "core/mpi/MPIManager.h"
-#include "core/MemoryUsage.h"
-#include "core/mpi/Reduce.h"
-#include "core/timing/RemainingTimeLogger.h"
-#include "core/timing/TimingPool.h"
+#include "walberla/core/Abort.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/SharedFunctor.h"
+#include "walberla/core/debug/CheckFunctions.h"
+#include "walberla/core/logging/Logging.h"
+#include "walberla/core/math/Vector3.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/mpi/MPIManager.h"
+#include "walberla/core/MemoryUsage.h"
+#include "walberla/core/mpi/Reduce.h"
+#include "walberla/core/timing/RemainingTimeLogger.h"
+#include "walberla/core/timing/TimingPool.h"
 
-#include "field/AddToStorage.h"
-#include "field/CellCounter.h"
-#include "field/FlagField.h"
-#include "field/StabilityChecker.h"
-#include "field/adaptors/AdaptorCreators.h"
-#include "field/iterators/FieldIterator.h"
-#include "field/vtk/VTKWriter.h"
-#include "field/vtk/FlagFieldCellFilter.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/CellCounter.h"
+#include "walberla/field/FlagField.h"
+#include "walberla/field/StabilityChecker.h"
+#include "walberla/field/adaptors/AdaptorCreators.h"
+#include "walberla/field/iterators/FieldIterator.h"
+#include "walberla/field/vtk/VTKWriter.h"
+#include "walberla/field/vtk/FlagFieldCellFilter.h"
 
-#include "geometry/InitBoundaryHandling.h"
-
-#if defined(WALBERLA_BUILD_WITH_GPU_SUPPORT)
-#   include "gpu/AddGPUFieldToStorage.h"
-#   include "gpu/DeviceSelectMPI.h"
-#   include "gpu/ErrorChecking.h"
-#   include "gpu/FieldCopy.h"
-#   include "gpu/HostFieldAllocator.h"
-#   include "gpu/ParallelStreams.h"
-#   include "gpu/communication/NonUniformGPUScheme.h"
-#   include "gpu/communication/UniformGPUScheme.h"
-#endif
-
-#include "lbm_generated/communication/NonuniformGeneratedPdfPackInfo.h"
-#include "lbm_generated/communication/UniformGeneratedPdfPackInfo.h"
-#include "lbm_generated/evaluation/PerformanceEvaluation.h"
-#include "lbm_generated/field/AddToStorage.h"
-#include "lbm_generated/field/PdfField.h"
-#include "lbm_generated/refinement/BasicRecursiveTimeStep.h"
-#include "lbm_generated/refinement/RefinementScaling.h"
+#include "walberla/geometry/InitBoundaryHandling.h"
 
 #if defined(WALBERLA_BUILD_WITH_GPU_SUPPORT)
-#   include "lbm_generated/gpu/AddToStorage.h"
-#   include "lbm_generated/gpu/BasicRecursiveTimeStepGPU.h"
-#   include "lbm_generated/gpu/GPUPdfField.h"
-#   include "lbm_generated/gpu/NonuniformGeneratedGPUPdfPackInfo.h"
-#   include "lbm_generated/gpu/UniformGeneratedGPUPdfPackInfo.h"
+#   include "walberla/gpu/AddGPUFieldToStorage.h"
+#   include "walberla/gpu/DeviceSelectMPI.h"
+#   include "walberla/gpu/ErrorChecking.h"
+#   include "walberla/gpu/FieldCopy.h"
+#   include "walberla/gpu/HostFieldAllocator.h"
+#   include "walberla/gpu/ParallelStreams.h"
+#   include "walberla/gpu/communication/NonUniformGPUScheme.h"
+#   include "walberla/gpu/communication/UniformGPUScheme.h"
 #endif
 
-#include "timeloop/SweepTimeloop.h"
-#include "vtk/VTKOutput.h"
+#include "walberla/lbm_generated/communication/NonuniformGeneratedPdfPackInfo.h"
+#include "walberla/lbm_generated/evaluation/PerformanceEvaluation.h"
+#include "walberla/lbm_generated/field/AddToStorage.h"
+#include "walberla/lbm_generated/field/PdfField.h"
+#include "walberla/lbm_generated/refinement/BasicRecursiveTimeStep.h"
+#include "walberla/lbm_generated/refinement/RefinementScaling.h"
+
+#if defined(WALBERLA_BUILD_WITH_GPU_SUPPORT)
+#   include "walberla/lbm_generated/gpu/AddToStorage.h"
+#   include "walberla/lbm_generated/gpu/BasicRecursiveTimeStepGPU.h"
+#   include "walberla/lbm_generated/gpu/GPUPdfField.h"
+#   include "walberla/lbm_generated/gpu/NonuniformGeneratedGPUPdfPackInfo.h"
+#   include "walberla/lbm_generated/gpu/UniformGeneratedGPUPdfPackInfo.h"
+#endif
+
+#include "walberla/timeloop/SweepTimeloop.h"
+#include "walberla/vtk/VTKOutput.h"
 
 #include <cstdlib>
 #include <iostream>
@@ -102,10 +101,8 @@ using lbm_generated::UniformGeneratedGPUPdfPackInfo;
 #else
 using PdfField_T = lbm_generated::PdfField< StorageSpecification_T >;
 using blockforest::communication::NonUniformBufferedScheme;
-using blockforest::communication::UniformBufferedScheme;
 
 using lbm_generated::NonuniformGeneratedPdfPackInfo;
-using lbm_generated::UniformGeneratedPdfPackInfo;
 #endif
 
 int main(int argc, char** argv)

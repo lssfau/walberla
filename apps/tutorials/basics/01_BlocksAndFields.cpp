@@ -18,11 +18,11 @@
 //
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
-#include "core/Environment.h"
-#include "field/Field.h"
-#include "timeloop/SweepTimeloop.h"
-#include "vtk/all.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/core/Environment.h"
+#include "walberla/field/Field.h"
+#include "walberla/timeloop/SweepTimeloop.h"
+#include "walberla/vtk/all.h"
 
 namespace walberla {
 

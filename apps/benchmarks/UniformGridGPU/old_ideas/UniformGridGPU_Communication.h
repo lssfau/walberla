@@ -1,15 +1,15 @@
 #pragma once
 
-#include "core/debug/Debug.h"
-#include "blockforest/Block.h"
-#include "blockforest/StructuredBlockForest.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
-#include "blockforest/communication/UniformDirectScheme.h"
-#include "field/communication/StencilRestrictedMPIDatatypeInfo.h"
-#include "field/communication/UniformMPIDatatypeInfo.h"
-#include "gpu/communication/GPUPackInfo.h"
-#include "gpu/communication/UniformGPUScheme.h"
-#include "gpu/communication/MemcpyPackInfo.h"
+#include "walberla/core/debug/Debug.h"
+#include "walberla/blockforest/Block.h"
+#include "walberla/blockforest/StructuredBlockForest.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/blockforest/communication/UniformDirectScheme.h"
+#include "walberla/field/communication/StencilRestrictedMPIDatatypeInfo.h"
+#include "walberla/field/communication/UniformMPIDatatypeInfo.h"
+#include "walberla/gpu/communication/GPUPackInfo.h"
+#include "walberla/gpu/communication/UniformGPUScheme.h"
+#include "walberla/gpu/communication/MemcpyPackInfo.h"
 #include "UniformGridGPU_PackInfo.h"
 
 

@@ -23,7 +23,10 @@ if(WALBERLA_BUILD_SHOWCASES)
     add_subdirectory (showcases)
 endif()
 
-# Python module
-if(WALBERLA_BUILD_WITH_PYTHON)
-    add_subdirectory (pythonmodule)
+# Documentation
+if(WALBERLA_BUILD_DOC)
+    walberla_add_doxygen_inputs(
+        ${CMAKE_CURRENT_SOURCE_DIR}/examples
+        ${CMAKE_CURRENT_SOURCE_DIR}/tutorials
+    )
 endif()

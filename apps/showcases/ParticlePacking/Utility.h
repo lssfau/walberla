@@ -20,7 +20,7 @@
 
 #pragma once
 
-#include "core/mpi/MPITextFile.h"
+#include "walberla/core/mpi/MPITextFile.h"
 
 #include "mesa_pd/data/ParticleStorage.h"
 #include "mesa_pd/data/shape/HalfSpace.h"

@@ -15,26 +15,28 @@
 //
 //======================================================================================================================
 
-#include "blockforest/SetupBlockForest.h"
-#include "blockforest/StructuredBlockForest.h"
-#include "blockforest/communication/NonUniformBufferedScheme.h"
-#include "blockforest/loadbalancing/DynamicCurve.h"
-#include "blockforest/loadbalancing/NoPhantomData.h"
-#include "blockforest/loadbalancing/StaticCurve.h"
-#include "blockforest/Initialization.h"
+#include "walberla/blockforest/SetupBlockForest.h"
+#include "walberla/blockforest/StructuredBlockForest.h"
+#include "walberla/blockforest/communication/NonUniformBufferedScheme.h"
+#include "walberla/blockforest/loadbalancing/DynamicCurve.h"
+#include "walberla/blockforest/loadbalancing/NoPhantomData.h"
+#include "walberla/blockforest/loadbalancing/StaticCurve.h"
+#include "walberla/blockforest/Initialization.h"
 
-#include "core/all.h"
+#include "walberla/core/all.h"
 
-#include "field/all.h"
-#include "geometry/all.h"
+#include "walberla/field/all.h"
+#include "walberla/field/vtk/VTKWriter.h"
+#include "walberla/field/vtk/FlagFieldCellFilter.h"
+#include "walberla/geometry/all.h"
 
-#include "lbm_generated/communication/NonuniformGeneratedPdfPackInfo.h"
-#include "lbm_generated/evaluation/PerformanceEvaluation.h"
-#include "lbm_generated/field/AddToStorage.h"
-#include "lbm_generated/field/PdfField.h"
-#include "lbm_generated/refinement/BasicRecursiveTimeStep.h"
+#include "walberla/lbm_generated/communication/NonuniformGeneratedPdfPackInfo.h"
+#include "walberla/lbm_generated/evaluation/PerformanceEvaluation.h"
+#include "walberla/lbm_generated/field/AddToStorage.h"
+#include "walberla/lbm_generated/field/PdfField.h"
+#include "walberla/lbm_generated/refinement/BasicRecursiveTimeStep.h"
 
-#include "timeloop/all.h"
+#include "walberla/timeloop/all.h"
 
 #include "InfoHeader.h"
 

@@ -20,16 +20,16 @@
 //
 //======================================================================================================================
 
-#include "core/DataTypes.h"
-#include "core/Environment.h"
-#include "core/math/Vector3.h"
-#include "core/mpi/BufferSystem.h"
-#include "core/mpi/MPIManager.h"
-#include "core/timing/TimingPool.h"
-#include "sqlite/SQLite.h"
-#include "stencil/D3Q27.h"
-#include "stencil/D3Q19.h"
-#include "stencil/D3Q7.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/math/Vector3.h"
+#include "walberla/core/mpi/BufferSystem.h"
+#include "walberla/core/mpi/MPIManager.h"
+#include "walberla/core/timing/TimingPool.h"
+#include "walberla/sqlite/SQLite.h"
+#include "walberla/stencil/D3Q27.h"
+#include "walberla/stencil/D3Q19.h"
+#include "walberla/stencil/D3Q7.h"
 
 #include <array>
 #include <iostream>

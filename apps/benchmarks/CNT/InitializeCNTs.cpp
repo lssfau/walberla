@@ -23,9 +23,9 @@
 #include "InitializeCNTs.h"
 #include "TerminalColors.h"
 
-#include "core/math/Constants.h"
-#include "core/math/Random.h"
-#include "core/mpi/MPIManager.h"
+#include "walberla/core/math/Constants.h"
+#include "walberla/core/math/Random.h"
+#include "walberla/core/mpi/MPIManager.h"
 #include "mesa_pd/kernel/cnt/Parameters.h"
 
 #include <cmath>

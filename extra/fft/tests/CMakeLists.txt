@@ -1,0 +1,11 @@
+if ( WALBERLA_BUILD_WITH_FFT )
+    waLBerla_add_test_executable ( FftTest FftTest.cpp )
+    target_link_libraries ( FftTest PRIVATE walberla::walberla walberla::fft )
+    waLBerla_execute_test ( NAME FftTest COMMAND $<TARGET_FILE:FftTest> PROCESSES 1 )
+    waLBerla_execute_test ( NAME FftTestParallel COMMAND $<TARGET_FILE:FftTest> PROCESSES 8 )
+
+    waLBerla_add_test_executable ( GreensTest GreensTest.cpp )
+    target_link_libraries ( GreensTest PRIVATE walberla::walberla walberla::fft )
+    waLBerla_execute_test ( NAME GreensTest COMMAND $<TARGET_FILE:GreensTest> PROCESSES 1 )
+    waLBerla_execute_test ( NAME GreensTestParallel COMMAND $<TARGET_FILE:GreensTest> PROCESSES 8 )
+endif()

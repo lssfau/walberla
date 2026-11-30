@@ -39,7 +39,6 @@ workflow:
     - cd $CI_PROJECT_DIR/build/${cmakePresetName}
     - mv CMakeCache.txt $CI_PROJECT_DIR/debug/
     - mv compile_commands.json $CI_PROJECT_DIR/debug/
-    - mv src/waLBerlaDefinitions.h $CI_PROJECT_DIR/debug/
   before_script:
     - echo "Debugging information will be collected and stored in the debug/ folder as artifacts for 2 days."
     - | # Set up debugging information collection
@@ -76,16 +75,18 @@ workflow:
       } | tee -a $DEBUG_SYSTEM_FILE
 
 
-.testsuite-common:
+.part-setup-python-venv:
   before_script:
-    - !reference [.debugging, before_script]
-    # Create and activate Python Environment
     - python3 -m venv .venv
     - source .venv/bin/activate
     - pip install --upgrade pip
     - pip install jinja2 lbmpy==1.4.1 lxml setuptools py-cpuinfo islpy
-    # Prepare mesa-pd sources
-    - python python/mesa_pd.py -y .
+
+
+.testsuite-common:
+  before_script:
+    - !reference [.debugging, before_script]
+    - !reference [.part-setup-python-venv, before_script]
     # Prepare CMake presets
     - >
       python
@@ -107,6 +108,20 @@ workflow:
       - debug/
     expire_in: 1 week
 
+.generate-coverage-report:
+  after_script:
+    - source .venv/bin/activate
+    - pip install gcovr
+    - cmake --build build/${cmakePresetName} --target walberla_coverage_report
+  coverage: /^\s*lines:\s*\d+.\d+\%/
+  artifacts:
+    when: always
+    paths:
+      - build/${cmakePresetName}/coverage_report/
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: build/${cmakePresetName}/coverage_report/coverage.xml
 
 ####################################################################################################
 #                                   Operating Systems                                              #
@@ -117,11 +132,6 @@ workflow:
   tags:
     - docker
     - AVX2
-
-.testsuite-base-MacOS:
-  extends: .testsuite-common
-  tags:
-    - macmini
 
 ####################################################################################################
 #                                     Device Domain                                                #
@@ -138,7 +148,7 @@ workflow:
     # nvcc always uses the image's system g++ as host compiler, independent of the compiler under test.
     CUDAHOSTCXX: "/usr/bin/g++"
   tags:
-    - cudaComputeCapability6.1
+    - cuda-cc6.1+ 
     - docker
     - AVX2
 

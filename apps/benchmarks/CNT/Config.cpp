@@ -23,10 +23,10 @@
 #include "Config.h"
 #include "TerminalColors.h"
 
-#include "core/mpi/Gatherv.h"
-#include "core/mpi/BufferIO.h"
-#include "core/mpi/RecvBuffer.h"
-#include "core/mpi/SendBuffer.h"
+#include "walberla/core/mpi/Gatherv.h"
+#include "walberla/core/mpi/BufferIO.h"
+#include "walberla/core/mpi/RecvBuffer.h"
+#include "walberla/core/mpi/SendBuffer.h"
 
 namespace walberla {
 namespace mesa_pd {

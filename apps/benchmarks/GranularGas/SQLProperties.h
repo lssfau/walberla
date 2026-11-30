@@ -20,8 +20,8 @@
 
 #pragma once
 
-#include <blockforest/loadbalancing/DynamicDiffusive.h>
-#include <core/DataTypes.h>
+#include <walberla/blockforest/loadbalancing/DynamicDiffusive.h>
+#include <walberla/core/DataTypes.h>
 
 #include <map>
 #include <string>

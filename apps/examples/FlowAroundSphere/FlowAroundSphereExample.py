@@ -20,7 +20,12 @@ from lbmpy import (
     LBMConfig,
     Method,
 )
-from lbmpy.boundaries import NoSlip, UBB, SimpleExtrapolationOutflow, QuadraticBounceBack
+from lbmpy.boundaries import (
+    NoSlip,
+    UBB,
+    SimpleExtrapolationOutflow,
+    QuadraticBounceBack,
+)
 
 import sympy as sp
 import pystencils as ps
@@ -37,6 +42,8 @@ DEBUG.use_cpu_default()
 with SourceFileGenerator(keep_unknown_argv=True) as sfg:
     Sweep.use_v8core_fields()
     sfg.namespace("FlowAroundSphereExample::gen")
+
+    cfg = get_build_config(sfg)
 
     stencil = LBStencil(Stencil.D3Q19)
     omega = sp.symbols("omega")
@@ -56,7 +63,7 @@ with SourceFileGenerator(keep_unknown_argv=True) as sfg:
 
     initial_state_assignments = [
         ps.Assignment(rho(), 1),
-        ps.Assignment(u(0), inflow_vel)
+        ps.Assignment(u(0), inflow_vel),
     ]
 
     init_fields = Sweep("IntializeMacroFields", initial_state_assignments)
@@ -65,12 +72,24 @@ with SourceFileGenerator(keep_unknown_argv=True) as sfg:
     noSlip = SparseBoundary(NoSlip(name="NoSlip"), lbm_bulk.lb_method, lbm_bulk.pdfs)
     sfg.generate(noSlip)
 
-    qbb = SparseBoundary(QuadraticBounceBack(omega, name="QBB"), lbm_bulk.lb_method, lbm_bulk.pdfs)
+    qbb = SparseBoundary(
+        QuadraticBounceBack(omega, name="QBB", data_type=cfg.default_dtype.c_string()),
+        lbm_bulk.lb_method,
+        lbm_bulk.pdfs,
+    )
     sfg.generate(qbb)
 
     inflow_velocity = (inflow_vel, 0, 0)
-    ubb = SparseBoundary(UBB(inflow_velocity, name="UBB"), lbm_bulk.lb_method, lbm_bulk.pdfs)
+    ubb = SparseBoundary(
+        UBB(inflow_velocity, name="UBB", data_type=cfg.default_dtype.c_string()),
+        lbm_bulk.lb_method,
+        lbm_bulk.pdfs,
+    )
     sfg.generate(ubb)
 
-    outflow = SparseBoundary(SimpleExtrapolationOutflow((1, 0, 0), stencil, name="Outflow"), lbm_bulk.lb_method, lbm_bulk.pdfs)
+    outflow = SparseBoundary(
+        SimpleExtrapolationOutflow((1, 0, 0), stencil, name="Outflow"),
+        lbm_bulk.lb_method,
+        lbm_bulk.pdfs,
+    )
     sfg.generate(outflow)

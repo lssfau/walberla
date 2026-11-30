@@ -19,17 +19,17 @@
 //======================================================================================================================
 
 
-#include "blockforest/Initialization.h"
-#include "blockforest/BlockForest.h"
-#include "blockforest/loadbalancing/InfoCollection.h"
-#include "blockforest/loadbalancing/DynamicCurve.h"
-#include "blockforest/loadbalancing/weight_assignment/WeightAssignmentFunctor.h"
-#include "core/Environment.h"
-#include "core/grid_generator/SCIterator.h"
-#include "core/grid_generator/HCPIterator.h"
-#include "core/math/all.h"
-#include "core/timing/TimingTree.h"
-#include "vtk/VTKOutput.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/BlockForest.h"
+#include "walberla/blockforest/loadbalancing/InfoCollection.h"
+#include "walberla/blockforest/loadbalancing/DynamicCurve.h"
+#include "walberla/blockforest/loadbalancing/weight_assignment/WeightAssignmentFunctor.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/grid_generator/SCIterator.h"
+#include "walberla/core/grid_generator/HCPIterator.h"
+#include "walberla/core/math/all.h"
+#include "walberla/core/timing/TimingTree.h"
+#include "walberla/vtk/VTKOutput.h"
 
 #include "mesa_pd/collision_detection/AnalyticContactDetection.h"
 #include "mesa_pd/collision_detection/GeneralContactDetection.h"
@@ -77,7 +77,7 @@
 #include "mesa_pd/vtk/ConvexPolyhedron/MeshParticleVTKOutput.h"
 #include "mesa_pd/vtk/ConvexPolyhedron/data_sources/SurfaceVelocityVertexDataSource.h"
 
-#include "sqlite/SQLite.h"
+#include "walberla/sqlite/SQLite.h"
 
 #include <iostream>
 #include <random>

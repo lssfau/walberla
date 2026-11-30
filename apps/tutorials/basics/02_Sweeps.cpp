@@ -18,13 +18,13 @@
 //
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
-#include "core/Environment.h"
-#include "core/math/Random.h"
-#include "field/Field.h"
-#include "field/vtk/VTKWriter.h"
-#include "timeloop/SweepTimeloop.h"
-#include "vtk/all.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/math/Random.h"
+#include "walberla/field/Field.h"
+#include "walberla/field/vtk/VTKWriter.h"
+#include "walberla/timeloop/SweepTimeloop.h"
+#include "walberla/vtk/all.h"
 
 #include <functional>
 

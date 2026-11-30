@@ -19,13 +19,13 @@
 //======================================================================================================================
 
 //! [walberlaIncludes]
-#include <blockforest/Initialization.h>
+#include <walberla/blockforest/Initialization.h>
 
-#include <core/Environment.h>
-#include <core/grid_generator/HCPIterator.h>
-#include <core/grid_generator/SCIterator.h>
-#include <core/logging/Logging.h>
-#include <core/math/Random.h>
+#include <walberla/core/Environment.h>
+#include <walberla/core/grid_generator/HCPIterator.h>
+#include <walberla/core/grid_generator/SCIterator.h>
+#include <walberla/core/logging/Logging.h>
+#include <walberla/core/math/Random.h>
 //! [walberlaIncludes]
 
 //! [mesapdIncludes]

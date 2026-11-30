@@ -21,15 +21,9 @@ waLBerla_generate_target_from_python (
 
 add_executable (MeshRefinementExample MeshRefinementExample.cpp)
 target_link_libraries (
-    MeshRefinementExample
-    walberla::blockforest
-    walberla::boundary
-    walberla::core
-    walberla::domain_decomposition
-    walberla::field
-    walberla::geometry
+    MeshRefinementExample PRIVATE
+    walberla::walberla
     walberla::lbm_generated
-    walberla::timeloop
-    walberla::vtk
     MeshRefinementExampleCodeGen
+    walberla::compiler_flags
 )

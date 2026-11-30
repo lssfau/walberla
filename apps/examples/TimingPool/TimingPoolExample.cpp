@@ -18,21 +18,21 @@
 //
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
 
-#include "core/DataTypes.h"
-#include "core/Environment.h"
-#include "core/math/Random.h"
-#include "core/timing/RemainingTimeLogger.h"
-#include "core/timing/TimingPool.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/math/Random.h"
+#include "walberla/core/timing/RemainingTimeLogger.h"
+#include "walberla/core/timing/TimingPool.h"
 
-#include "field/AddToStorage.h"
-#include "field/communication/PackInfo.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/communication/PackInfo.h"
 
-#include "stencil/D3Q27.h"
+#include "walberla/stencil/D3Q27.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
 #include <chrono>
 #include <thread>

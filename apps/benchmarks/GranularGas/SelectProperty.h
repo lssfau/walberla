@@ -20,7 +20,7 @@
 
 #include <mesa_pd/data/ParticleStorage.h>
 
-#include <core/mpi/MPIManager.h>
+#include <walberla/core/mpi/MPIManager.h>
 
 namespace walberla {
 namespace mesa_pd {

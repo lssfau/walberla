@@ -33,7 +33,7 @@ if __name__ == '__main__':
     ps.add_property("flags",            "walberla::mesa_pd::data::particle_flags::FlagT", defValue="", syncMode="ON_GHOST_CREATION")
     ps.add_property("nextParticle",     "int",                     defValue="-1",        syncMode="NEVER")
 
-    ps.add_include("blockforest/BlockForest.h")
+    ps.add_include("walberla/blockforest/BlockForest.h")
     ps.add_property("currentBlock",     "blockforest::BlockID",    defValue="",          syncMode="NEVER")
 
     mpd.add(data.LinkedCells())

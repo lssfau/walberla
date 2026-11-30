@@ -28,7 +28,7 @@ import pystencils as ps
 import sweepgen as sg
 
 from pystencilssfg import SourceFileGenerator
-from sweepgen import Sweep
+from sweepgen import Sweep, get_build_config
 from sweepgen.boundaries import SparseBoundary
 from sweepgen.symbolic import cell, domain
 from sweepgen.prefabs import LbmBulk
@@ -40,6 +40,7 @@ DEBUG.use_cuda_default()
 with SourceFileGenerator(keep_unknown_argv=True) as sfg:
     sfg.namespace("ParallelPlates::gen")
     Sweep.use_v8core_fields()
+    cfg = get_build_config(sfg)
 
     stencil = LBStencil(Stencil.D3Q19)
     nu, u_max, rho = sp.symbols("nu, u_max, rho")
@@ -116,6 +117,12 @@ with SourceFileGenerator(keep_unknown_argv=True) as sfg:
 
     wall_velocity = (u_max, 0, 0)
     ubb = SparseBoundary(
-        UBB(wall_velocity, name="UBB"), lbm_bulk.lb_method, lbm_bulk.pdfs
+        UBB(
+            wall_velocity,
+            name="UBB",
+            data_type=cfg.default_dtype.c_string(),
+        ),
+        lbm_bulk.lb_method,
+        lbm_bulk.pdfs,
     )
     sfg.generate(ubb)

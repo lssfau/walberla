@@ -19,15 +19,15 @@
 //======================================================================================================================
 #pragma once
 
-#include "blockforest/Initialization.h"
-#include "blockforest/SetupBlock.h"
-#include "blockforest/SetupBlockForest.h"
-#include "blockforest/loadbalancing/StaticCurve.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/SetupBlock.h"
+#include "walberla/blockforest/SetupBlockForest.h"
+#include "walberla/blockforest/loadbalancing/StaticCurve.h"
 
-#include "core/Environment.h"
-#include "core/logging/Initialization.h"
-#include "core/timing/RemainingTimeLogger.h"
-#include "core/timing/TimingPool.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/logging/Initialization.h"
+#include "walberla/core/timing/RemainingTimeLogger.h"
+#include "walberla/core/timing/TimingPool.h"
 
 #include <string>
 #include <fstream>

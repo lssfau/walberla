@@ -22,9 +22,9 @@
 #include <mesa_pd/sorting/HilbertCompareFunctor.h>
 #include <mesa_pd/sorting/LinearizedCompareFunctor.h>
 
-#include <core/Abort.h>
-#include <core/math/Random.h>
-#include <core/logging/Logging.h>
+#include <walberla/core/Abort.h>
+#include <walberla/core/math/Random.h>
+#include <walberla/core/logging/Logging.h>
 
 #include <memory>
 #include <string>

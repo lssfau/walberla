@@ -29,7 +29,7 @@
 #include "FilmSpecimen.h"
 #include "TerminalColors.h"
 
-#include <core/logging/Logging.h>
+#include <walberla/core/logging/Logging.h>
 
 namespace walberla {
 namespace mesa_pd {

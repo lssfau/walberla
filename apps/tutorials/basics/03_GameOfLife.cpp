@@ -19,23 +19,23 @@
 //
 //======================================================================================================================
 
-#include "blockforest/Initialization.h"
-#include "blockforest/communication/UniformBufferedScheme.h"
+#include "walberla/blockforest/Initialization.h"
+#include "walberla/blockforest/communication/UniformBufferedScheme.h"
 
-#include "core/Environment.h"
+#include "walberla/core/Environment.h"
 
-#include "field/AddToStorage.h"
-#include "field/communication/PackInfo.h"
-#include "field/vtk/VTKWriter.h"
+#include "walberla/field/AddToStorage.h"
+#include "walberla/field/communication/PackInfo.h"
+#include "walberla/field/vtk/VTKWriter.h"
 
-#include "geometry/initializer/ScalarFieldFromGrayScaleImage.h"
-#include "geometry/structured/GrayScaleImage.h"
+#include "walberla/geometry/initializer/ScalarFieldFromGrayScaleImage.h"
+#include "walberla/geometry/structured/GrayScaleImage.h"
 
-#include "stencil/D2Q9.h"
+#include "walberla/stencil/D2Q9.h"
 
-#include "timeloop/SweepTimeloop.h"
+#include "walberla/timeloop/SweepTimeloop.h"
 
-#include "vtk/all.h"
+#include "walberla/vtk/all.h"
 
 
 namespace walberla {

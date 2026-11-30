@@ -18,12 +18,12 @@
 //
 //======================================================================================================================
 
-#include "core/DataTypes.h"
-#include "core/Environment.h"
-#include "core/math/Vector3.h"
-#include "core/mpi/BufferSystem.h"
-#include "core/mpi/MPIManager.h"
-#include "core/timing/TimingPool.h"
+#include "walberla/core/DataTypes.h"
+#include "walberla/core/Environment.h"
+#include "walberla/core/math/Vector3.h"
+#include "walberla/core/mpi/BufferSystem.h"
+#include "walberla/core/mpi/MPIManager.h"
+#include "walberla/core/timing/TimingPool.h"
 
 #include <array>
 #include <iostream>

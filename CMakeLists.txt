@@ -9,8 +9,6 @@
 ##       -> src/   this folder contains all modules, each module (that contains c or cpp files) is linked to a
 ##                 static library
 ##       -> tests/ Same subdirectories as src/ folder. Contains tests for each module
-##   - Export of variables into internal cache variables, for usage in applications or projects that use walberla as
-##     subdirectory. Variables containing the service-libs,
 ##
 ############################################################################################################################
 
@@ -20,7 +18,7 @@
 ##
 ############################################################################################################################
 
-cmake_minimum_required (VERSION 3.28)
+cmake_minimum_required (VERSION 4.2)
 
 project (walberla)
 
@@ -39,7 +37,10 @@ set (WALBERLA_MPI_MIN_VERSION 3.1)
 set (WALBERLA_CUDA_MIN_VERSION 12.8)
 set (WALBERLA_HIP_MIN_VERSION 6.1)
 
-include (CMakeParseArguments)
+# Minimum versions of the tested C++ compilers. waLBerla is not tested with other compilers.
+set (WALBERLA_GNU_MIN_VERSION 13)
+set (WALBERLA_CLANG_MIN_VERSION 19)
+set (WALBERLA_INTELLLVM_MIN_VERSION 2024)
 
 # Enable CTest
 enable_testing ()
@@ -92,24 +93,28 @@ option ( WALBERLA_SIMD_FORCE_SCALAR         "Do not use SIMD operations even whe
 
 option ( WALBERLA_BUFFER_DEBUG              "Type checking for BufferSystem ( slow )"        OFF )
 
+OPTION( WALBERLA_DEACTIVATE_MATH_PARSER "Deactivates the function parser of core/math"       OFF )
+mark_as_advanced( WALBERLA_DEACTIVATE_MATH_PARSER )
+
 # v8 Core Library Features
 
 option ( WALBERLA_ENABLE_V8CORE             "Enable the experimental v8 core library"        OFF )
 option ( WALBERLA_ENABLE_SWEEPGEN           "Enable the SweepGen metaprogramming system"     OFF )
+
+# Deprecations
+option ( WALBERLA_SUPPRESS_DEPRECATIONS     "Suppress warnings for deprecated modules"       OFF )
+option ( WALBERLA_TEST_DEPRECATED_MODULES   "Build tests for deprecated modules"             OFF )
 
 # Profile guided optimization
 option ( WALBERLA_PROFILE_GENERATE          "Generates Profile for Optimization"                 )
 option ( WALBERLA_PROFILE_USE               "Uses Profile to optimize"                           )
 
 # Compiler Optimization
-option ( WALBERLA_OPTIMIZE_FOR_LOCALHOST    "Enable compiler optimizations spcific to localhost" )
+option ( WALBERLA_OPTIMIZE_FOR_LOCALHOST    "Enable compiler optimizations specific to localhost" )
 
 option ( WALBERLA_LOG_SKIPPED               "Log skipped cmake targets"                      ON  )
-option ( WALBERLA_DEPS_ERROR                "Fail if module dependencies are not met"        OFF )
-
-option ( WALBERLA_GIT_SUBMODULE_AUTO        "Check submodules during cmake run"               ON )
-
 option ( WALBERLA_BUILD_WITH_HALF_PRECISION_SUPPORT "Experimental half precision support"    OFF )
+mark_as_advanced( WALBERLA_BUILD_WITH_HALF_PRECISION_SUPPORT )
 # cmake-format: on
 
 # Installation Directory
@@ -154,22 +159,6 @@ option ( WALBERLA_SANITIZE_ADDRESS    "Enables address sanitizer in gcc and clan
 option ( WALBERLA_SANITIZE_UNDEFINED  "Enables undefined behavior sanitizer in gcc and clang" )
 # cmake-format: on
 
-# Every folder that is listed here can contain modules or tests
-# this can be extended by applications to have own modules
-# Here the src/ folder is added to this list, where all modules are located
-list (APPEND WALBERLA_MODULE_DIRS "${walberla_SOURCE_DIR}/src" "${walberla_SOURCE_DIR}/tests")
-list (REMOVE_DUPLICATES WALBERLA_MODULE_DIRS)
-set (
-    WALBERLA_MODULE_DIRS
-    ${WALBERLA_MODULE_DIRS}
-    CACHE INTERNAL "All folders that contain modules or tests"
-)
-
-# target_link_libraries needs to called with keywords everywhere if it is called with keywords once
-if(DEFINED CUDA_LINK_LIBRARIES_KEYWORD AND NOT CUDA_LINK_LIBRARIES_KEYWORD STREQUAL "")
-    set (WALBERLA_LINK_LIBRARIES_KEYWORD PUBLIC)
-endif()
-
 ############################################################################################################################
 
 set (CMAKE_CXX_STANDARD 20)
@@ -178,116 +167,14 @@ set (CMAKE_CXX_EXTENSIONS OFF)
 
 ############################################################################################################################
 ##
-## Compiler detection
+## Compiler
 ##
 ############################################################################################################################
 
-# Check for intel compiler
-if(CMAKE_CXX_COMPILER MATCHES "icpc" OR CMAKE_CXX_COMPILER_ARG1 MATCHES "icpc")
-    option (WALBERLA_CXX_COMPILER_IS_INTEL "Use Intel compiler" ON)
-    ## Intel(R) Compiler has its own library archiver,
-    ## if you build libraries and do not use xiar,
-    ## the Intel compiler will complain about invalid
-    ## archives at the link phase.
-    ## The Intel(R) archiver is "xiar" usually
-    ## located in the same folder as the compiler,
-    find_program (XIAR xiar)
-    if(XIAR)
-        set (CMAKE_AR "${XIAR}")
-    endif(XIAR)
-    mark_as_advanced (XIAR)
-
-    ## Intel(R) Compiler also comes with its own linker
-    ## which provides a number of additional benefits when
-    ## linking code compiled with the Intel(R) compiler.
-    ## Again, usually in the same place as icc itself,
-    find_program (XILD xild)
-    if(XILD)
-        set (CMAKE_LINKER "${XILD}")
-    endif(XILD)
-    mark_as_advanced (XILD)
-
-    if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS "19.0.5")
-        # std::filesystem uses ABI tags, which don't work 19.0.2 but do in 19.0.5
-        add_flag (CMAKE_CXX_FLAGS "-D_GLIBCXX_USE_CXX11_ABI=0")
-    endif()
-else()
-    option (WALBERLA_CXX_COMPILER_IS_INTEL "Use Intel compiler" OFF)
-endif()
-mark_as_advanced (WALBERLA_CXX_COMPILER_IS_INTEL)
-
-# Check for Gnu compiler
-if(CMAKE_COMPILER_IS_GNUCXX AND NOT WALBERLA_CXX_COMPILER_IS_INTEL)
-    option (WALBERLA_CXX_COMPILER_IS_GNU "Use gnu compiler" ON)
-    include (GNU)
-else()
-    option (WALBERLA_CXX_COMPILER_IS_GNU "Use gnu compiler" OFF)
-endif()
-mark_as_advanced (WALBERLA_CXX_COMPILER_IS_GNU)
-
-# Check for Visual Studio
-if(MSVC OR WIN32)
-    message (FATAL_ERROR "Support for MSVC has been removed with waLBerla version 7.2")
-endif()
-
-# Check for IBM compiler
-if(CMAKE_CXX_COMPILER MATCHES "xlc" OR CMAKE_CXX_COMPILER_ARG1 MATCHES "xlc")
-    option (WALBERLA_CXX_COMPILER_IS_IBM "Use IBM compiler" ON)
-    include (IBM)
-else()
-    option (WALBERLA_CXX_COMPILER_IS_IBM "Use IBM compiler" OFF)
-endif()
-mark_as_advanced (WALBERLA_CXX_COMPILER_IS_IBM)
-
-if(
-    CMAKE_CXX_COMPILER MATCHES "clang"
-    OR CMAKE_CXX_COMPILER_ARG1 MATCHES "clang"
-    OR CMAKE_CXX_COMPILER MATCHES "hipcc"
-    OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang"
-    OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang"
-)
-    option (WALBERLA_CXX_COMPILER_IS_CLANG "Use clang compiler" ON)
-    include (Clang)
-else()
-    option (WALBERLA_CXX_COMPILER_IS_CLANG "Use clang compiler" OFF)
-endif()
-mark_as_advanced (WALBERLA_CXX_COMPILER_IS_CLANG)
-
-# Check for Cray compiler
-if(CMAKE_CXX_COMPILER_ID MATCHES Cray)
-    option (WALBERLA_CXX_COMPILER_IS_CRAY "Use Cray compiler" ON)
-    include (Cray)
-else()
-    option (WALBERLA_CXX_COMPILER_IS_CRAY "Use Cray compiler" OFF)
-endif()
-mark_as_advanced (WALBERLA_CXX_COMPILER_IS_CRAY)
-
-# Check for Fujitsu compiler
-if(CMAKE_CXX_COMPILER_ID MATCHES FujitsuClang)
-    option (WALBERLA_CXX_COMPILER_IS_FUJITSUCLANG "Use FujitsuClang compiler" ON)
-    include (FujitsuClang)
-else()
-    option (WALBERLA_CXX_COMPILER_IS_FUJITSUCLANG "Use FujitsuClang compiler" OFF)
-endif()
-mark_as_advanced (WALBERLA_CXX_COMPILER_IS_FUJITSUCLANG)
-
-# Check for MPI wrapper
-get_filename_component (CXX_COMPILER_WITHOUT_PATH ${CMAKE_CXX_COMPILER} NAME)
-if(CXX_COMPILER_WITHOUT_PATH MATCHES "mpi" OR CMAKE_CXX_COMPILER_ARG1 MATCHES "mpi")
-    option (WALBERLA_CXX_COMPILER_IS_MPI_WRAPPER "Compiler is MPI wrapper" ON)
-else()
-    option (WALBERLA_CXX_COMPILER_IS_MPI_WRAPPER "Compiler is MPI wrapper" OFF)
-endif()
-mark_as_advanced (WALBERLA_CXX_COMPILER_IS_MPI_WRAPPER)
-
-# Check for intel llvm compiler
-if(CMAKE_CXX_COMPILER MATCHES "icpx" OR CMAKE_CXX_COMPILER_ARG1 MATCHES "icpx")
-    option (WALBERLA_CXX_COMPILER_IS_INTELLLVM "Use Intel LLVM compiler" ON)
-    include (IntelLLVM)
-else()
-    option (WALBERLA_CXX_COMPILER_IS_INTELLLVM "Use Intel LLVM compiler" OFF)
-endif()
-mark_as_advanced (WALBERLA_CXX_COMPILER_IS_INTELLLVM)
+# Compiler checks, compiler detection, and waLBerla's internal compiler flags as the INTERFACE target
+# walberla::compiler_flags
+include (CompilerOptions)
+include (walberla_coverage)
 
 ############################################################################################################################
 
@@ -298,8 +185,8 @@ mark_as_advanced (WALBERLA_CXX_COMPILER_IS_INTELLLVM)
 ############################################################################################################################
 
 # cmake-format: off
-set( CMAKE_C_FLAGS_DEBUGOPTIMIZED             ${CMAKE_C_FLAGS_DEBUG}             )
-set( CMAKE_CXX_FLAGS_DEBUGOPTIMIZED           ${CMAKE_CXX_FLAGS_DEBUG}           )
+set( CMAKE_C_FLAGS_DEBUGOPTIMIZED             "${CMAKE_C_FLAGS_DEBUG} -O3"       )
+set( CMAKE_CXX_FLAGS_DEBUGOPTIMIZED           "${CMAKE_CXX_FLAGS_DEBUG} -O3"     )
 set( CMAKE_EXE_LINKER_FLAGS_DEBUGOPTIMIZED    ${CMAKE_EXE_LINKER_FLAGS_DEBUG}    )
 set( CMAKE_SHARED_LINKER_FLAGS_DEBUGOPTIMIZED ${CMAKE_SHARED_LINKER_FLAGS_DEBUG} )
 set( CMAKE_MODULE_LINKER_FLAGS_DEBUGOPTIMIZED ${CMAKE_MODULE_LINKER_FLAGS_DEBUG} )
@@ -366,20 +253,6 @@ if(CMAKE_GENERATOR STREQUAL "Xcode")
     set (CMAKE_INCLUDE_SYSTEM_FLAG_CXX "-isystem ")
 endif()
 
-###  disable Xcode 7.3+ linker deduplication pass to speed up linking in debug mode
-### if ( APPLE )
-###    execute_process( COMMAND ${CMAKE_LINKER} -v OUTPUT_VARIABLE LINKER_VERSION ERROR_VARIABLE LINKER_VERSION )
-###    string( REGEX MATCH "ld64-[0-9\\.\\-]+" LINKER_VERSION ${LINKER_VERSION} )
-###    string( REGEX MATCHALL "[^\\-]+" LINKER_VERSION ${LINKER_VERSION} )
-###    list( GET LINKER_VERSION 0 LINKER_TYPE )
-###    list( GET LINKER_VERSION 1 LINKER_VERSION )
-###    if( LINKER_TYPE STREQUAL "ld64" AND LINKER_VERSION VERSION_GREATER 264.3.101 )
-###        add_flag( CMAKE_EXE_LINKER_FLAGS_DEBUG    "-Wl,-no_deduplicate")
-###        add_flag( CMAKE_MODULE_LINKER_FLAGS_DEBUG "-Wl,-no_deduplicate")
-###        add_flag( CMAKE_SHARED_LINKER_FLAGS_DEBUG "-Wl,-no_deduplicate")
-###    endif()
-### endif()
-
 ############################################################################################################################
 
 ############################################################################################################################
@@ -389,50 +262,10 @@ endif()
 #############################################################################################################################
 
 if(WALBERLA_BUILD_WITH_CODEGEN OR WALBERLA_BUILD_WITH_PYTHON)
-    cmake_policy (SET CMP0094 NEW)
     set (Python_FIND_FRAMEWORK LAST)
     find_package (Python ${WALBERLA_PYTHON_MIN_VERSION} COMPONENTS Interpreter Development)
 endif()
 
-############################################################################################################################
-##
-## Legacy Code Generation (pystencils 1.x)
-##
-#############################################################################################################################
-if(WALBERLA_BUILD_WITH_CODEGEN)
-    set (LBMPY_MIN_VERSION 1.4)
-    execute_process (
-        COMMAND ${Python_EXECUTABLE} -c "import lbmpy; print(lbmpy.__version__)"
-        RESULT_VARIABLE LBMPY_FOUND
-        OUTPUT_VARIABLE LBMPY_VERSION
-    )
-    if(NOT LBMPY_FOUND EQUAL 0)
-        message (
-            FATAL_ERROR "WALBERLA_BUILD_WITH_CODEGEN activated but pystencils or lbmpy package not found.
-                            Please install lbmpy e.g.: 'pip3 install lbmpy'"
-        )
-    elseif(LBMPY_VERSION VERSION_LESS LBMPY_MIN_VERSION)
-        string (STRIP ${LBMPY_VERSION} LBMPY_VERSION_STRIP)
-        message (
-            WARNING "lbmpy version ${LBMPY_VERSION_STRIP} was found.\n"
-                    "We recommend to use at least version ${LBMPY_MIN_VERSION}."
-        )
-    endif()
-    execute_process (
-        COMMAND ${Python_EXECUTABLE} -c
-                "from pystencils.include import get_pystencils_include_path; print(get_pystencils_include_path())"
-        OUTPUT_VARIABLE PYSTENCILS_INCLUDE_PATH
-    )
-    include_directories (${PYSTENCILS_INCLUDE_PATH})
-
-    execute_process (COMMAND ${Python_EXECUTABLE} -c "import jinja2" RESULT_VARIABLE JINJA2_FOUND)
-    if(NOT JINJA2_FOUND EQUAL 0)
-        message (
-            FATAL_ERROR "WALBERLA_BUILD_WITH_CODEGEN activated and jinja2 package not found.
-       Please install jinja2 e.g.: 'pip3 install jinja2'"
-        )
-    endif()
-endif()
 ############################################################################################################################
 
 ############################################################################################################################
@@ -441,56 +274,9 @@ endif()
 ##
 #############################################################################################################################
 if(WALBERLA_BUILD_WITH_PYTHON)
-
-    set (PYBIND11_FINDPYTHON ON) # Force FindPython mode
-
-    # Deprecated alias for the built-in FetchContent override FETCHCONTENT_SOURCE_DIR_PYBIND11
-    if(DEFINED WALBERLA_PYBIND11_SOURCE_DIR)
-        message (
-            DEPRECATION "WALBERLA_PYBIND11_SOURCE_DIR is deprecated, use FETCHCONTENT_SOURCE_DIR_PYBIND11 instead."
-        )
-        set (FETCHCONTENT_SOURCE_DIR_PYBIND11 ${WALBERLA_PYBIND11_SOURCE_DIR})
-    endif()
-
-    # An installed pybind11 (e.g. from spack) in version 2.13 or newer is preferred.
-    # Only if find_package fails, pybind11 is cloned from GitHub; a clone needs a fixed tag, hence v2.13.6.
-    # Local sources (at least v2.13) can be provided via FETCHCONTENT_SOURCE_DIR_PYBIND11.
-    # Set CMAKE_REQUIRE_FIND_PACKAGE_pybind11=ON to make find_package REQUIRED and fail instead of cloning.
-    # The CI does this (.ci-base in utilities/workflows/cmake-fragments.json) to test the pybind11 of its images.
-    FetchContent_Declare (
-        pybind11
-        GIT_REPOSITORY https://github.com/pybind/pybind11.git
-        GIT_TAG v2.13.6
-        SYSTEM
-        FIND_PACKAGE_ARGS 2.13 CONFIG
-    )
-
-    FetchContent_MakeAvailable (pybind11)
-
-    if(pybind11_SOURCE_DIR)
-        message (STATUS "Using pybind11 sources from: ${pybind11_SOURCE_DIR}")
-    else()
-        message (STATUS "Using installed pybind11 from: ${pybind11_DIR}")
-    endif()
-
     # a python module is a shared library - so everything has to be compiled to position independent code
     # otherwise linking the static libs into the shared lib will result in errors
     set (CMAKE_POSITION_INDEPENDENT_CODE ON)
-
-    if(WALBERLA_BUILD_DOC)
-        # Sphinx documentation
-        # to build documentation make sure to have sphinx and read-the-docs theme installed
-        # Install with: "pip install sphinx sphinx_rtd_theme"
-        add_custom_target (
-            docPython
-            sphinx-build
-            -b
-            html
-            "${walberla_SOURCE_DIR}/python/waLBerla_docs"
-            "${walberla_BINARY_DIR}/doc/python"
-            COMMENT "Building HTML documentation for Python extension with Sphinx"
-        )
-    endif()
 endif()
 
 ############################################################################################################################
@@ -499,15 +285,9 @@ endif()
 ##
 ############################################################################################################################
 
+# walberla_walberla links the imported target Threads::Threads (lib/walberla/CMakeLists.txt).
 set (THREADS_PREFER_PTHREAD_FLAG TRUE)
 find_package (Threads)
-if(Threads_FOUND)
-    if(CMAKE_USE_PTHREADS_INIT)
-        add_flag (CMAKE_CXX_FLAGS "-pthread")
-    else()
-        add_flag (CMAKE_CXX_FLAGS "${CMAKE_THREAD_LIBS_INIT}")
-    endif()
-endif()
 
 ############################################################################################################################
 ##
@@ -515,14 +295,9 @@ endif()
 ##
 ############################################################################################################################
 
-if(WALBERLA_BUILD_WITH_MPI AND NOT WALBERLA_CXX_COMPILER_IS_MPI_WRAPPER)
+# walberla_walberla links the imported target MPI::MPI_CXX (lib/walberla/CMakeLists.txt).
+if(WALBERLA_BUILD_WITH_MPI)
     find_package (MPI ${WALBERLA_MPI_MIN_VERSION} REQUIRED)
-    add_flag (CMAKE_CXX_FLAGS "${MPI_CXX_COMPILE_FLAGS}")
-    add_flag (CMAKE_C_FLAGS "${MPI_C_COMPILE_FLAGS}")
-
-    add_flag (CMAKE_MODULE_LINKER_FLAGS "${MPI_CXX_LINK_FLAGS}")
-    add_flag (CMAKE_EXE_LINKER_FLAGS "${MPI_CXX_LINK_FLAGS}")
-    add_flag (CMAKE_SHARED_LINKER_FLAGS "${MPI_CXX_LINK_FLAGS}")
 endif()
 
 # MPIEXEC_PREFLAGS overrides
@@ -544,138 +319,6 @@ if(NOT DEFINED CACHE{WALBERLA_MPIEXEC_PREFLAGS})
     )
 endif()
 ############################################################################################################################
-
-############################################################################################################################
-##
-## METIS
-##
-############################################################################################################################
-
-if(WALBERLA_BUILD_WITH_METIS OR WALBERLA_BUILD_WITH_PARMETIS)
-    # metis is required for parmetis
-    set (
-        WALBERLA_BUILD_WITH_METIS
-        TRUE
-        CACHE BOOL "" FORCE
-    )
-    find_package (Metis REQUIRED)
-    include_directories (${METIS_INCLUDE_DIRS})
-endif()
-
-if(WALBERLA_BUILD_WITH_PARMETIS)
-    if(NOT WALBERLA_BUILD_WITH_MPI)
-        message (FATAL_ERROR "ParMetis depends on MPI. Please enable MPI or use METIS instead.")
-    else()
-        find_package (Parmetis REQUIRED)
-        include_directories (${PARMETIS_INCLUDE_DIR})
-    endif()
-endif()
-
-############################################################################################################################
-
-############################################################################################################################
-##
-## FFTW3
-##
-############################################################################################################################
-
-if(WALBERLA_BUILD_WITH_FFTW)
-    if(WALBERLA_BUILD_WITH_MPI)
-        find_package (PFFT)
-        find_package (FFTW3)
-        set (FFT_REQUIRED_LIBRARIES pfft fftw3_mpi fftw3)
-        if(PFFT_FOUND AND FFTW3_MPI_FOUND)
-            set (
-                WALBERLA_BUILD_WITH_FFT
-                TRUE
-                CACHE INTERNAL "Build with FFT"
-            )
-            include_directories (SYSTEM ${PFFT_INCLUDE_DIR} ${FFTW3_MPI_INCLUDE_DIR})
-        endif()
-    else()
-        find_package (FFTW3)
-        set (FFT_REQUIRED_LIBRARIES fftw3)
-        if(FFTW3_FOUND)
-            set (
-                WALBERLA_BUILD_WITH_FFT
-                TRUE
-                CACHE INTERNAL "Build with FFT"
-            )
-            include_directories (SYSTEM ${FFTW3_INCLUDE_DIR})
-        endif()
-    endif()
-endif()
-
-############################################################################################################################
-##
-## OpenMesh
-##
-############################################################################################################################
-
-if(WALBERLA_BUILD_WITH_OPENMESH)
-
-    # Deprecated alias for the built-in FetchContent override FETCHCONTENT_SOURCE_DIR_OPENMESH
-    if(DEFINED WALBERLA_OPENMESH_SOURCE_DIR)
-        message (
-            DEPRECATION "WALBERLA_OPENMESH_SOURCE_DIR is deprecated, use FETCHCONTENT_SOURCE_DIR_OPENMESH instead."
-        )
-        set (FETCHCONTENT_SOURCE_DIR_OPENMESH ${WALBERLA_OPENMESH_SOURCE_DIR})
-    endif()
-
-    # An installed OpenMesh is preferred; it is only cloned from GitLab if find_package fails.
-    # OpenMesh installs a plain target export without a version file, hence no version is requested here.
-    # Set CMAKE_REQUIRE_FIND_PACKAGE_OpenMesh=ON to make find_package REQUIRED and fail instead of cloning.
-    # The CI does this (.ci-base in utilities/workflows/cmake-fragments.json) to test the OpenMesh of its images.
-    FetchContent_Declare (
-        OpenMesh
-        GIT_REPOSITORY https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh.git
-        GIT_TAG OpenMesh-11.0
-        EXCLUDE_FROM_ALL SYSTEM
-        FIND_PACKAGE_ARGS CONFIG
-    )
-
-    set (
-        CMAKE_SUPPRESS_DEVELOPER_WARNINGS
-        1
-        CACHE INTERNAL "Suppress dev warnings"
-    )
-    FetchContent_MakeAvailable (OpenMesh)
-    set (
-        CMAKE_SUPPRESS_DEVELOPER_WARNINGS
-        0
-        CACHE INTERNAL "Suppress dev warnings"
-    )
-
-    if(NOT openmesh_SOURCE_DIR)
-        # The installed package does not define the variables the OpenMesh source build exports to its parent scope
-        message (STATUS "Using installed OpenMesh from: ${OpenMesh_DIR}")
-        set (OPENMESH_FOUND TRUE)
-        set (OPENMESH_LIBRARIES OpenMeshCore OpenMeshTools)
-    else()
-        message (STATUS "Using OpenMesh sources from: ${openmesh_SOURCE_DIR}")
-
-        get_property (
-            openmesh_core_targets
-            DIRECTORY "${openmesh_SOURCE_DIR}/src/OpenMesh/Core"
-            PROPERTY BUILDSYSTEM_TARGETS
-        )
-
-        message (STATUS "OpenMesh Core targets: ${openmesh_core_targets}")
-
-        get_property (
-            openmesh_tools_targets
-            DIRECTORY "${openmesh_SOURCE_DIR}/src/OpenMesh/Tools"
-            PROPERTY BUILDSYSTEM_TARGETS
-        )
-
-        message (STATUS "OpenMesh Tools targets: ${openmesh_tools_targets}")
-
-        foreach(target IN LISTS openmesh_tools_targets openmesh_core_targets)
-            target_compile_options (${target} PRIVATE $<$<COMPILE_LANGUAGE:CXX>:--no-warnings>)
-        endforeach()
-    endif()
-
-endif()
 
 ############################################################################################################################
 ##
@@ -739,11 +382,7 @@ if(WALBERLA_BUILD_WITH_HIP)
     endif()
 
     enable_language (HIP)
-    find_package (hip ${WALBERLA_HIP_MIN_VERSION} REQUIRED)
-
-    # since waLBerla also supports CUDA we only use HIP on an AMD platform
-    add_compile_definitions (__HIP_PLATFORM_AMD__)
-    # include_directories(${HSA_HEADER})
+    find_package (hip REQUIRED)
 endif()
 
 if(WALBERLA_BUILD_WITH_HIP)
@@ -796,7 +435,6 @@ endif()
 ##
 ############################################################################################################################
 if(WALBERLA_BUILD_WITH_LTO)
-    cmake_policy (SET CMP0069 NEW)
     include (CheckIPOSupported)
     check_ipo_supported (RESULT LTO_SUPPORTED LANGUAGES CXX)
     if(LTO_SUPPORTED)
@@ -808,7 +446,7 @@ endif()
 
 ############################################################################################################################
 ##
-##  Some more compiler flags that need to happen after any try_compile (e.g. inside FindMPI) (not sure if still true)
+##  Warnings as errors
 ##
 ############################################################################################################################
 
@@ -818,125 +456,14 @@ if(WARNING_ERROR)
 endif()
 
 ############################################################################################################################
-##
-##  Half precision
-##
-############################################################################################################################
-if(WALBERLA_BUILD_WITH_HALF_PRECISION_SUPPORT)
-    ## Compiler requirements:
-    ## Within this project, there are several checks to ensure that the template parameter 'ValueType'
-    ## is a floating point number. The check is_floating_point<ValueType> is done primarily in our MPI implementation.
-    ## The IEE 754 floating type format _Float16, evaluates to true only if your compiler supports the
-    ## open C++23 standard P1467R9 (Extended floating-point types and standard names).
-    ## Compare:
-    ##  https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p1467r9.html
-    ##
-    ## Right now (18.12.2023) this is the case only for gcc13.
-    ## For more information see:
-    ##   https://gcc.gnu.org/projects/cxx-status.html#:~:text=Extended%20floating%2Dpoint%20types%20and%20standard%20names
-    ##   https://clang.llvm.org/cxx_status.html#:~:text=Extended%20floating%2Dpoint%20types%20and%20standard%20names
-
-    try_compile (
-        WALBERLA_SUPPORT_HALF_PRECISION "${CMAKE_CURRENT_BINARY_DIR}"
-        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/TestFloat16.cpp" CXX_STANDARD 23
-        OUTPUT_VARIABLE TRY_COMPILE_OUTPUT
-    )
-    ## message( STATUS ${TRY_COMPILE_OUTPUT} )
-    if(NOT WALBERLA_SUPPORT_HALF_PRECISION)
-        message (
-            FATAL_ERROR
-                "Compiler: ${CMAKE_CXX_COMPILER} Version: ${CMAKE_CXX_COMPILER_VERSION} does not support half precision"
-        )
-    endif()
-
-endif() # Check if WALBERLA_BUILD_WITH_HALF_PRECISION_SUPPORT is set
-
-############################################################################################################################
-# Documentation Generation
 #
-if(WALBERLA_BUILD_DOC)
-
-    add_custom_target (walberla_doc)
-
-    # Build documentation using Doxygen (www.doxygen.org)
-    ############################################################################################################################
-    find_package (Doxygen 1.16)
-    find_package (HTMLHelp)
-
-    if(HTML_HELP_COMPILER EQUAL "")
-        set (HTML_HELP_FOUND "NO")
-    else()
-        set (HTML_HELP_FOUND "YES")
-    endif()
-
-    if(DOXYGEN_FOUND)
-
-        include (FetchContent)
-        FetchContent_Declare (
-            doxygen-awesome-css
-            URL https://github.com/jothepro/doxygen-awesome-css/archive/refs/heads/main.zip
-            DOWNLOAD_EXTRACT_TIMESTAMP TRUE
-        )
-        FetchContent_MakeAvailable (doxygen-awesome-css)
-
-        # Save the location the files were cloned into
-        # This allows us to get the path to doxygen-awesome.css
-        FetchContent_GetProperties (doxygen-awesome-css SOURCE_DIR AWESOME_CSS_DIR)
-
-        set (DOXYGEN_HTML_HEADER ${walberla_SOURCE_DIR}/doc/header.html)
-        set (DOXYGEN_HTML_FOOTER ${walberla_SOURCE_DIR}/doc/footer.html)
-        set (DOXYGEN_HTML_OUTPUT "html")
-
-        # Find out if the current revision is a release or not
-        execute_process (
-            COMMAND git describe --tags --exact-match
-            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
-            OUTPUT_VARIABLE GIT_TAG
-            OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET
-            RESULT_VARIABLE TAG_RESULT
-        )
-
-        if(TAG_RESULT EQUAL 0 AND GIT_TAG STREQUAL "v${WALBERLA_VERSION}")
-            set (RELEASE_NOTE "\\include{doc} release.dox")
-        else()
-            set (RELEASE_NOTE "\\include{doc} development.dox")
-        endif()
-
-        configure_file (${walberla_SOURCE_DIR}/doc/Mainpage.dox.in ${walberla_BINARY_DIR}/doc/input/Mainpage.dox @ONLY)
-        configure_file (${walberla_SOURCE_DIR}/doc/doxygen.in ${walberla_BINARY_DIR}/doc/doxygen.cfg @ONLY)
-
-        add_custom_target (
-            walberla_doxygen
-            ${DOXYGEN_EXECUTABLE} ${walberla_BINARY_DIR}/doc/doxygen.cfg
-            COMMENT "Generating API documentation with Doxygen"
-            VERBATIM
-        )
-        add_dependencies (walberla_doc walberla_doxygen)
-    endif()
-
-    # Build SweepGen user manual
-
-    execute_process (
-        COMMAND nox --version
-        RESULT_VARIABLE _noxResult
-        OUTPUT_QUIET ERROR_QUIET
-    )
-    if(${_noxResult})
-        message (STATUS "Could not find nox - will not build SweepGen user manual")
-    else()
-        set (_sweepgen_dir ${walberla_SOURCE_DIR}/sweepgen)
-        add_custom_target (
-            walberla_sweepgen_manual
-            COMMAND nox -f ${_sweepgen_dir}/noxfile.py -s user_manual -- --fail-on-warnings
-            COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${_sweepgen_dir}/user_manual/_build/html
-                    ${walberla_BINARY_DIR}/doc/html/sweepgen
-        )
-        add_dependencies (walberla_doc walberla_sweepgen_manual)
-    endif()
-
-endif()
-
+# Documentation Generation - Part One
+#
 ############################################################################################################################
+
+if(WALBERLA_BUILD_DOC)
+    add_subdirectory( doc )
+endif()
 
 ############################################################################################################################
 #
@@ -944,51 +471,42 @@ endif()
 #
 ############################################################################################################################
 
-# Add binary dir for generated headers
-include_directories (${CMAKE_CURRENT_BINARY_DIR}/src)
-# All include paths are specified relative to src/ directory
-include_directories (${CMAKE_CURRENT_SOURCE_DIR}/src)
-
-# external
-add_subdirectory (extern)
-
-# sources
-add_subdirectory (src)
-
-# Generate file with compile options, and add install rule for it
-configure_file (src/waLBerlaDefinitions.in.h src/waLBerlaDefinitions.h)
-
-install (FILES ${walberla_BINARY_DIR}/src/waLBerlaDefinitions.h DESTINATION walberla/)
-
-############################################################################################################################
-##
-## Experimental V8 Core Library
-##
-#############################################################################################################################
-
-if(WALBERLA_ENABLE_V8CORE)
-    include (walberla_v8core)
+if(WALBERLA_BUILD_WITH_CODEGEN)
+    #   Used by test suites of following modules - must come early
+    add_subdirectory(extra/legacy_codegen)
 endif()
 
-############################################################################################################################
-##
-## SweepGen Metaprogramming
-##
-#############################################################################################################################
+add_subdirectory( lib/walberla )
+add_subdirectory( lib/walberla_gpu )
 
-if(WALBERLA_ENABLE_SWEEPGEN)
-    if(NOT WALBERLA_ENABLE_V8CORE)
-        message (FATAL_ERROR "To use SweepGen, the v8 core library must be enabled. Set WALBERLA_ENABLE_V8CORE to ON.")
-    endif()
+# MESA-PD
+add_subdirectory (lib/mesa_pd)
 
-    if(POLICY CMP0171)
-        ##   See https://cmake.org/cmake/help/latest/policy/CMP0171.html
-        ##   Remove when CMake minimum version is raised to 3.31
-        cmake_policy (SET CMP0171 NEW)
-    endif()
-    list (APPEND CMAKE_MODULE_PATH ${walberla_SOURCE_DIR}/sweepgen/cmake)
-    include (SweepGen)
+# PDE
+add_subdirectory (lib/pde)
+
+# SQLite
+add_subdirectory (lib/sqlite)
+
+# Legacy LBM modules
+if(WALBERLA_BUILD_LEGACY_LBM)
+    add_subdirectory (lib/lbm)
+    add_subdirectory (lib/lbm_generated)
+    add_subdirectory (lib/lbm_mesapd_coupling)
 endif()
+
+# Extra modules
+add_subdirectory (extra/mesh)
+add_subdirectory (extra/python_coupling)
+add_subdirectory( extra/v8 )
+add_subdirectory( extra/sweepgen )
+
+#   Deprecated Modules
+add_subdirectory (extra/executiontree)
+add_subdirectory (extra/fft)
+add_subdirectory (extra/gather)
+add_subdirectory (extra/simd)
+
 
 ############################################################################################################################
 ##
@@ -996,13 +514,7 @@ endif()
 ##
 #############################################################################################################################
 
-if(WALBERLA_BUILD_TESTS)
-    add_subdirectory (tests)
-endif()
-
 add_subdirectory (apps)
-
-walberla_export ()
 
 ############################################################################################################################
 
@@ -1014,3 +526,19 @@ walberla_export ()
 
 walberla_link_files_to_builddir (.clang-tidy)
 add_subdirectory (utilities)
+
+############################################################################################################################
+#
+# Documentation Generation - Part Two
+#
+# By this point all modules have registered their Doxygen inputs and the Doxygen target can be defined
+#
+############################################################################################################################
+
+if(WALBERLA_BUILD_DOC)
+    walberla_prepare_doxygen_target()
+endif()
+
+if(WALBERLA_BUILD_WITH_GCOV)
+    walberla_add_coverage_report_target()
+endif()

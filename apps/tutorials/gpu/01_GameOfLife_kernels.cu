@@ -1,4 +1,4 @@
-#include "../gpu/01_GameOfLife_kernels.h"
+#include "01_GameOfLife_kernels.h"
 
 
 namespace walberla {

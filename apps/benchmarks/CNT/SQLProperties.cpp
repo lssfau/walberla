@@ -22,10 +22,10 @@
 
 #include "SQLProperties.h"
 
-#include <blockforest/BlockForest.h>
-#include <core/DataTypes.h>
-#include <core/waLBerlaBuildInfo.h>
-#include <core/mpi/MPIManager.h>
+#include <walberla/blockforest/BlockForest.h>
+#include <walberla/core/DataTypes.h>
+#include <walberla/core/waLBerlaBuildInfo.h>
+#include <walberla/core/mpi/MPIManager.h>
 
 namespace walberla {
 namespace mesa_pd {
