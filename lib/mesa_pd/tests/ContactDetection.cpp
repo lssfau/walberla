@@ -83,7 +83,7 @@ int main( const int particlesPerAxisPerProcess = 2 )
    // create forest
    const real_t eps = real_c(0.01); //shift to make contact points unambiguous
    Vector3<uint_t>blocksPerDirection (2,2,2);
-   int numBlocks = int(blocksPerDirection[0] * blocksPerDirection[1] * blocksPerDirection[2]);
+   int numBlocks = int_c(blocksPerDirection[0] * blocksPerDirection[1] * blocksPerDirection[2]);
    Vector3<bool> periodicity(true, true, true);
    auto forest = blockforest::createBlockForest( math::AABB(0_r,
                                                             0_r,
@@ -210,7 +210,7 @@ int main( const int particlesPerAxisPerProcess = 2 )
 
    WALBERLA_CHECK_LESS_EQUAL(contactsChecked, numKnownParticles * numKnownParticles / 2 ); // has to be better than n^2 checking
    WALBERLA_CHECK_EQUAL(contactsDetected, (centerParticles*26 + faceParticles*17 + edgeParticles*11 + cornerParticles*7) / 2 );
-   const int totalNumberPairWiseContactsInDomain = 26 * int(numParticles) / 2; //fully-periodic simple cubic grid
+   const int totalNumberPairWiseContactsInDomain = 26 * int_c(numParticles) / 2; //fully-periodic simple cubic grid
    WALBERLA_CHECK_EQUAL(contactsTreated, totalNumberPairWiseContactsInDomain / numBlocks);
 
    return EXIT_SUCCESS;

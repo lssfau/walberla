@@ -31,6 +31,7 @@
 #include <mesa_pd/collision_detection/GJK.h>
 #include <mesa_pd/collision_detection/Support.h>
 
+#include <array>
 #include <vector>
 
 namespace walberla {
@@ -247,16 +248,16 @@ private:
    //**Member variables****************************************************************************
    /*!\name Member variables */
    //@{
-   size_t         indices_[3];     //!< indices of the vertices of the triangle
-   bool           obsolete_;       //!< flag to denote whether die triangle is visible from the new support point
+   std::array<size_t, 3>         indices_;     //!< indices of the vertices of the triangle
+   bool                          obsolete_;    //!< flag to denote whether die triangle is visible from the new support point
 
-   Vec3           closest_;        //!< the point closest to the origin of the affine hull of the triangle
-   Vec3           normal_;         //!< normal pointing away from the origin
-   real_t         bar_[3];         //!< the barycentric coordinate of closest_
-   real_t         sqrDist_;        //!< =key; square distance of closest_ to the origin
+   Vec3                          closest_;     //!< the point closest to the origin of the affine hull of the triangle
+   Vec3                          normal_;      //!< normal pointing away from the origin
+   std::array<real_t, 3>         bar_;         //!< the barycentric coordinate of closest_
+   real_t                        sqrDist_;     //!< =key; square distance of closest_ to the origin
 
-   EPA_Triangle*  adjTriangle_[3]; //!< pointer to the triangle adjacent to edge i(=0,1,2)
-   size_t         adjEdges_[3];    //!< for each adjoining triangle adjTriangle_[i], the index of the adjoining edge
+   std::array<EPA_Triangle*, 3>  adjTriangle_; //!< pointer to the triangle adjacent to edge i(=0,1,2)
+   std::array<size_t, 3>         adjEdges_;    //!< for each adjoining triangle adjTriangle_[i], the index of the adjoining edge
    //@}
    //**********************************************************************************************
 };

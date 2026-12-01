@@ -33,6 +33,7 @@
 
 #include "walberla/core/Environment.h"
 #include "walberla/core/logging/Logging.h"
+#include "walberla/core/stringToNum.h"
 
 #include <iostream>
 
@@ -60,12 +61,12 @@ int main( int argc, char ** argv )
 
    for( int i = 1; i < argc; ++i )
    {
-      if( std::strcmp( argv[i], "--impactAngle" ) == 0 ) { impactAngle = real_c( std::atof( argv[++i] ) ); continue; }
-      if( std::strcmp( argv[i], "--dt" ) == 0 ) { dt = real_c( std::atof( argv[++i] ) ); continue; }
-      if( std::strcmp( argv[i], "--staticFriction" ) == 0 ) { frictionCoeff_s = real_c( std::atof( argv[++i] ) ); continue; }
-      if( std::strcmp( argv[i], "--dynamicFriction" ) == 0 ) { frictionCoeff_d = real_c( std::atof( argv[++i] ) ); continue; }
-      if( std::strcmp( argv[i], "--collisionDuration" ) == 0 ) { collisionDuration = real_c( std::atof( argv[++i] ) ); continue; }
-      if( std::strcmp( argv[i], "--nu" ) == 0 ) { nu = real_c( std::atof( argv[++i] ) ); continue; }
+      if( std::strcmp( argv[i], "--impactAngle" ) == 0 ) { impactAngle = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--dt" ) == 0 ) { dt = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--staticFriction" ) == 0 ) { frictionCoeff_s = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--dynamicFriction" ) == 0 ) { frictionCoeff_d = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--collisionDuration" ) == 0 ) { collisionDuration = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--nu" ) == 0 ) { nu = stringToNum<real_t>( argv[++i] ); continue; }
       if( std::strcmp( argv[i], "--filename" ) == 0 ) { filename = argv[++i]; continue; }
       if( std::strcmp( argv[i], "--useVV" )   == 0 ) { useVelocityVerlet = true; continue; }
    }

@@ -102,9 +102,8 @@ bool BlockForestDomain::isContainedInProcessSubdomain(const uint_t rank, const V
       }
    } else
    {
-      WALBERLA_ASSERT(std::is_sorted(neighborSubdomains_.begin(),
-                                     neighborSubdomains_.end(),
-                                     [](const auto& lhs, const auto& rhs){ return lhs.rank < rhs.rank;}));
+      WALBERLA_ASSERT(std::ranges::is_sorted(neighborSubdomains_,
+                                             [](const auto& lhs, const auto& rhs){ return lhs.rank < rhs.rank;}));
 
       auto begin = std::ranges::find_if(neighborSubdomains_,
                                         [&rank](const auto& subdomain){ return subdomain.rank == int_c(rank); });
@@ -200,9 +199,8 @@ bool BlockForestDomain::intersectsWithProcessSubdomain(const uint_t rank, const 
    {
       //=====================
       // NEIGHBORING DOMAIN
-      WALBERLA_ASSERT(std::is_sorted(neighborSubdomains_.begin(),
-                                     neighborSubdomains_.end(),
-                                     [](const auto& lhs, const auto& rhs){ return lhs.rank < rhs.rank;}));
+      WALBERLA_ASSERT(std::ranges::is_sorted(neighborSubdomains_,
+                                             [](const auto& lhs, const auto& rhs){ return lhs.rank < rhs.rank;}));
 
       if (isInsideGlobalDomain(pt, radius))
       {

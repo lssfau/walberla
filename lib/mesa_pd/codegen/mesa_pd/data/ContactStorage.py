@@ -21,7 +21,7 @@ def create_contact_storage_property(name, type, defValue=""):
 class ContactStorage():
     def __init__(self):
         self.context = {'includes': [], 'properties': []}
-        self.add_property("uid", "walberla::id_t", defValue="walberla::id_t(-1)")
+        self.add_property("uid", "walberla::id_t", defValue="static_cast<walberla::id_t>(-1)")
 
     def add_property(self, name, type, defValue=""):
         prop = find(lambda x: x['name'] == name, self.context['properties'])

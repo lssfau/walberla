@@ -30,6 +30,7 @@
 #include <walberla/core/math/Constants.h>
 #include <walberla/core/logging/Logging.h>
 
+#include <array>
 #include <vector>
 
 namespace walberla {
@@ -185,7 +186,8 @@ void AnisotropicVDWContact::operator()(const size_t p_idx1,
    //--------------------------------
 
    // Fast calculation of trigonometric functions ( Chebyshev formulas )
-   real_t coss[M], sinn[M];
+   std::array<real_t, M> coss;
+   std::array<real_t, M> sinn;
    real_t sin_theta = std::sqrt(1.0_r - cos_theta * cos_theta);
 
    coss[0] = cos_theta * cos_theta - sin_theta * sin_theta;
@@ -220,8 +222,8 @@ void AnisotropicVDWContact::operator()(const size_t p_idx1,
       TH = TH + W_th * C[i] * (sign + coss[i]);
       TH_L = TH_L + W_th_L * C[i] * (sign + coss[i]);
       TH_LL = TH_LL + W_th_LL * C[i] * (sign + coss[i]);
-      TH_O = TH_O - W_th * 2_r * real_t(i + 1) * C[i] * (sinn[i]);
-      TH_OO = TH_OO - W_th * 4_r * real_t(i + 1) * real_t(i + 1) * C[i] * (coss[i]);
+      TH_O = TH_O - W_th * 2_r * real_c(i + 1) * C[i] * (sinn[i]);
+      TH_OO = TH_OO - W_th * 4_r * real_c(i + 1) * real_c(i + 1) * C[i] * (coss[i]);
       sign *= -1_r;
    }
 

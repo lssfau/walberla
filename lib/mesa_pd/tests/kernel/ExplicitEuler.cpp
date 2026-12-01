@@ -35,15 +35,7 @@ using namespace walberla::mesa_pd;
 class SingleParticleAccessor : public data::SingleParticleAccessor
 {
 public:
-   const walberla::real_t& getInvMass(const size_t /*p_idx*/) const {return invMass_;}
-   void setInvMass(const size_t /*p_idx*/, const walberla::real_t& v) { invMass_ = v;}
-   const walberla::mesa_pd::Mat3& getInvInertiaBF(const size_t /*p_idx*/) const {return invInertiaBF_;}
-   void setInvInertiaBF(const size_t /*p_idx*/, const walberla::mesa_pd::Mat3& v) { invInertiaBF_ = v;}
-   walberla::mesa_pd::Mat3 getInertiaBF(const size_t /*p_idx*/) const {return invInertiaBF_.getInverse();}
-
-private:
-   walberla::real_t        invMass_;
-   walberla::mesa_pd::Mat3 invInertiaBF_;
+   walberla::mesa_pd::Mat3 getInertiaBF(const size_t p_idx) const {return getInvInertiaBF(p_idx).getInverse();}
 };
 
 int main( int argc, char ** argv )

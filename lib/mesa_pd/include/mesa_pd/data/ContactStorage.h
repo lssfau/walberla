@@ -286,7 +286,7 @@ public:
     * Additional arguments can be provided.
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, std::forward<Args>(args)... );
+    * func( *this, i, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -345,6 +345,7 @@ ContactStorage::Contact& ContactStorage::Contact::operator=(const ContactStorage
 inline
 ContactStorage::Contact& ContactStorage::Contact::operator=(ContactStorage::Contact&& rhs)
 {
+   // NOLINTBEGIN(performance-move-const-arg)
    getUidRef() = std::move(rhs.getUidRef());
    getId1Ref() = std::move(rhs.getId1Ref());
    getId2Ref() = std::move(rhs.getId2Ref());
@@ -361,6 +362,7 @@ ContactStorage::Contact& ContactStorage::Contact::operator=(ContactStorage::Cont
    getDiag_nto_invRef() = std::move(rhs.getDiag_nto_invRef());
    getDiag_to_invRef() = std::move(rhs.getDiag_to_invRef());
    getDiag_n_invRef() = std::move(rhs.getDiag_n_invRef());
+   // NOLINTEND(performance-move-const-arg)
    return *this;
 }
 
@@ -462,9 +464,9 @@ inline ContactStorage::iterator ContactStorage::create(const id_t& uid)
    WALBERLA_ASSERT_EQUAL(uidToIdx_.find(uid),
                          uidToIdx_.end(),
                          "Contact with the same uid(" << uid <<") already existing at index(" << uidToIdx_.find(uid)->second << ")");
-   uid_.emplace_back(walberla::id_t(-1));
-   id1_.emplace_back(walberla::id_t(-1));
-   id2_.emplace_back(walberla::id_t(-1));
+   uid_.emplace_back(static_cast<walberla::id_t>(-1));
+   id1_.emplace_back(static_cast<walberla::id_t>(-1));
+   id2_.emplace_back(static_cast<walberla::id_t>(-1));
    distance_.emplace_back(1_r);
    normal_.emplace_back(0_r);
    position_.emplace_back(0_r);
@@ -603,7 +605,7 @@ inline void ContactStorage::forEachContact(const bool openmp, const Selector& se
    const uint64_t len = size();
    for (int64_t i = 0; i < int64_c(len); ++i)
       if (selector(uint64_c(i), acForPS)){
-         func( uint64_c(i), std::forward<Args>(args)... );
+         func( uint64_c(i), args... );
       }
 }
 template <typename Selector, typename Accessor, typename Func, typename... Args>
@@ -614,7 +616,7 @@ inline void ContactStorage::forEachContact(const bool openmp, const Selector& se
    const uint64_t len = size();
    for (int64_t i = 0; i < int64_c(len); ++i)
       if (selector(uint64_c(i), acForPS)){
-         func( uint64_c(i), std::forward<Args>(args)... );
+         func( uint64_c(i), args... );
       }
 }
 ///Predicate that selects a certain property from a Contact

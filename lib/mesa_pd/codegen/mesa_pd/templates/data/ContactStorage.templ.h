@@ -169,7 +169,7 @@ public:
     * Additional arguments can be provided.
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, std::forward<Args>(args)... );
+    * func( *this, i, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -202,9 +202,11 @@ ContactStorage::Contact& ContactStorage::Contact::operator=(const ContactStorage
 inline
 ContactStorage::Contact& ContactStorage::Contact::operator=(ContactStorage::Contact&& rhs)
 {
+   // NOLINTBEGIN(performance-move-const-arg)
    {%- for prop in properties %}
    get{{prop.name | capFirst}}Ref() = std::move(rhs.get{{prop.name | capFirst}}Ref());
    {%- endfor %}
+   // NOLINTEND(performance-move-const-arg)
    return *this;
 }
 
@@ -374,7 +376,7 @@ inline void ContactStorage::forEachContact(const bool openmp, const Selector& se
    {%- endif %}
    for (int64_t i = 0; i < int64_c(len); ++i)
       if (selector(uint64_c(i), acForPS)){
-         func( uint64_c(i), std::forward<Args>(args)... );
+         func( uint64_c(i), args... );
       }
 }
 {%- endfor %}

@@ -544,7 +544,7 @@ inline void EPA::createInitialSimplex( size_t numPoints,
       }
 
       Vec3 direction1 = (d % axis).getNormalizedIfNotZero();
-      Quat q(d, (2.0_r/3.0_r) * real_t(walberla::math::pi));
+      Quat q(d, (2.0_r/3.0_r) * walberla::math::pi);
       Mat3 rot = q.toRotationMatrix();
       Vec3 direction2 = (rot*direction1).getNormalizedIfNotZero();
       Vec3 direction3 = (rot*direction2).getNormalizedIfNotZero();
@@ -854,7 +854,7 @@ inline bool EPA::searchTetrahedron(Support &geom1,
          /*supportA[pointIndexToRemove] = geom1.supportContactThreshold(newSearchDirection);
                    supportB[pointIndexToRemove] = geom2.supportContactThreshold(-newSearchDirection);
                    epaVolume[pointIndexToRemove] = supportA[pointIndexToRemove] - supportB[pointIndexToRemove];*/
-         replaceSupportMargin(geom1, geom2, newSearchDirection, margin, epaVolume, supportA, supportB, (size_t)pointIndexToRemove);
+         replaceSupportMargin(geom1, geom2, newSearchDirection, margin, epaVolume, supportA, supportB, static_cast<size_t>(pointIndexToRemove));
          //std::cerr << "Projection of new support point " << epaVolume[pointIndexToRemove] << ": " << epaVolume[pointIndexToRemove] * newSearchDirection << std::endl;
 
       }

@@ -56,7 +56,7 @@ struct LinkedCells
     * Additional arguments can be provided. No pairs with twice the same particle.
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, j, std::forward<Args>(args)... );
+    * func( *this, i, j, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -73,7 +73,7 @@ struct LinkedCells
     * No pair is called twice!
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, j, std::forward<Args>(args)... );
+    * func( *this, i, j, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -212,9 +212,9 @@ inline void LinkedCells::forEachParticlePair{%- if half %}Half{%- endif %}(const
 
                   if (selector(uint_c(p_idx), uint_c(np_idx), acForLC))
                   {
-                     func(uint_c(p_idx), uint_c(np_idx), std::forward<Args>(args)...);
+                     func(uint_c(p_idx), uint_c(np_idx), args...);
                      {%- if not half %}
-                     func(uint_c(np_idx), uint_c(p_idx), std::forward<Args>(args)...);
+                     func(uint_c(np_idx), uint_c(p_idx), args...);
                      {%- endif %}
                   }
 
@@ -246,9 +246,9 @@ inline void LinkedCells::forEachParticlePair{%- if half %}Half{%- endif %}(const
 
                      if (selector(uint_c(p_idx), uint_c(np_idx), acForLC))
                      {
-                        func(uint_c(p_idx), uint_c(np_idx), std::forward<Args>(args)...);
+                        func(uint_c(p_idx), uint_c(np_idx), args...);
                         {%- if not half %}
-                        func(uint_c(np_idx), uint_c(p_idx), std::forward<Args>(args)...);
+                        func(uint_c(np_idx), uint_c(p_idx), args...);
                         {%- endif %}
                      }
 
@@ -265,9 +265,9 @@ inline void LinkedCells::forEachParticlePair{%- if half %}Half{%- endif %}(const
 
                   if (selector(uint_c(p_idx), uint_c(np_idx), acForLC))
                   {
-                     func(uint_c(p_idx), uint_c(np_idx), std::forward<Args>(args)...);
+                     func(uint_c(p_idx), uint_c(np_idx), args...);
                      {%- if not half %}
-                     func(uint_c(np_idx), uint_c(p_idx), std::forward<Args>(args)...);
+                     func(uint_c(np_idx), uint_c(p_idx), args...);
                      {%- endif %}
                   }
 

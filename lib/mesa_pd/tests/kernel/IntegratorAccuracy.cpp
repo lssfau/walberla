@@ -37,20 +37,8 @@ using namespace walberla::mesa_pd;
 class SingleParticleAccessorWithShape : public data::SingleParticleAccessor
 {
 public:
-   void setInvMass(const size_t /*p_idx*/, const real_t &val)
-   { invMass_ = val; }
-
-   const auto &getInvMass(const size_t /*p_idx*/) const
-   { return invMass_; }
-
-   const auto getInvInertiaBF(const size_t /*p_idx*/) const // dummy
-   { return Mat3(0_r); }
-
    const auto getInertiaBF(const size_t /*p_idx*/) const // dummy
    { return Mat3(0_r); }
-
-private:
-   real_t invMass_;
 };
 
 struct Oscillator

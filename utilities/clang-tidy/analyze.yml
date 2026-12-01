@@ -1,6 +1,7 @@
 modules:
   - lib/walberla
   - lib/walberla_gpu
+  - lib/mesa_pd
   - lib/lbm_mesapd_coupling
   - lib/sqlite
   - extra/v8

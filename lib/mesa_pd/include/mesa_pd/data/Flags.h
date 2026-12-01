@@ -71,7 +71,7 @@ inline bool isSet(const FlagT& flags, const FlagT::value_type flag)
 
 inline std::ostream& operator<<( std::ostream& os, const FlagT& flags )
 {
-   os << flags.getRawDataRef();
+   os << static_cast<unsigned int>(flags.getRawDataRef());
    return os;
 }
 

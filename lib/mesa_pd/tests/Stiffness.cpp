@@ -65,7 +65,7 @@ int main(int argc, char** argv)
                                         domainSize_SI[2]);
 
    shared_ptr< BlockForest > forest =
-      blockforest::createBlockForest(simulationDomain_SI, Vec3(uint(1)), Vector3< bool >(false));
+      blockforest::createBlockForest(simulationDomain_SI, Vector3< uint_t >(1), Vector3< bool >(false));
    auto domain = std::make_shared< mesa_pd::domain::BlockForestDomain >(forest);
 
    // MesaPD data structures

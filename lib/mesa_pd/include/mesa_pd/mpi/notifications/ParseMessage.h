@@ -270,7 +270,7 @@ void ParseMessage::operator()(int sender,
       break;
    }
    default:
-      WALBERLA_ABORT( "Received invalid notification type: " << notificationType << " from sender: " << sender );
+      WALBERLA_ABORT( "Received invalid notification type: " << static_cast<unsigned int>(notificationType) << " from sender: " << sender );
    }
 }
 

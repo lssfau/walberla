@@ -45,9 +45,9 @@ public:
       sp.updateMassAndInertia(1234_r);
    }
 
-   const auto& getInvMass(const size_t /*p_idx*/) const {return sp.getInvMass();}
+   const auto& getInvMass(const size_t /*p_idx*/) const {return sp.getInvMass();} // NOLINT(bugprone-derived-method-shadowing-base-method)
 
-   const auto& getInvInertiaBF(const size_t /*p_idx*/) const {return sp.getInvInertiaBF();}
+   const auto& getInvInertiaBF(const size_t /*p_idx*/) const {return sp.getInvInertiaBF();} // NOLINT(bugprone-derived-method-shadowing-base-method)
    const auto& getInertiaBF(const size_t /*p_idx*/) const {return sp.getInertiaBF();}
 
    data::BaseShape* getShape(const size_t /*p_idx*/) {return &sp;}

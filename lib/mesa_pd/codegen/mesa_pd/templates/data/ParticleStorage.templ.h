@@ -176,7 +176,7 @@ public:
     * Additional arguments can be provided.
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, std::forward<Args>(args)... );
+    * func( *this, i, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -198,7 +198,7 @@ public:
     * Additional arguments can be provided. No pairs with twice the same Particle.
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, j, std::forward<Args>(args)... );
+    * func( *this, i, j, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -221,7 +221,7 @@ public:
     * Index of the first particle i will be always smaller than j! No pair is called twice!
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, j, std::forward<Args>(args)... );
+    * func( *this, i, j, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -260,9 +260,11 @@ ParticleStorage::Particle& ParticleStorage::Particle::operator=(const ParticleSt
 inline
 ParticleStorage::Particle& ParticleStorage::Particle::operator=(ParticleStorage::Particle&& rhs)
 {
+   // NOLINTBEGIN(performance-move-const-arg)
    {%- for prop in properties %}
    get{{prop.name | capFirst}}Ref() = std::move(rhs.get{{prop.name | capFirst}}Ref());
    {%- endfor %}
+   // NOLINTEND(performance-move-const-arg)
    return *this;
 }
 
@@ -496,7 +498,7 @@ inline void ParticleStorage::forEachParticle(const bool openmp,
    for (int64_t i = 0; i < int64_c(len); ++i)
    {
       if (selector(uint64_c(i), acForPS))
-         func( uint64_c(i), std::forward<Args>(args)... );
+         func( uint64_c(i), args... );
    }
 }
 {%- endfor %}
@@ -523,7 +525,7 @@ inline void ParticleStorage::forEachParticlePair(const bool openmp,
          {
             if (selector(uint64_c(i), uint64_c(j), acForPS))
             {
-               func( uint64_c(i), uint64_c(j), std::forward<Args>(args)... );
+               func( uint64_c(i), uint64_c(j), args... );
             }
          }
       }
@@ -551,7 +553,7 @@ inline void ParticleStorage::forEachParticlePairHalf(const bool openmp,
       {
          if (selector(uint64_c(i), uint64_c(j), acForPS))
          {
-            func( uint64_c(i), uint64_c(j), std::forward<Args>(args)... );
+            func( uint64_c(i), uint64_c(j), args... );
          }
       }
    }
