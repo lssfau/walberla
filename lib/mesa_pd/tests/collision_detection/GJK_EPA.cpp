@@ -64,7 +64,7 @@ bool gjkEPAcollideHybrid(Support &geom1, Support &geom2, Vec3& normal, Vec3& con
 
 //Define Test values for different precision levels
 #ifdef WALBERLA_DOUBLE_ACCURACY
-static const std::array depths = {real_t(-1e-5), 1e-5_r, 1e-4_r, 1e-2_r, 0.1_r, 1.0_r};
+static const std::array depths = {-1e-5_r, 1e-5_r, 1e-4_r, 1e-2_r, 0.1_r, 1.0_r};
 static const real_t test_accuracy = 1e-3_r;
 #else
 static const std::array depths = {1e-2_r, 0.1_r, 1.0_r};
@@ -211,7 +211,7 @@ void MainTest()
    Support box4_1( Vec3(5.0_r*(1.0_r+sqr2), -5.0_r, 0), Rot3(q4), bx_101010);
    Support box4_2( Vec3(0, 0, 0),                       Rot3(), bx_101010);
    Vec3 wp4(5, -5, 0);
-   Vec3 wpm4(-0.25_r,real_t(+0.25),0);
+   Vec3 wpm4(-0.25_r,0.25_r,0);
    Vec3 collision_axis4(-sqr2/2.0_r,+sqr2/2.0_r,0);
    Vec3 axis4(-1, 0, 0);
 

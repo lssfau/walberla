@@ -52,7 +52,7 @@ public:
 
    struct Parameters
    {
-      static real_t relaxationParam;
+      inline static real_t relaxationParam = 0.8_r;
       id_t uid_;
       Vec3 v_; /* Linear velocity */
       Vec3 w_; /* Angular velocity */
@@ -62,8 +62,6 @@ public:
 
    data::Particle& p_;
 };
-
-real_t VelocityUpdateNotification::Parameters::relaxationParam = 0.8_r;
 
 // Update method for broadcast
 inline void update(data::Particle&& p, const VelocityUpdateNotification::Parameters& objparam) {

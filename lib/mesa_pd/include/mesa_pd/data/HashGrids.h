@@ -298,8 +298,8 @@ private:
 
       size_t particleCount_;  //!< Number of particles assigned to this hash grid.
 
-      offset_t stdNeighborOffset_[27];  /*!< \brief Array of offsets to the neighboring cells (valid
-                                                    for all the inner cells of the hash grid). */
+      std::array<offset_t, 27> stdNeighborOffset_;  /*!< \brief Array of offsets to the neighboring cells (valid
+                                                                for all the inner cells of the hash grid). */
 
    };
 
@@ -327,7 +327,7 @@ public:
     * No pair is called twice!
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, j, std::forward<Args>(args)... );
+    * func( *this, i, j, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -391,7 +391,7 @@ inline HashGrids::HashGrid::~HashGrid()
    clear();
 
    for( Cell* c  = cell_; c < cell_ + xyzCellCount_; ++c ) {
-      if( c->neighborOffset_ != stdNeighborOffset_ ) delete[] c->neighborOffset_;
+      if( c->neighborOffset_ != stdNeighborOffset_.data() ) delete[] c->neighborOffset_;
    }
    delete[] cell_;
 }
@@ -480,7 +480,7 @@ inline void HashGrids::HashGrid::initializeNeighborOffsets()
             }
                /* inner cell */
             else {
-               c->neighborOffset_ = stdNeighborOffset_;
+               c->neighborOffset_ = stdNeighborOffset_.data();
             }
          }
       }
@@ -629,7 +629,7 @@ void HashGrids::HashGrid::enlarge(Accessor& ac)
    clear();
 
    for( Cell* c  = cell_; c < cell_ + xyzCellCount_; ++c ) {
-      if( c->neighborOffset_ != stdNeighborOffset_ ) delete[] c->neighborOffset_;
+      if( c->neighborOffset_ != stdNeighborOffset_.data() ) delete[] c->neighborOffset_;
    }
    delete[] cell_;
 
@@ -692,7 +692,7 @@ void HashGrids::HashGrid::checkEachParticlePairHalfAndStore( ParticleIdxVector& 
          for( auto bIt = aIt + 1; bIt < cellParticles->end(); ++bIt ) {
             if (selector(uint_c(*aIt), uint_c(*bIt), ac))
             {
-               func(uint_c(*aIt), uint_c(*bIt), std::forward<Args>(args)...);
+               func(uint_c(*aIt), uint_c(*bIt), args...);
             }
          }
          particlesOnGrid[curVecIdx++] = *aIt;
@@ -711,7 +711,7 @@ void HashGrids::HashGrid::checkEachParticlePairHalfAndStore( ParticleIdxVector& 
                for( auto bIt = nbParticles->begin(); bIt < nbParticles->end(); ++bIt ) {
                   if (selector(uint_c(*aIt), uint_c(*bIt), ac))
                   {
-                     func(uint_c(*aIt), uint_c(*bIt), std::forward<Args>(args)...);
+                     func(uint_c(*aIt), uint_c(*bIt), args...);
                   }
                }
             }
@@ -756,7 +756,7 @@ void HashGrids::HashGrid::checkAgainstVectorEachParticlePairHalf( const Particle
             for( auto& bIt : *nbParticles ) {
                if (selector(uint_c(aIt), uint_c(bIt), ac))
                {
-                  func(uint_c(aIt), uint_c(bIt), std::forward<Args>(args)...);
+                  func(uint_c(aIt), uint_c(bIt), args...);
                }
             }
          }
@@ -867,14 +867,14 @@ inline void HashGrids::forEachParticlePairHalf(const bool openmp, const Selector
 
       // Contact generation for all particles stored in the currently processed grid 'grid'.
       ParticleIdxVector particlesOnGrid;
-      (*gridIt)->checkEachParticlePairHalfAndStore( particlesOnGrid, openmp, selector, ac, func, std::forward<Args>(args)... );
+      (*gridIt)->checkEachParticlePairHalfAndStore( particlesOnGrid, openmp, selector, ac, func, args... );
 
       if( !particlesOnGrid.empty() ) {
 
          // Test all particles stored in 'grid' against particles stored in grids with larger sized cells.
          auto nextGridIt = gridIt;
          for( ++nextGridIt; nextGridIt != gridList_.end(); ++nextGridIt ) {
-            (*nextGridIt)->checkAgainstVectorEachParticlePairHalf( particlesOnGrid, openmp, selector, ac, func, std::forward<Args>(args)... );
+            (*nextGridIt)->checkAgainstVectorEachParticlePairHalf( particlesOnGrid, openmp, selector, ac, func, args... );
          }
 
          for( auto& aIt : particlesOnGrid ) {
@@ -882,7 +882,7 @@ inline void HashGrids::forEachParticlePairHalf(const bool openmp, const Selector
             for( auto& infIt : infiniteParticles_ ) {
                if (selector(uint_c(aIt), uint_c(infIt), ac))
                {
-                  func(uint_c(aIt), uint_c(infIt), std::forward<Args>(args)...);
+                  func(uint_c(aIt), uint_c(infIt), args...);
                }
             }
          }

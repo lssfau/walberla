@@ -35,9 +35,9 @@ public:
    : ParticleAccessor(ps)
    {}
 
-   constexpr auto getInvMass(const size_t /*p_idx*/) const {return 1_r / kernel::cnt::mass_T;}
+   constexpr auto getInvMass(const size_t /*p_idx*/) const {return 1_r / kernel::cnt::mass_T;} // NOLINT(bugprone-derived-method-shadowing-base-method)
 
-   constexpr auto& getInvInertiaBF(const size_t /*p_idx*/) const {return invI;}
+   constexpr auto& getInvInertiaBF(const size_t /*p_idx*/) const {return invI;} // NOLINT(bugprone-derived-method-shadowing-base-method)
 
    constexpr auto& getInertiaBF(const size_t /*p_idx*/) const {return I;}
 private:

@@ -36,6 +36,7 @@
 #include <walberla/core/math/Constants.h>
 #include <walberla/core/math/Limits.h>
 
+#include <algorithm>
 #include <vector>
 
 namespace walberla {
@@ -266,7 +267,7 @@ inline real_t HCSITSRelaxationStep::relaxInelasticFrictionlessContacts(size_t ci
       // Calculate the impulse necessary for a static contact expressed as components in the contact frame.
       Vec3 p_wf( ca.getNormal(cid) * ( -ca.getDiag_n_inv(cid) * gdot_nto[0] ) );
       Vec3 dp( ca.getP(cid) - p_wf );
-      delta_max = std::max( delta_max, std::max( std::abs( dp[0] ), std::max( std::abs( dp[1] ), std::abs( dp[2] ) ) ) );
+      delta_max = std::max( { delta_max, std::abs( dp[0] ), std::abs( dp[1] ), std::abs( dp[2] ) } );
 
       ca.getPRef(cid) = p_wf;
 
@@ -401,7 +402,7 @@ inline real_t HCSITSRelaxationStep::relaxApproximateInelasticCoulombContactsByDe
       Vec3 p_wf( contactframe * p_cf );
 
       Vec3 dp( ca.getP(cid) - p_wf );
-      delta_max = std::max( delta_max, std::max( std::abs( dp[0] ), std::max( std::abs( dp[1] ), std::abs( dp[2] ) ) ) );
+      delta_max = std::max( { delta_max, std::abs( dp[0] ), std::abs( dp[1] ), std::abs( dp[2] ) } );
 
       ca.getPRef(cid) = p_wf;
 
@@ -604,7 +605,7 @@ inline real_t HCSITSRelaxationStep::relaxInelasticCoulombContactsByDecoupling(si
       //WALBERLA_LOG_WARNING( "Contact reaction in contact frame: " << p_cf << "\n" << ca.getDiag_nto(cid)*p_cf + gdot_nto );
       Vec3 p_wf( contactframe * p_cf );
       Vec3 dp( ca.getP(cid) - p_wf );
-      delta_max = std::max( delta_max, std::max( std::abs( dp[0] ), std::max( std::abs( dp[1] ), std::abs( dp[2] ) ) ) );
+      delta_max = std::max( { delta_max, std::abs( dp[0] ), std::abs( dp[1] ), std::abs( dp[2] ) } );
 
       ca.getPRef(cid) = p_wf;
 
@@ -707,7 +708,7 @@ inline real_t HCSITSRelaxationStep::relaxInelasticCoulombContactsByOrthogonalPro
 
    Vec3 p_wf( contactframe * p_cf );
    Vec3 dp( ca.getP(cid) - p_wf );
-   delta_max = std::max( delta_max, std::max( std::abs( dp[0] ), std::max( std::abs( dp[1] ), std::abs( dp[2] ) ) ) );
+   delta_max = std::max( { delta_max, std::abs( dp[0] ), std::abs( dp[1] ), std::abs( dp[2] ) } );
 
    ca.getPRef(cid) = p_wf;
 
@@ -950,7 +951,7 @@ inline real_t HCSITSRelaxationStep::relaxInelasticGeneralizedMaximumDissipationC
       }
       Vec3 p_wf( contactframe * p_cf );
       Vec3 dp( ca.getP(cid) - p_wf );
-      delta_max = std::max( delta_max, std::max( std::abs( dp[0] ), std::max( std::abs( dp[1] ), std::abs( dp[2] ) ) ) );
+      delta_max = std::max( { delta_max, std::abs( dp[0] ), std::abs( dp[1] ), std::abs( dp[2] ) } );
       //WALBERLA_LOG_DETAIL( "Contact reaction in contact frame: " << p_cf << "\nContact action in contact frame: " << ca.getDiag_nto(cid)*p_cf + gdot_nto );
 
       ca.getPRef(cid) = p_wf;
@@ -1041,7 +1042,7 @@ inline real_t HCSITSRelaxationStep::relaxInelasticContactsByProjectedGaussSeidel
       }
       // Calculate variation
       Vec3 dp(ca.getP(cid) - p_wf);
-      delta_max = std::max(delta_max, std::max(std::abs(dp[0]), std::max(std::abs(dp[1]), std::abs(dp[2]))));
+      delta_max = std::max({delta_max, std::abs(dp[0]), std::abs(dp[1]), std::abs(dp[2])});
       ca.getPRef(cid) = p_wf;
 
       // Apply impulse right away.

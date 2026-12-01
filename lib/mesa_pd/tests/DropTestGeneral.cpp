@@ -82,7 +82,7 @@ int main( int argc, char ** argv )
    auto bx                       = ps->create();
    bx->getPositionRef()          = Vec3(1_r, 0_r, 0.01_r);
    bx->getInteractionRadiusRef() = 1_r;
-   bx->getShapeIDRef()           = ss->create<data::Box>( Vec3(real_t(0.008*0.8)) );
+   bx->getShapeIDRef()           = ss->create<data::Box>( Vec3(real_c(0.008*0.8)) );
    ss->shapes[bx->getShapeID()]->updateMassAndInertia(2707_r);
    WALBERLA_LOG_DEVEL_VAR(ss->shapes[bx->getShapeID()]->getInvMass());
    WALBERLA_LOG_DEVEL_VAR(ss->shapes[bx->getShapeID()]->getInvInertiaBF());
@@ -107,7 +107,7 @@ int main( int argc, char ** argv )
    kernel::SpringDashpot                 dem(1);
    auto meff = 1.0_r / ss->shapes[sp->getShapeID()]->getInvMass();
    dem.setParametersFromCOR(0,0,0.9_r, dt * 20_r, meff);
-   dem.setDampingT (0, 0, real_t(6.86e1));
+   dem.setDampingT (0, 0, 6.86e1_r);
    dem.setFriction (0, 0, 1.2_r);
    WALBERLA_LOG_DEVEL_VAR(dem.getStiffness(0,0));
    WALBERLA_LOG_DEVEL_VAR(dem.getDampingN(0,0));

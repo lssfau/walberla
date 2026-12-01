@@ -32,6 +32,7 @@
 
 #include "walberla/core/Environment.h"
 #include "walberla/core/logging/Logging.h"
+#include "walberla/core/stringToNum.h"
 
 #include <string>
 
@@ -69,12 +70,12 @@ int main( int argc, char** argv )
    for( int i = 1; i < argc; ++i )
    {
       if( std::strcmp( argv[i], "--useVV" )   == 0 ) { useVelocityVerlet = true; continue; }
-      if( std::strcmp( argv[i], "--dt" )      == 0 ) { dt = real_c(std::atof( argv[++i] )); continue; }
-      if( std::strcmp( argv[i], "--Tc" )      == 0 ) { collisionTime = real_c(std::atof( argv[++i] )); continue; }
-      if( std::strcmp( argv[i], "--radius" )  == 0 ) { radius = real_c(std::atof( argv[++i] )); continue; }
-      if( std::strcmp( argv[i], "--e" )       == 0 ) { restitutionCoeff = real_c(std::atof( argv[++i] )); continue; }
-      if( std::strcmp( argv[i], "--density" ) == 0 ) { densitySphere = real_c(std::atof( argv[++i] )); continue; }
-      if( std::strcmp( argv[i], "--uIn" )     == 0 ) { uIn = real_c(std::atof( argv[++i] )); continue; }
+      if( std::strcmp( argv[i], "--dt" )      == 0 ) { dt = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--Tc" )      == 0 ) { collisionTime = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--radius" )  == 0 ) { radius = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--e" )       == 0 ) { restitutionCoeff = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--density" ) == 0 ) { densitySphere = stringToNum<real_t>( argv[++i] ); continue; }
+      if( std::strcmp( argv[i], "--uIn" )     == 0 ) { uIn = stringToNum<real_t>( argv[++i] ); continue; }
       WALBERLA_ABORT("Unrecognized command line argument found: " << argv[i]);
    }
 

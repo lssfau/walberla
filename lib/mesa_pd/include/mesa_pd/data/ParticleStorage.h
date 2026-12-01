@@ -614,7 +614,7 @@ public:
     * Additional arguments can be provided.
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, std::forward<Args>(args)... );
+    * func( *this, i, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -636,7 +636,7 @@ public:
     * Additional arguments can be provided. No pairs with twice the same Particle.
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, j, std::forward<Args>(args)... );
+    * func( *this, i, j, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -659,7 +659,7 @@ public:
     * Index of the first particle i will be always smaller than j! No pair is called twice!
     * Call syntax for the provided functor
     * \code
-    * func( *this, i, j, std::forward<Args>(args)... );
+    * func( *this, i, j, args... );
     * \endcode
     * \param openmp enables/disables OpenMP parallelization of the kernel call
     */
@@ -782,6 +782,7 @@ ParticleStorage::Particle& ParticleStorage::Particle::operator=(const ParticleSt
 inline
 ParticleStorage::Particle& ParticleStorage::Particle::operator=(ParticleStorage::Particle&& rhs)
 {
+   // NOLINTBEGIN(performance-move-const-arg)
    getUidRef() = std::move(rhs.getUidRef());
    getPositionRef() = std::move(rhs.getPositionRef());
    getInteractionRadiusRef() = std::move(rhs.getInteractionRadiusRef());
@@ -827,6 +828,7 @@ ParticleStorage::Particle& ParticleStorage::Particle::operator=(ParticleStorage:
    getClusterIDRef() = std::move(rhs.getClusterIDRef());
    getSegmentIDRef() = std::move(rhs.getSegmentIDRef());
    getNeighborStateRef() = std::move(rhs.getNeighborStateRef());
+   // NOLINTEND(performance-move-const-arg)
    return *this;
 }
 
@@ -1349,7 +1351,7 @@ inline void ParticleStorage::forEachParticle(const bool openmp,
    for (int64_t i = 0; i < int64_c(len); ++i)
    {
       if (selector(uint64_c(i), acForPS))
-         func( uint64_c(i), std::forward<Args>(args)... );
+         func( uint64_c(i), args... );
    }
 }
 template <typename Selector, typename Accessor, typename Func, typename... Args>
@@ -1365,7 +1367,7 @@ inline void ParticleStorage::forEachParticle(const bool openmp,
    for (int64_t i = 0; i < int64_c(len); ++i)
    {
       if (selector(uint64_c(i), acForPS))
-         func( uint64_c(i), std::forward<Args>(args)... );
+         func( uint64_c(i), args... );
    }
 }
 template <typename Selector, typename Accessor, typename Func, typename... Args>
@@ -1386,7 +1388,7 @@ inline void ParticleStorage::forEachParticlePair(const bool openmp,
          {
             if (selector(uint64_c(i), uint64_c(j), acForPS))
             {
-               func( uint64_c(i), uint64_c(j), std::forward<Args>(args)... );
+               func( uint64_c(i), uint64_c(j), args... );
             }
          }
       }
@@ -1410,7 +1412,7 @@ inline void ParticleStorage::forEachParticlePair(const bool openmp,
          {
             if (selector(uint64_c(i), uint64_c(j), acForPS))
             {
-               func( uint64_c(i), uint64_c(j), std::forward<Args>(args)... );
+               func( uint64_c(i), uint64_c(j), args... );
             }
          }
       }
@@ -1432,7 +1434,7 @@ inline void ParticleStorage::forEachParticlePairHalf(const bool openmp,
       {
          if (selector(uint64_c(i), uint64_c(j), acForPS))
          {
-            func( uint64_c(i), uint64_c(j), std::forward<Args>(args)... );
+            func( uint64_c(i), uint64_c(j), args... );
          }
       }
    }
@@ -1453,7 +1455,7 @@ inline void ParticleStorage::forEachParticlePairHalf(const bool openmp,
       {
          if (selector(uint64_c(i), uint64_c(j), acForPS))
          {
-            func( uint64_c(i), uint64_c(j), std::forward<Args>(args)... );
+            func( uint64_c(i), uint64_c(j), args... );
          }
       }
    }

@@ -70,9 +70,9 @@ int main( int argc, char ** argv )
 
    // Init kernels
    kernel::SpringDashpot sd(1);
-   sd.setStiffness(0, 0, real_t(8.11e6));
-   sd.setDampingN (0, 0, real_t(6.86e1));
-   sd.setDampingT (0, 0, real_t(6.86e1));
+   sd.setStiffness(0, 0, 8.11e6_r);
+   sd.setDampingN (0, 0, 6.86e1_r);
+   sd.setDampingT (0, 0, 6.86e1_r);
    sd.setFriction (0, 0, 1.2_r);
 
    collision_detection::AnalyticContactDetection contact;

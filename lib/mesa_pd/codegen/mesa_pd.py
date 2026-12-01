@@ -104,8 +104,8 @@ if __name__ == '__main__':
     ch.add_property("impactVelocityMagnitude", "real_t", defValue="0_r")
 
     cs = mpd.add(data.ContactStorage())
-    cs.add_property("id1", "walberla::id_t", defValue="walberla::id_t(-1)")
-    cs.add_property("id2", "walberla::id_t", defValue="walberla::id_t(-1)")
+    cs.add_property("id1", "walberla::id_t", defValue="static_cast<walberla::id_t>(-1)")
+    cs.add_property("id2", "walberla::id_t", defValue="static_cast<walberla::id_t>(-1)")
     cs.add_property("distance", "real_t", defValue="1_r")
     cs.add_property("normal", "walberla::mesa_pd::Vec3", defValue="0_r")
     cs.add_property("position", "walberla::mesa_pd::Vec3", defValue="0_r")

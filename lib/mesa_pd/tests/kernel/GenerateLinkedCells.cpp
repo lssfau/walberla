@@ -47,7 +47,7 @@ int main( int argc, char ** argv )
    //domain setup
    const real_t spacing = 1.0_r;
    math::AABB domain( Vec3(-0.5_r, -0.5_r, -0.5_r),
-                      Vec3(real_t(+0.5), real_t(+0.5), real_t(+0.5)));
+                      Vec3(0.5_r, 0.5_r, 0.5_r));
    domain.scale(10_r);
 
    //init data structures
