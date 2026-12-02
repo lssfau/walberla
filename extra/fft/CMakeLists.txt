@@ -57,6 +57,6 @@ target_sources( walberla_fft PUBLIC FILE_SET HEADERS BASE_DIRS include FILES inc
 target_sources( walberla_fft PRIVATE src/Fft.cpp )
 
 
-if( $CACHE{WALBERLA_BUILD_TESTS} AND WALBERLA_TEST_DEPRECATED_MODULES )
+if( WALBERLA_BUILD_TESTS AND WALBERLA_TEST_DEPRECATED_MODULES )
     add_subdirectory( tests )
 endif()

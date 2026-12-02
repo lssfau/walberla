@@ -24,8 +24,13 @@ if(MSVC OR WIN32)
     message (FATAL_ERROR "Support for MSVC has been removed with waLBerla version 7.2")
 endif()
 
-# Compiler versions: waLBerla is tested with GCC, Clang and icpx (IntelLLVM). The minimum versions are in the root
-# CMakeLists.txt. Other compilers may work, but they are not tested.
+# Compiler versions: waLBerla is tested with GCC, Clang and icpx (IntelLLVM).
+# Other compilers may work, but they are not tested.
+
+set (WALBERLA_GNU_MIN_VERSION 13)
+set (WALBERLA_CLANG_MIN_VERSION 19)
+set (WALBERLA_INTELLLVM_MIN_VERSION 2024)
+
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     set (_walberla_cxx_min_version ${WALBERLA_GNU_MIN_VERSION})
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
@@ -57,6 +62,7 @@ endif()
 
 add_library (walberla_compiler_flags INTERFACE)
 add_library (walberla::compiler_flags ALIAS walberla_compiler_flags)
+set_target_properties( walberla_compiler_flags PROPERTIES EXPORT_NAME compiler_flags )
 
 # Definitions that change the ABI of the C++ standard library.
 # Every library whose API uses STL types links it PUBLIC (walberla_walberla, lodepng).
@@ -65,6 +71,8 @@ add_library (walberla::abi_definitions ALIAS walberla_abi_definitions)
 target_compile_definitions (
     walberla_abi_definitions INTERFACE "$<$<BOOL:${WALBERLA_STL_BOUNDS_CHECKS}>:_GLIBCXX_DEBUG;_LIBCPP_DEBUG=1>"
 )
+
+install( TARGETS walberla_compiler_flags walberla_abi_definitions EXPORT walberla-targets )
 
 # SVE vector length of the host (Arm, for example A64FX), if the kernel gives one
 set (_sve_flag "")

@@ -32,7 +32,7 @@ target_sources( walberla_executiontree
     src/ExecutionTree.cpp
 )
 
-if( $CACHE{WALBERLA_BUILD_TESTS} AND WALBERLA_TEST_DEPRECATED_MODULES )
+if( WALBERLA_BUILD_TESTS AND WALBERLA_TEST_DEPRECATED_MODULES )
     add_subdirectory( tests )
 endif()
             

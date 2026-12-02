@@ -73,7 +73,7 @@ target_link_libraries ( LBM_MESAPD_COUPLING_PSM_ParticleAndVolumeFractionMapping
         walberla::lbm_mesapd_coupling walberla::mesa_pd )
 waLBerla_execute_test( NAME LBM_MESAPD_COUPLING_PSM_ParticleAndVolumeFractionMapping COMMAND $<TARGET_FILE:LBM_MESAPD_COUPLING_PSM_ParticleAndVolumeFractionMapping> PROCESSES 27 )
 
-if( $CACHE{WALBERLA_BUILD_WITH_GPU_SUPPORT} )
+if( ${WALBERLA_BUILD_WITH_GPU_SUPPORT} )
     waLBerla_add_test_executable ( LBM_MESAPD_COUPLING_PSM_ParticleAndVolumeFractionMapping_CPU_GPU partially_saturated_cells_method/codegen/ParticleAndVolumeFractionMapping.cpp )
     target_link_libraries ( LBM_MESAPD_COUPLING_PSM_ParticleAndVolumeFractionMapping_CPU_GPU PRIVATE walberla::walberla
             walberla::gpu walberla::lbm_mesapd_coupling walberla::mesa_pd )

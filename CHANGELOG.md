@@ -41,11 +41,12 @@ When moving your project to waLBerla 7.5, you will have to:
  - All globally and directory-scoped compiler settings have been removed and including waLBerla will no longer modify the compiler settings of downstream projects
  - Compiler settings are now managed on a per-target basis using the `walberla::compiler_flags` interface target, which sets compiler and linker options according to waLBerla's build configuration.
  - Remove support for the following compilers:
-   - Classic Intel C++ Compiler (`icpc`)
+   - Classic Intel C++ Compiler (`icc`)
    - Cray Compiler
    - IBM C++ Compiler
    - Fujitsu LLVM Compiler
    - AppleClang
+ - Add CMake installation routines to enable the installation of waLBerla's libraries
 
 ### CUDA + HIP
 

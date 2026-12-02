@@ -26,10 +26,10 @@ if( WALBERLA_BUILD_WITH_CODEGEN AND WALBERLA_BUILD_LEGACY_LBM )
     #   Tutorial 3: Advanced lbmpy Code Generation
     walberla_generate_target_from_python( NAME 03_AdvancedLBMCodegenPython
         FILE 03_AdvancedLBMCodegen.py
-        OUT_FILES   CumulantMRTSweep.${CODEGEN_FILE_SUFFIX} CumulantMRTSweep.h
-                    CumulantMRTPackInfo.${CODEGEN_FILE_SUFFIX} CumulantMRTPackInfo.h
-                    InitialPDFsSetter.${CODEGEN_FILE_SUFFIX} InitialPDFsSetter.h
-                    CumulantMRTNoSlip.${CODEGEN_FILE_SUFFIX} CumulantMRTNoSlip.h)
+        OUT_FILES   CumulantMRTSweep.${WALBERLA_CODEGEN_FILE_SUFFIX} CumulantMRTSweep.h
+                    CumulantMRTPackInfo.${WALBERLA_CODEGEN_FILE_SUFFIX} CumulantMRTPackInfo.h
+                    InitialPDFsSetter.${WALBERLA_CODEGEN_FILE_SUFFIX} InitialPDFsSetter.h
+                    CumulantMRTNoSlip.${WALBERLA_CODEGEN_FILE_SUFFIX} CumulantMRTNoSlip.h)
 
     if(WALBERLA_BUILD_WITH_GPU_SUPPORT)
         add_executable ( 03_AdvancedLBMCodegenApp 03_AdvancedLBMCodegen.cpp )
@@ -52,14 +52,14 @@ if( WALBERLA_BUILD_WITH_CODEGEN AND WALBERLA_BUILD_LEGACY_LBM )
 
         set(TUT4_OUT_FILES)
         list(APPEND TUT4_OUT_FILES
-            FreeSlipBC.h FreeSlipBC.${CODEGEN_FILE_SUFFIX}
-            NoSlipBC.h NoSlipBC.${CODEGEN_FILE_SUFFIX}
-            NoSlipQBBBC.h NoSlipQBBBC.${CODEGEN_FILE_SUFFIX}
-            ObjNoSlipQBBBC.h ObjNoSlipQBBBC.${CODEGEN_FILE_SUFFIX}
-            UBBBC.h UBBBC.${CODEGEN_FILE_SUFFIX}
-            OutflowBC.h OutflowBC.${CODEGEN_FILE_SUFFIX}
-            LBComplexGeometryStorageSpecification.h LBComplexGeometryStorageSpecification.${CODEGEN_FILE_SUFFIX}
-            LBComplexGeometrySweepCollection.h LBComplexGeometrySweepCollection.${CODEGEN_FILE_SUFFIX}
+            FreeSlipBC.h FreeSlipBC.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            NoSlipBC.h NoSlipBC.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            NoSlipQBBBC.h NoSlipQBBBC.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            ObjNoSlipQBBBC.h ObjNoSlipQBBBC.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            UBBBC.h UBBBC.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            OutflowBC.h OutflowBC.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            LBComplexGeometryStorageSpecification.h LBComplexGeometryStorageSpecification.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            LBComplexGeometrySweepCollection.h LBComplexGeometrySweepCollection.${WALBERLA_CODEGEN_FILE_SUFFIX}
             LBComplexGeometryBoundaryCollection.h
             InfoHeader.h
         )

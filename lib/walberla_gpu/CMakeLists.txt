@@ -32,6 +32,8 @@ endif()
 
 add_library( walberla_gpu )
 add_library( walberla::gpu ALIAS walberla_gpu )
+set_target_properties( walberla_gpu PROPERTIES EXPORT_NAME gpu )
+
 
 target_link_libraries( walberla_gpu PRIVATE walberla::compiler_flags walberla::coverage )
 target_link_libraries( walberla_gpu PUBLIC walberla_walberla )
@@ -96,3 +98,15 @@ walberla_cover_directories( include/walberla/gpu src )
 if( $CACHE{WALBERLA_BUILD_TESTS} )
     add_subdirectory( tests )
 endif()
+
+############################################################################################################################
+#
+# Installation
+#
+############################################################################################################################
+
+install(
+    TARGETS walberla_gpu
+    EXPORT walberla-targets
+    FILE_SET HEADERS
+)

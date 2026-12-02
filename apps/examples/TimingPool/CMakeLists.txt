@@ -10,11 +10,11 @@ target_link_libraries (
     PRIVATE walberla::walberla walberla::compiler_flags
 )
 
-add_dependencies (waLBerlaTestsuite ${AppName})
+if(TARGET waLBerlaTestsuite)
+    add_dependencies (waLBerlaTestsuite ${AppName})
+endif()
 
-waLBerla_execute_test (
-    NO_MODULE_LABEL
+add_test(
     NAME "TimingPool - CPU - Serial"
     COMMAND $<TARGET_FILE:${AppName}> TimingPoolExample.prm
-    PROCESSES 1
 )

@@ -13,18 +13,16 @@ target_link_libraries (
     PRIVATE walberla::v8 walberla::compiler_flags
 )
 
-add_dependencies (waLBerlaTestsuite ${AppName})
+if(TARGET waLBerlaTestsuite)
+    add_dependencies (waLBerlaTestsuite ${AppName})
+endif()
 
-waLBerla_execute_test (
-    NO_MODULE_LABEL
+add_test(
     NAME "ParallelPlates - Couette"
     COMMAND $<TARGET_FILE:${AppName}> params/Couette.prm
-    PROCESSES 1
 )
 
-waLBerla_execute_test (
-    NO_MODULE_LABEL
+add_test(
     NAME "ParallelPlates - Poiseuille"
     COMMAND $<TARGET_FILE:${AppName}> params/Poiseuille.prm
-    PROCESSES 1
 )

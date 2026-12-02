@@ -21,7 +21,7 @@ if( WALBERLA_BUILD_WITH_HIP)
 endif()
 waLBerla_add_test_executable( ${TestApp} ${TestApp}.cpp )
 
-if( $CACHE{WALBERLA_BUILD_WITH_GPU_SUPPORT} )
+if( ${WALBERLA_BUILD_WITH_GPU_SUPPORT} )
     walberla_set_gpu_language( ${TestApp}.cu )
     target_sources( ${TestApp} PRIVATE ${TestApp}.cu )
 endif()

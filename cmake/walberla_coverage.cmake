@@ -19,6 +19,7 @@
 
 add_library( walberla_coverage INTERFACE )
 add_library( walberla::coverage ALIAS walberla_coverage )
+install( TARGETS walberla_coverage EXPORT walberla-targets )
 
 target_compile_options(
     walberla_coverage

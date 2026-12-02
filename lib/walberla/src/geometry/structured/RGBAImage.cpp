@@ -23,7 +23,7 @@
 
 #include "walberla/core/Abort.h"
 
-#include "lodepng.h"
+#include "walberla/extern/lodepng.h"
 
 #include <algorithm>
 #include <sstream>

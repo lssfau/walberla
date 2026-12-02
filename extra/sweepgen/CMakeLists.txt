@@ -7,7 +7,7 @@
 #
 ###################################################################################################
 
-set( WALBERLA_SWEEPGEN_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR} )
+set( WALBERLA_SWEEPGEN_ROOT ${CMAKE_CURRENT_SOURCE_DIR} )
 
 ###################################################################################################
 # SweepGen User Manual - Always Build
@@ -24,8 +24,8 @@ if(WALBERLA_BUILD_DOC)
     else()
         add_custom_target (
             walberla_sweepgen_manual
-            COMMAND nox -f ${WALBERLA_SWEEPGEN_SOURCE_DIR}/noxfile.py -s user_manual -- --fail-on-warnings
-            COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${WALBERLA_SWEEPGEN_SOURCE_DIR}/user_manual/_build/html
+            COMMAND nox -f ${CMAKE_CURRENT_SOURCE_DIR}/noxfile.py -s user_manual -- --fail-on-warnings
+            COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different ${CMAKE_CURRENT_SOURCE_DIR}/user_manual/_build/html
                     ${walberla_BINARY_DIR}/doc/html/sweepgen
         )
         add_dependencies (walberla_doc walberla_sweepgen_manual)
@@ -46,7 +46,7 @@ if(NOT WALBERLA_ENABLE_V8CORE)
     message (FATAL_ERROR "To use SweepGen, the v8 core library must be enabled. Set WALBERLA_ENABLE_V8CORE to ON.")
 endif()
 
-list (APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+list (APPEND CMAKE_MODULE_PATH ${WALBERLA_SWEEPGEN_ROOT}/cmake )
 
 ###################################################################################################
 # Codegen Logic
@@ -60,6 +60,7 @@ include (SweepGen)
 
 add_library (walberla_sweepgen INTERFACE)
 add_library (walberla::sweepgen ALIAS walberla_sweepgen)
+set_target_properties( walberla_sweepgen PROPERTIES EXPORT_NAME sweepgen )
 
 target_link_libraries (
     walberla_sweepgen
@@ -92,3 +93,14 @@ walberla_cover_directories( include/walberla/sweepgen )
 if( $CACHE{WALBERLA_BUILD_TESTS})
     add_subdirectory( tests )
 endif()
+
+
+###################################################################################################
+# Installation
+###################################################################################################
+
+install(
+    TARGETS walberla_sweepgen
+    EXPORT walberla-targets
+    FILE_SET HEADERS
+)

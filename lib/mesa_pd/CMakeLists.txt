@@ -7,6 +7,8 @@
 
 add_library( walberla_mesa_pd )
 add_library( walberla::mesa_pd ALIAS walberla_mesa_pd )
+set_target_properties( walberla_mesa_pd PROPERTIES EXPORT_NAME mesa_pd )
+
 target_link_libraries( walberla_mesa_pd PRIVATE walberla::compiler_flags walberla::coverage )
 target_link_libraries( walberla_mesa_pd PUBLIC walberla::walberla )
 
@@ -64,3 +66,15 @@ if(WALBERLA_BUILD_DOC)
         ${CMAKE_CURRENT_SOURCE_DIR}/include/mesa_pd
     )
 endif()
+
+############################################################################################################################
+#
+# Installation
+#
+############################################################################################################################
+
+install(
+    TARGETS walberla_mesa_pd
+    EXPORT walberla-targets
+    FILE_SET HEADERS
+)

@@ -1,8 +1,10 @@
 add_library( walberla_lbm_generated )
 add_library( walberla::lbm_generated ALIAS walberla_lbm_generated )
+set_target_properties( walberla_lbm_generated PROPERTIES EXPORT_NAME lbm_generated )
+
 target_link_libraries( walberla_lbm_generated PRIVATE walberla::compiler_flags )
 target_link_libraries( walberla_lbm_generated PUBLIC walberla::walberla walberla::lbm )
-if( $CACHE{WALBERLA_BUILD_WITH_GPU_SUPPORT} )
+if( ${WALBERLA_BUILD_WITH_GPU_SUPPORT} )
     target_link_libraries( walberla_lbm_generated PUBLIC walberla::gpu )
 endif()
 
@@ -39,3 +41,16 @@ if(WALBERLA_BUILD_DOC)
         ${CMAKE_CURRENT_SOURCE_DIR}/include/walberla
     )
 endif()
+
+
+############################################################################################################################
+#
+# Installation
+#
+############################################################################################################################
+
+install(
+    TARGETS walberla_lbm_generated
+    EXPORT walberla-targets
+    FILE_SET HEADERS
+)

@@ -10,6 +10,7 @@
 add_library( walberla_walberla )
 add_library (walberla::walberla ALIAS walberla_walberla )
 target_link_libraries( walberla_walberla PRIVATE walberla::compiler_flags walberla::coverage )
+set_target_properties( walberla_walberla PROPERTIES EXPORT_NAME walberla )
 
 ############################################################################################################################
 #
@@ -141,20 +142,20 @@ endif()
 
 if(WALBERLA_BUILD_WITH_METIS)
     find_package (Metis REQUIRED)
-    target_include_directories (walberla_walberla PUBLIC ${METIS_INCLUDE_DIRS})
-    target_link_libraries (walberla_walberla PUBLIC ${METIS_LIBRARIES})
+    target_include_directories (walberla_walberla PRIVATE ${METIS_INCLUDE_DIRS})
+    target_link_libraries (walberla_walberla PRIVATE ${METIS_LIBRARIES})
 endif()
 
 if(WALBERLA_BUILD_WITH_PARMETIS)
     find_package (Parmetis REQUIRED)
-    target_include_directories (walberla_walberla PUBLIC ${PARMETIS_INCLUDE_DIR})
-    target_link_libraries (walberla_walberla PUBLIC ${PARMETIS_LIBRARY})
+    target_include_directories (walberla_walberla PRIVATE ${PARMETIS_INCLUDE_DIR})
+    target_link_libraries (walberla_walberla PRIVATE ${PARMETIS_LIBRARY})
 endif()
 
 # lodepng
 
 add_subdirectory( extern/lodepng )
-target_link_libraries( walberla_walberla PUBLIC lodepng )
+target_link_libraries( walberla_walberla PUBLIC walberla_extern_lodepng )
 
 ############################################################################################################################
 #
@@ -214,3 +215,16 @@ endif()
 if(WALBERLA_BUILD_DOC)
     walberla_add_doxygen_inputs( docs include/walberla )
 endif()
+
+############################################################################################################################
+#
+# Installation
+#
+############################################################################################################################
+
+install(
+    TARGETS walberla_walberla
+    EXPORT walberla-targets
+    FILE_SET HEADERS
+    FILE_SET generated_headers
+)

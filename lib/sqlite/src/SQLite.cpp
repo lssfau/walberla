@@ -21,7 +21,7 @@
 
 #include "walberla/sqlite/SQLite.h"
 
-#include "sqlite3.h"
+#include "walberla/extern/sqlite3.h"
 
 #include <walberla/core/RandomUUID.h>
 

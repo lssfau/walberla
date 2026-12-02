@@ -8,14 +8,14 @@ foreach(collision_setup cumulant-allOne cumulant cumulant-L1p000 cumulant-L0p100
         FILE KHI.py
         CODEGEN_CFG ${config}
         OUT_FILES
-            KHIStorageSpecification.h KHIStorageSpecification.${CODEGEN_FILE_SUFFIX}
-            KHISweepCollection.h KHISweepCollection.${CODEGEN_FILE_SUFFIX}
+            KHIStorageSpecification.h KHIStorageSpecification.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            KHISweepCollection.h KHISweepCollection.${WALBERLA_CODEGEN_FILE_SUFFIX}
             KHIBoundaryCollection.h
-            KHI_AdvectionDiffusionStorageSpecification.h KHI_AdvectionDiffusionStorageSpecification.${CODEGEN_FILE_SUFFIX}
-            KHI_AdvectionDiffusionSweepCollection.h KHI_AdvectionDiffusionSweepCollection.${CODEGEN_FILE_SUFFIX}
+            KHI_AdvectionDiffusionStorageSpecification.h KHI_AdvectionDiffusionStorageSpecification.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            KHI_AdvectionDiffusionSweepCollection.h KHI_AdvectionDiffusionSweepCollection.${WALBERLA_CODEGEN_FILE_SUFFIX}
             KHI_AdvectionDiffusionBoundaryCollection.h
-            FreeSlip_BC.h FreeSlip_BC.${CODEGEN_FILE_SUFFIX}
-            Neumann_BC.h Neumann_BC.${CODEGEN_FILE_SUFFIX}
+            FreeSlip_BC.h FreeSlip_BC.${WALBERLA_CODEGEN_FILE_SUFFIX}
+            Neumann_BC.h Neumann_BC.${WALBERLA_CODEGEN_FILE_SUFFIX}
             InfoHeader.h
     )
 

@@ -11,14 +11,14 @@ waLBerla_link_files_to_builddir( *.mtl )
 
 waLBerla_generate_target_from_python(NAME FlowAroundSphereCodeGen
         FILE FlowAroundSphere.py
-        OUT_FILES FlowAroundSphereSweepCollection.h FlowAroundSphereSweepCollection.${CODEGEN_FILE_SUFFIX}
-        FlowAroundSphereStorageSpecification.h FlowAroundSphereStorageSpecification.${CODEGEN_FILE_SUFFIX}
-        FreeSlip.h FreeSlip.${CODEGEN_FILE_SUFFIX}
-        NoSlip.h NoSlip.${CODEGEN_FILE_SUFFIX}
-        Obstacle.h Obstacle.${CODEGEN_FILE_SUFFIX}
-        UBB.h UBB.${CODEGEN_FILE_SUFFIX}
-        Outflow.h Outflow.${CODEGEN_FILE_SUFFIX}
-        FixedDensity.h FixedDensity.${CODEGEN_FILE_SUFFIX}
+        OUT_FILES FlowAroundSphereSweepCollection.h FlowAroundSphereSweepCollection.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        FlowAroundSphereStorageSpecification.h FlowAroundSphereStorageSpecification.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        FreeSlip.h FreeSlip.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        NoSlip.h NoSlip.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        Obstacle.h Obstacle.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        UBB.h UBB.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        Outflow.h Outflow.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        FixedDensity.h FixedDensity.${WALBERLA_CODEGEN_FILE_SUFFIX}
         FlowAroundSphereBoundaryCollection.h
         FlowAroundSphereInfoHeader.h
         FlowAroundSphereStaticDefines.h)

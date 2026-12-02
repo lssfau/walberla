@@ -26,7 +26,7 @@ Please refer to the [contribution guide](CONTRIBUTING.md) for guidance on contri
 
 ### Support
 
-To get in touch with the waLBerla developers, use our [Issue Tracker](https://i10git.cs.fau.de/walberla/walberla/issues)
+To get in touch with the waLBerla developers, use our [Issue Tracker](https://gitos.rrze.fau.de/cs10/walberla/walberla/issues)
 or the waLBerla mailing list ([cs10-walberla@fau.de](mailto:cs10-walberla@fau.de)).
 
 ## Authors
