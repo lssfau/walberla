@@ -6,6 +6,7 @@
 
 add_library( walberla_lbm )
 add_library( walberla::lbm ALIAS walberla_lbm )
+set_target_properties( walberla_lbm PROPERTIES EXPORT_NAME lbm )
 target_link_libraries( walberla_lbm PRIVATE walberla::compiler_flags )
 target_link_libraries( walberla_lbm PUBLIC walberla::walberla )
 
@@ -42,3 +43,16 @@ if(WALBERLA_BUILD_DOC)
         ${CMAKE_CURRENT_SOURCE_DIR}/include/walberla
     )
 endif()
+
+
+############################################################################################################################
+#
+# Installation
+#
+############################################################################################################################
+
+install(
+    TARGETS walberla_lbm
+    EXPORT walberla-targets
+    FILE_SET HEADERS
+)

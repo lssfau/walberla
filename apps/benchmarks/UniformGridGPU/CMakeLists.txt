@@ -18,12 +18,12 @@ foreach(streaming_pattern pull push aa esotwist esopull esopush)
             waLBerla_generate_target_from_python(NAME UniformGridGPUGenerated_${config}
                     FILE UniformGridGPU.py
                     CODEGEN_CFG ${config}
-                    OUT_FILES UniformGridGPUStorageSpecification.h UniformGridGPUStorageSpecification.${CODEGEN_FILE_SUFFIX}
-                    UniformGridGPUSweepCollection.h UniformGridGPUSweepCollection.${CODEGEN_FILE_SUFFIX}
-                    NoSlip.h NoSlip.${CODEGEN_FILE_SUFFIX}
-                    UBB.h UBB.${CODEGEN_FILE_SUFFIX}
+                    OUT_FILES UniformGridGPUStorageSpecification.h UniformGridGPUStorageSpecification.${WALBERLA_CODEGEN_FILE_SUFFIX}
+                    UniformGridGPUSweepCollection.h UniformGridGPUSweepCollection.${WALBERLA_CODEGEN_FILE_SUFFIX}
+                    NoSlip.h NoSlip.${WALBERLA_CODEGEN_FILE_SUFFIX}
+                    UBB.h UBB.${WALBERLA_CODEGEN_FILE_SUFFIX}
                     UniformGridGPUBoundaryCollection.h
-                    UniformGridGPU_StreamOnlyKernel.h UniformGridGPU_StreamOnlyKernel.${CODEGEN_FILE_SUFFIX}
+                    UniformGridGPU_StreamOnlyKernel.h UniformGridGPU_StreamOnlyKernel.${WALBERLA_CODEGEN_FILE_SUFFIX}
                     UniformGridGPU_InfoHeader.h
                     )
 

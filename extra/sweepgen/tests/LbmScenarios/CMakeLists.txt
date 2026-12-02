@@ -1,11 +1,11 @@
 
 set( _testLanguages CXX )
 
-if( $CACHE{WALBERLA_BUILD_WITH_CUDA} )
+if( WALBERLA_BUILD_WITH_CUDA} )
     list(APPEND _testLanguages CUDA )
 endif()
 
-if( $CACHE{WALBERLA_BUILD_WITH_HIP} )
+if( WALBERLA_BUILD_WITH_HIP} )
     list(APPEND _testLanguages HIP )
 endif()
 

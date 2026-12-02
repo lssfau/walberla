@@ -6,7 +6,8 @@
     "patch": 0
   },
   "include": [
-    "utilities/workflows/cmake-fragments.json"
+    "utilities/workflows/cmake-fragments.json",
+    "install-config.json"
   ],
   "configurePresets": [
     {
@@ -20,6 +21,21 @@
         ".gcc",
         ".user-base"
       ]
+    },
+    {
+      "name": "install",
+      "displayName": "Build waLBerla for installation",
+      "binaryDir": "build/${presetName}",
+      "inherits": [".install-config"],
+      "cacheVariables": {
+        "WALBERLA_BUILD_TESTS": false,
+        "WALBERLA_BUILD_BENCHMARKS": false,
+        "WALBERLA_BUILD_TUTORIALS": false,
+        "WALBERLA_BUILD_SHOWCASES": false,
+        "WALBERLA_BUILD_TOOLS": false,
+        "WALBERLA_BUILD_EXAMPLES": false,
+        "WALBERLA_USE_FETCHCONTENT": false
+      }
     }
   ],
   "buildPresets": [
@@ -30,6 +46,13 @@
       "targets": [
         "ParallelPlates"
       ],
+      "jobs": 0
+    },
+    {
+      "name": "install",
+      "displayName": "Build waLBerla for installation",
+      "configurePreset": "install",
+      "targets": ["install"],
       "jobs": 0
     }
   ],
@@ -65,6 +88,20 @@
         {
           "type": "test",
           "name": "ParallelPlates"
+        }
+      ]
+    },
+    {
+      "name": "install",
+      "displayName": "waLBerla installation workflow",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "install"
+        },
+        {
+          "type": "build",
+          "name": "install"
         }
       ]
     }

@@ -25,16 +25,8 @@ For more details please refer to the \ref changelog.
 
 \section mainpage-getting-started Getting Started
 
-On the following pages, you can find instructions on downloading and
-setting up waLBerla both as a standalone project and as a library:
-
-- \ref setup-instructions
-- \ref using-as-library
-- \ref faq
-
-After setting up waLBerla,
-you can browse our @ref tutorials and @ref example-apps
-to learn how to use the framework.
+Refer to \ref build-and-install for guidance on setting up waLBerla on your machine.
+Afterward, browse our @ref tutorials and @ref example-apps to discover how to use the framework.
 
 \section further-ressources Further Ressources
 
@@ -47,7 +39,7 @@ Here are additional documentation, reference, and learning ressources related to
 To get in touch with the waLBerla team, you can:
 
 - For bug reports and code-related issues:
-  Create an issue at https://i10git.cs.fau.de/walberla/walberla and describe the bug
+  Create an issue at https://gitos.rrze.fau.de/cs10/walberla/walberla and describe the bug
   as accurately as possible.
 - For feature requests, collaboration inquiries, etc.:
   write to our developer's mailing list (mailto:cs10-walberla@fau.de).

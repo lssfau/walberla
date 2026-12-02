@@ -7,9 +7,11 @@
 
 add_library( walberla_lbm_mesapd_coupling )
 add_library( walberla::lbm_mesapd_coupling ALIAS walberla_lbm_mesapd_coupling )
+set_target_properties( walberla_lbm_mesapd_coupling PROPERTIES EXPORT_NAME lbm_mesapd_coupling )
+
 target_link_libraries( walberla_lbm_mesapd_coupling PRIVATE walberla::compiler_flags )
 target_link_libraries( walberla_lbm_mesapd_coupling PUBLIC walberla::walberla walberla::lbm walberla::mesa_pd )
-if( $CACHE{WALBERLA_BUILD_WITH_GPU_SUPPORT} )
+if( ${WALBERLA_BUILD_WITH_GPU_SUPPORT} )
       target_link_libraries( walberla_lbm_mesapd_coupling PUBLIC walberla::gpu )
 endif()
 
@@ -55,3 +57,15 @@ if(WALBERLA_BUILD_DOC)
         ${CMAKE_CURRENT_SOURCE_DIR}/include/walberla
     )
 endif()
+
+############################################################################################################################
+#
+# Installation
+#
+############################################################################################################################
+
+install(
+    TARGETS walberla_lbm_mesapd_coupling
+    EXPORT walberla-targets
+    FILE_SET HEADERS
+)

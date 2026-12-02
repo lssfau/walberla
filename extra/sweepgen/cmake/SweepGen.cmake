@@ -36,7 +36,7 @@ if(WALBERLA_SWEEPGEN_MANAGED_VENV)
     )
 
     set (WALBERLA_CODEGEN_VENV_PATH
-         ${walberla_BINARY_DIR}/sweepgen-venv
+         ${CMAKE_BINARY_DIR}/sweepgen-venv
          CACHE PATH "Location of the virtual environment used for code generation"
     )
     set (_venv_python_exe ${WALBERLA_CODEGEN_VENV_PATH}/bin/python)
@@ -51,7 +51,7 @@ if(WALBERLA_SWEEPGEN_MANAGED_VENV)
     endif()
 
     set (_WALBERLA_CODEGEN_VENV_INVOKE_MANAGER
-         ${Python_EXECUTABLE} ${WALBERLA_SWEEPGEN_SOURCE_DIR}/cmake/ManageCodegenVenv.py ${_venv_manager_args}
+         ${Python_EXECUTABLE} ${WALBERLA_SWEEPGEN_ROOT}/cmake/ManageCodegenVenv.py ${_venv_manager_args}
          CACHE INTERNAL "venv manager filepath - for internal use only"
     )
 
@@ -59,7 +59,7 @@ if(WALBERLA_SWEEPGEN_MANAGED_VENV)
         message (STATUS "Using custom requirements file for SweepGen: $CACHE{SWEEPGEN_REQUIREMENTS_FILE}")
     else()
         set (SWEEPGEN_REQUIREMENTS_FILE
-             ${WALBERLA_SWEEPGEN_SOURCE_DIR}/cmake/sweepgen-requirements.txt
+             ${WALBERLA_SWEEPGEN_ROOT}/cmake/sweepgen-requirements.txt
              CACHE PATH "Location of the primary requirements file for the SweepGen virtual environment"
         )
         mark_as_advanced (SWEEPGEN_REQUIREMENTS_FILE)
@@ -68,7 +68,7 @@ if(WALBERLA_SWEEPGEN_MANAGED_VENV)
     set (_requirements_file ${CMAKE_CURRENT_BINARY_DIR}/sweepgen-requirements.txt)
 
     file (COPY_FILE ${SWEEPGEN_REQUIREMENTS_FILE} ${_requirements_file})
-    file (APPEND ${_requirements_file} "\n-e ${WALBERLA_SWEEPGEN_SOURCE_DIR}\n")
+    file (APPEND ${_requirements_file} "\n-e ${WALBERLA_SWEEPGEN_ROOT}\n")
 
     set (_init_args ${WALBERLA_CODEGEN_VENV_PATH} ${_requirements_file})
 
@@ -77,7 +77,7 @@ if(WALBERLA_SWEEPGEN_MANAGED_VENV)
         list (APPEND _init_args --force)
     endif()
 
-    message (STATUS "Preparing SweepGen Python environment (this might take a while)")
+    message (STATUS "Preparing SweepGen Python environment at ${WALBERLA_CODEGEN_VENV_PATH} (this might take a while)")
 
     execute_process (
         COMMAND $CACHE{_WALBERLA_CODEGEN_VENV_INVOKE_MANAGER} init ${_init_args}
@@ -104,7 +104,7 @@ else()
     )
 
     execute_process (
-        COMMAND ${Python_EXECUTABLE} ${WALBERLA_SWEEPGEN_SOURCE_DIR}/cmake/CheckExternalEnv.py
+        COMMAND ${Python_EXECUTABLE} ${WALBERLA_SWEEPGEN_ROOT}/cmake/CheckExternalEnv.py
         RESULT_VARIABLE _package_check_status
         OUTPUT_VARIABLE _package_check_output
         ERROR_VARIABLE _package_check_error
@@ -120,11 +120,6 @@ else()
 endif()
 
 set (PystencilsSfg_PYTHON_PATH ${_wlb_codegen_python_init})
-set (WALBERLA_CODEGEN_PYTHON
-     ${_wlb_codegen_python_init}
-     CACHE PATH "Path to the Python interpreter used for code generation"
-)
-mark_as_advanced (WALBERLA_CODEGEN_PYTHON)
 
 #   Find pystencils-sfg
 
@@ -138,7 +133,7 @@ set (WALBERLA_CODEGEN_CONFIG_MODULE
 )
 mark_as_advanced (WALBERLA_CODEGEN_CONFIG_MODULE)
 
-configure_file (${WALBERLA_SWEEPGEN_SOURCE_DIR}/cmake/SweepgenConfig.template.py ${WALBERLA_CODEGEN_CONFIG_MODULE})
+configure_file (${WALBERLA_SWEEPGEN_ROOT}/cmake/SweepgenConfig.template.py ${WALBERLA_CODEGEN_CONFIG_MODULE})
 
 message (STATUS "Wrote project-wide code generator configuration to ${WALBERLA_CODEGEN_CONFIG_MODULE}")
 
@@ -273,5 +268,5 @@ function(walberla_generate_sources TARGET)
         ${_extraArgs}
     )
 
-    target_link_libraries (${TARGET} PUBLIC walberla_sweepgen)
+    target_link_libraries (${TARGET} PUBLIC walberla::sweepgen)
 endfunction()

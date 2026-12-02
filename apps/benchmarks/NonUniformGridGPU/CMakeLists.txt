@@ -4,10 +4,10 @@ waLBerla_link_files_to_builddir( "simulation_setup" )
 
 waLBerla_generate_target_from_python(NAME NonUniformGridGPUGenerated
         FILE NonUniformGridGPU.py
-        OUT_FILES NonUniformGridGPUStorageSpecification.h NonUniformGridGPUStorageSpecification.${CODEGEN_FILE_SUFFIX}
-        NonUniformGridGPUSweepCollection.h NonUniformGridGPUSweepCollection.${CODEGEN_FILE_SUFFIX}
-        NoSlip.h NoSlip.${CODEGEN_FILE_SUFFIX}
-        UBB.h UBB.${CODEGEN_FILE_SUFFIX}
+        OUT_FILES NonUniformGridGPUStorageSpecification.h NonUniformGridGPUStorageSpecification.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        NonUniformGridGPUSweepCollection.h NonUniformGridGPUSweepCollection.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        NoSlip.h NoSlip.${WALBERLA_CODEGEN_FILE_SUFFIX}
+        UBB.h UBB.${WALBERLA_CODEGEN_FILE_SUFFIX}
         NonUniformGridGPUBoundaryCollection.h
         NonUniformGridGPUInfoHeader.h)
 

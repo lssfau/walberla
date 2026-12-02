@@ -92,8 +92,8 @@ if( WALBERLA_BUILD_WITH_CUDA OR WALBERLA_BUILD_WITH_HIP )
     if( WALBERLA_BUILD_WITH_CODEGEN )
         waLBerla_generate_target_from_python(NAME MicroBenchmarkGpuLbmGenerated
                 FILE codegen/MicroBenchmarkGpuLbm.py
-                OUT_FILES MicroBenchmarkStreamKernel.${CODEGEN_FILE_SUFFIX}
-                MicroBenchmarkCopyKernel.${CODEGEN_FILE_SUFFIX} MicroBenchmarkStreamKernel.h MicroBenchmarkCopyKernel.h
+                OUT_FILES MicroBenchmarkStreamKernel.${WALBERLA_CODEGEN_FILE_SUFFIX}
+                MicroBenchmarkCopyKernel.${WALBERLA_CODEGEN_FILE_SUFFIX} MicroBenchmarkStreamKernel.h MicroBenchmarkCopyKernel.h
         )
 
         waLBerla_add_test_executable ( MicroBenchmarkGpuLbm codegen/MicroBenchmarkGpuLbm.cpp )
@@ -102,8 +102,8 @@ if( WALBERLA_BUILD_WITH_CUDA OR WALBERLA_BUILD_WITH_HIP )
 
         waLBerla_generate_target_from_python(NAME CodegenGeneratedGPUFieldPackInfo
                 FILE codegen/GeneratedFieldPackInfoTestGPU.py
-                OUT_FILES ScalarFieldCommunicationGPU.${CODEGEN_FILE_SUFFIX} ScalarFieldCommunicationGPU.h
-                ScalarFieldPullReductionGPU.${CODEGEN_FILE_SUFFIX} ScalarFieldPullReductionGPU.h
+                OUT_FILES ScalarFieldCommunicationGPU.${WALBERLA_CODEGEN_FILE_SUFFIX} ScalarFieldCommunicationGPU.h
+                ScalarFieldPullReductionGPU.${WALBERLA_CODEGEN_FILE_SUFFIX} ScalarFieldPullReductionGPU.h
         )
 
         waLBerla_add_test_executable ( GeneratedFieldPackInfoTestGPU codegen/GeneratedFieldPackInfoTestGPU.cpp)
@@ -114,7 +114,7 @@ if( WALBERLA_BUILD_WITH_CUDA OR WALBERLA_BUILD_WITH_HIP )
 
         waLBerla_generate_target_from_python(NAME CodegenGeneratedGPUFieldNonUniformPackInfo
                 FILE codegen/GeneratedFieldNonUniformPackInfoTestGPU.py
-                OUT_FILES ScalarFieldNonUniformCommunicationGPU.${CODEGEN_FILE_SUFFIX}
+                OUT_FILES ScalarFieldNonUniformCommunicationGPU.${WALBERLA_CODEGEN_FILE_SUFFIX}
                 ScalarFieldNonUniformCommunicationGPU.h
         )
 

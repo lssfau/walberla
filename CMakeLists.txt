@@ -28,20 +28,6 @@ include (waLBerlaFunctions)
 
 set_version (7 4)
 
-# Minimum Python version for the Python coupling and the code generation
-set (WALBERLA_PYTHON_MIN_VERSION 3.12)
-
-# Minimum versions of the parallelization and GPU dependencies (major.minor, as tested in the CI images).
-# MPI refer to the implemented standard / specification version, not to a library release.
-set (WALBERLA_MPI_MIN_VERSION 3.1)
-set (WALBERLA_CUDA_MIN_VERSION 12.8)
-set (WALBERLA_HIP_MIN_VERSION 6.1)
-
-# Minimum versions of the tested C++ compilers. waLBerla is not tested with other compilers.
-set (WALBERLA_GNU_MIN_VERSION 13)
-set (WALBERLA_CLANG_MIN_VERSION 19)
-set (WALBERLA_INTELLLVM_MIN_VERSION 2024)
-
 # Enable CTest
 enable_testing ()
 include (CTest)
@@ -92,9 +78,13 @@ option ( WALBERLA_BUILD_WITH_FASTMATH       "Fast math"                         
 option ( WALBERLA_SIMD_FORCE_SCALAR         "Do not use SIMD operations even when available" OFF )
 
 option ( WALBERLA_BUFFER_DEBUG              "Type checking for BufferSystem ( slow )"        OFF )
+option (WALBERLA_THREAD_SAFE_LOGGING        "Enables/Disables thread-safe logging"           ON  )
 
 OPTION( WALBERLA_DEACTIVATE_MATH_PARSER "Deactivates the function parser of core/math"       OFF )
 mark_as_advanced( WALBERLA_DEACTIVATE_MATH_PARSER )
+
+# Dependency Discovery
+option ( WALBERLA_USE_FETCHCONTENT          "Use FetchContent to pull dependencies"          ON  )
 
 # v8 Core Library Features
 
@@ -161,20 +151,40 @@ option ( WALBERLA_SANITIZE_UNDEFINED  "Enables undefined behavior sanitizer in g
 
 ############################################################################################################################
 
+if(WALBERLA_BUILD_WITH_CUDA AND WALBERLA_BUILD_WITH_HIP)
+    message(FATAL_ERROR "At most one of CUDA or HIP may be activated")
+elseif(WALBERLA_BUILD_WITH_CUDA OR WALBERLA_BUILD_WITH_HIP)
+    set (
+        WALBERLA_BUILD_WITH_GPU_SUPPORT
+        TRUE
+        CACHE BOOL ""
+    )
+else()
+    set (
+        WALBERLA_BUILD_WITH_GPU_SUPPORT
+        FALSE
+        CACHE BOOL ""
+    )
+endif()
+mark_as_advanced (WALBERLA_BUILD_WITH_GPU_SUPPORT)
+
+############################################################################################################################
+
 set (CMAKE_CXX_STANDARD 20)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
 set (CMAKE_CXX_EXTENSIONS OFF)
 
-############################################################################################################################
-##
-## Compiler
-##
-############################################################################################################################
 
 # Compiler checks, compiler detection, and waLBerla's internal compiler flags as the INTERFACE target
 # walberla::compiler_flags
 include (CompilerOptions)
+include (walberla_dependencies)
+include (walberla_fetchcontent_deps)
 include (walberla_coverage)
+
+include (walberla_public_functions)
+
+include (walberla_install)
 
 ############################################################################################################################
 
@@ -241,32 +251,7 @@ if(CMAKE_CONFIGURATION_TYPES)
 endif()
 ############################################################################################################################
 
-############################################################################################################################
-##
-## Compiler Setup
-##
-############################################################################################################################
-
-# Xcode generator disables -isystem flag, even though current versions of Xcode support it
-if(CMAKE_GENERATOR STREQUAL "Xcode")
-    set (CMAKE_INCLUDE_SYSTEM_FLAG_C "-isystem ")
-    set (CMAKE_INCLUDE_SYSTEM_FLAG_CXX "-isystem ")
-endif()
-
-############################################################################################################################
-
-############################################################################################################################
-##
-## Python
-##
-#############################################################################################################################
-
-if(WALBERLA_BUILD_WITH_CODEGEN OR WALBERLA_BUILD_WITH_PYTHON)
-    set (Python_FIND_FRAMEWORK LAST)
-    find_package (Python ${WALBERLA_PYTHON_MIN_VERSION} COMPONENTS Interpreter Development)
-endif()
-
-############################################################################################################################
+# walberla_find_dependencies()
 
 ############################################################################################################################
 ##
@@ -281,24 +266,9 @@ endif()
 
 ############################################################################################################################
 ##
-## PThread is required in Linux environments by std::thread
-##
-############################################################################################################################
-
-# walberla_walberla links the imported target Threads::Threads (lib/walberla/CMakeLists.txt).
-set (THREADS_PREFER_PTHREAD_FLAG TRUE)
-find_package (Threads)
-
-############################################################################################################################
-##
 ## MPI
 ##
 ############################################################################################################################
-
-# walberla_walberla links the imported target MPI::MPI_CXX (lib/walberla/CMakeLists.txt).
-if(WALBERLA_BUILD_WITH_MPI)
-    find_package (MPI ${WALBERLA_MPI_MIN_VERSION} REQUIRED)
-endif()
 
 # MPIEXEC_PREFLAGS overrides
 if(NOT DEFINED CACHE{WALBERLA_MPIEXEC_PREFLAGS})
@@ -320,90 +290,6 @@ if(NOT DEFINED CACHE{WALBERLA_MPIEXEC_PREFLAGS})
 endif()
 ############################################################################################################################
 
-############################################################################################################################
-##
-## OpenMP
-##
-############################################################################################################################
-
-option (WALBERLA_THREAD_SAFE_LOGGING "Enables/Disables thread-safe logging" ON)
-
-if(WALBERLA_BUILD_WITH_OPENMP AND NOT OpenMP_FOUND)
-    if(
-        APPLE
-        AND EXISTS /opt/local/lib/libomp
-        AND EXISTS /opt/local/include/libomp
-    ) # find libomp from MacPorts
-        set (CMAKE_FRAMEWORK_PATH /opt/local/lib/libomp)
-        set (CMAKE_INCLUDE_PATH /opt/local/include/libomp)
-    endif()
-    find_package (OpenMP REQUIRED)
-endif()
-############################################################################################################################
-
-############################################################################################################################
-##
-## CUDA
-##
-############################################################################################################################
-if(WALBERLA_BUILD_WITH_CUDA)
-    if(WALBERLA_BUILD_WITH_HIP)
-        message (FATAL_ERROR "For GPU support either use CUDA or HIP. Both simultaneously is not supported.")
-    endif()
-
-    enable_language (CUDA)
-    find_package (CUDAToolkit ${WALBERLA_CUDA_MIN_VERSION} REQUIRED)
-
-    if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
-        set (CMAKE_CUDA_ARCHITECTURES OFF)
-        message (
-            WARNING "CMAKE_CUDA_ARCHITECTURES was not set. It is automatically set to: ${CMAKE_CUDA_ARCHITECTURES}"
-        )
-    endif()
-endif()
-
-# Can be used in CMake files containing generated files where the file suffix is dependent on the target
-if(WALBERLA_BUILD_WITH_CUDA)
-    set (CODEGEN_FILE_SUFFIX "cu")
-else()
-    set (CODEGEN_FILE_SUFFIX "cpp")
-endif()
-
-############################################################################################################################
-
-############################################################################################################################
-##
-## ROCm HIP
-##
-############################################################################################################################
-if(WALBERLA_BUILD_WITH_HIP)
-    if(WALBERLA_BUILD_WITH_CUDA)
-        message (FATAL_ERROR "For GPU support either use CUDA or HIP. Both simultaneously is not supported.")
-    endif()
-
-    enable_language (HIP)
-    find_package (hip REQUIRED)
-endif()
-
-if(WALBERLA_BUILD_WITH_HIP)
-    set (CODEGEN_FILE_SUFFIX "hip")
-endif()
-############################################################################################################################
-
-if(WALBERLA_BUILD_WITH_HIP OR WALBERLA_BUILD_WITH_CUDA)
-    set (
-        WALBERLA_BUILD_WITH_GPU_SUPPORT
-        TRUE
-        CACHE BOOL ""
-    )
-else()
-    set (
-        WALBERLA_BUILD_WITH_GPU_SUPPORT
-        FALSE
-        CACHE BOOL ""
-    )
-endif()
-mark_as_advanced (WALBERLA_BUILD_WITH_GPU_SUPPORT)
 
 ############################################################################################################################
 ##
@@ -542,3 +428,11 @@ endif()
 if(WALBERLA_BUILD_WITH_GCOV)
     walberla_add_coverage_report_target()
 endif()
+
+############################################################################################################################
+##
+## Installation Wrap-Up
+##
+############################################################################################################################
+
+walberla_finalize_install()

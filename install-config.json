@@ -1,0 +1,44 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 2,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": ".install-config",
+      "$comment": [
+        "Modify the configuration below to customize your installation.",
+
+        "To set your installation destination, ",
+        "either set `CMAKE_INSTALL_PREFIX` below, or set the `INSTALL_PREFIX` environment variable.",
+
+        "To install waLBerla, run `cmake --workflow --preset install`."
+      ],
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "$env{INSTALL_PREFIX}",
+        "CMAKE_BUILD_TYPE": "Release",
+
+        "$comment0": "Enable/disable MPI",
+        "WALBERLA_BUILD_WITH_MPI": true,
+
+        "$comment1": "Enable/disable an acceleration backend",
+        "WALBERLA_BUILD_WITH_OPENMP": true,
+        "WALBERLA_BUILD_WITH_CUDA": false,
+        "WALBERLA_BUILD_WITH_HIP": false,
+
+        "$comment2": "Enable/disable optional dependencies",
+        "WALBERLA_BUILD_WITH_METIS": true,
+        "WALBERLA_BUILD_WITH_PARMETIS": true,
+        "WALBERLA_BUILD_WITH_OPENMESH": true,
+        "WALBERLA_BUILD_WITH_PYTHON": true,
+        "WALBERLA_BUILD_WITH_CODEGEN": true,
+
+        "$comment3": "Enable/disable experimental features",
+        "WALBERLA_ENABLE_V8CORE": true,
+        "WALBERLA_ENABLE_SWEEPGEN": true
+      }
+    }
+  ]
+}

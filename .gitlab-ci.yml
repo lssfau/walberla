@@ -7,6 +7,7 @@ variables:
 stages:
   - Testsuite
   - Code Quality
+  - Integration
   - Test Matrix
   - Documentation
   # The documentation is no longer deployed via GitLab pages (artifacts too large).
@@ -145,6 +146,29 @@ mesa-pd-codegen-check:
         - lib/mesa_pd/**/*
   tags:
     - docker
+
+####################################################################################################
+#       Integration Stage
+####################################################################################################
+
+test-installation:
+  stage: Integration
+  image: $CI_CONTAINER_REPOSITORY:i10ci-clang22-cuda12.9-ubuntu24.04
+  needs: []
+  before_script:
+    - !reference [.clang-library-path-patch, before_script]
+    - !reference [.part-setup-python-venv, before_script]
+  script:
+    - cd tests/test_installation
+    - CUDA=1 ./test_installation.sh
+  tags:
+    - docker
+    - cuda-cc6.1+
+  rules:
+    # Only activate on non-draft MRs, master, and tags
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_DRAFT == "false"
+    - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PROJECT_PATH_SLUG == $MAIN_PROJECT_PATH_SLUG && $CI_COMMIT_TAG
 
 ####################################################################################################
 #       Test Matrix

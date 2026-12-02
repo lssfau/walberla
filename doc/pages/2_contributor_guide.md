@@ -4,14 +4,11 @@ This page contains instructions on how to get started with developing waLBerla.
 
 ## Prepare the Git Repository
 
-The official waLBerla Git repository is hosted at [gitos.rrze.fau.de/cs10], the GitLab instance of the [Chair for Systems Simulation](https://www.cs10.tf.fau.de/) at [FAU Erlangen-Nürnberg](https://fau.de/).
-In order to contribute code to waLBerla, you will need to acquire an account there; to do so, please follow the instructions on the GitLab landing page.
+## Fork the Repository
 
-## Create a Fork
-
-Only the core developers of waLBerla have write-access to the primary repository.
-To contribute, you will therefore have to create a fork of that repository by navigating to the [repository page](https://gitos.rrze.fau.de/cs10/walberla/walberla) and selecting _Fork_ there.
-In this fork, you may freely create branches and develop code, which may later be merged to a primary branch via [merge requests](#create-merge-request).
+The official waLBerla Git repository is currently hosted at [gitos.rrze.fau.de](https://gitos.rrze.fau.de/cs10/walberla/walberla)
+and mirrored at [GitHub](https://github.com/lssfau/walberla).
+To contribute to the development of waLBerla you should create a fork of the project on either platform.
 
 ## Set Up your developer environment
 

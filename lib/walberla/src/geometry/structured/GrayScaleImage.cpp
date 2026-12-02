@@ -22,7 +22,7 @@
 #include "walberla/geometry/structured/GrayScaleImage.h"
 #include "walberla/core/Abort.h"
 
-#include "lodepng.h"
+#include "walberla/extern/lodepng.h"
 
 #include <sstream>
 
