@@ -35,6 +35,10 @@ When moving your project to waLBerla 7.5, you will have to:
  - The target `walberla::gpu` is now entirely inaccessible if waLBerla is built without GPU support (previously its headers could still be included).
  - The modules `executiontree`, `fft`, `gather` and `simd` are deprecated and slated for removal in the upcoming release 7.6. 
 
+### Applications
+
+ - **Breaking Change:** The applications in `apps/benchmarks` and `apps/showcases` have moved to the separate [walberla-apps](https://gitos.rrze.fau.de/cs10/walberla/walberla-apps) repository; the CMake options `WALBERLA_BUILD_BENCHMARKS` and `WALBERLA_BUILD_SHOWCASES` have been removed
+
 ### CMake
 
  - Minimum CMake version raised to 4.2

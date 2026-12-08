@@ -18,6 +18,9 @@ You can find our framework documentation, guides, tutorials, and examples on the
 - Latest Release: [C++ Framework](http://walberla.net/doxygen/index.html), [Python Interface](http://walberla.net/sphinx/index.html)
 - Current Development Revision: [C++ Framework](https://documentation.walberla.net/)
 
+Further applications built on waLBerla are maintained in the separate
+[walberla-apps](https://gitos.rrze.fau.de/cs10/walberla/walberla-apps) repository.
+
 ## Get involved
 
 ### Contributing

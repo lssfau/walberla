@@ -29,9 +29,7 @@
       "inherits": [".install-config"],
       "cacheVariables": {
         "WALBERLA_BUILD_TESTS": false,
-        "WALBERLA_BUILD_BENCHMARKS": false,
         "WALBERLA_BUILD_TUTORIALS": false,
-        "WALBERLA_BUILD_SHOWCASES": false,
         "WALBERLA_BUILD_TOOLS": false,
         "WALBERLA_BUILD_EXAMPLES": false,
         "WALBERLA_USE_FETCHCONTENT": false

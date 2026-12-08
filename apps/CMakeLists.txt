@@ -1,8 +1,3 @@
-# Benchmarks
-if(WALBERLA_BUILD_BENCHMARKS)
-    add_subdirectory (benchmarks)
-endif()
-
 # Tools
 if(WALBERLA_BUILD_TOOLS)
     add_subdirectory (tools)
@@ -16,11 +11,6 @@ endif()
 # Examples
 if(WALBERLA_BUILD_EXAMPLES)
     add_subdirectory (examples)
-endif()
-
-# Showcases
-if(WALBERLA_BUILD_SHOWCASES)
-    add_subdirectory (showcases)
 endif()
 
 # Documentation
