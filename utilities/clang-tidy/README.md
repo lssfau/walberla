@@ -61,7 +61,7 @@ The above configuration:
    you can set `WALBERLA_BUILD_WITH_OPENMESH` to `false`.
  - requires that *Metis* and *ParMetis* are installed - if you do not plan to analyze the Metis-dependent code
    in `core` and `blockforest`, you can set `WALBERLA_BUILD_WITH_METIS` and `WALBERLA_BUILD_WITH_PARMETIS` to `false`.
- - prepares the build system also for tests, benchmarks and tutorials - if you do not wish to analyze those, you can exlude them.
+ - prepares the build system also for tests, examples and tutorials - if you do not wish to analyze those, you can exlude them.
 
 This preset is contained in the `CMakePresets.json` file. To generate the build system defined by it, run `cmake --preset clang-tidy`.
 

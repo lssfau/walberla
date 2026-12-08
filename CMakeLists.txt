@@ -47,11 +47,9 @@ include (FetchContent)
 option ( WALBERLA_DOUBLE_ACCURACY           "Floating point accuracy, defaults to double"     ON )
 
 option ( WALBERLA_BUILD_TESTS               "Build Testcases"                                 ON )
-option ( WALBERLA_BUILD_BENCHMARKS          "Build Benchmarks"                                ON )
 option ( WALBERLA_BUILD_TOOLS               "Build Tools"                                     ON )
 option ( WALBERLA_BUILD_TUTORIALS           "Build Tutorials"                                 ON )
 option ( WALBERLA_BUILD_EXAMPLES            "Build Example Apps"                              ON )
-option ( WALBERLA_BUILD_SHOWCASES           "Build Showcases"                                 ON )
 option ( WALBERLA_BUILD_DOC                 "Build Documentation"                             ON )
 option ( WALBERLA_BUILD_LEGACY_LBM          "Build legacy LBM modules"                        ON )
 
