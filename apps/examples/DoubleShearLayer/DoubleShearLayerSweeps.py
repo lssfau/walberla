@@ -80,7 +80,7 @@ with SourceFileGenerator() as sfg:
     @sg.flow.generate_sweep(sfg)
     def ComputeVorticity(_eq):
         dvx, duy = sp.symbols("dvx, duy")
-        vorticity = ps.grids.TensorField("vorticity", stencil.D, (), dtype=cfg.default_dtype, layout="fzyx")
+        vorticity = ps.grids.TensorField("vorticity", stencil.D, (), dtype=cfg.default_dtype, layout="fzyx", ghost_layers=1)
 
         _eq.let[dvx] = (u[1, 0, 0](1) - u[-1, 0, 0](1)) / (2 * cell.dx())
         _eq.let[duy] = (u[0, 1, 0](0) - u[0, -1, 0](0)) / (2 * cell.dy())
