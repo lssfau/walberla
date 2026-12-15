@@ -21,7 +21,7 @@ function(walberla_finalize_install)
 
     write_basic_package_version_file(
         ${walberla_BINARY_DIR}/pkg/walberla-config-version.cmake
-        VERSION ${WALBERLA_VERSION}
+        VERSION ${walberla_VERSION}
         COMPATIBILITY SameMinorVersion
     )
 
@@ -95,6 +95,12 @@ function(walberla_finalize_install)
         install(
             CODE
             "message(WARNING \"waLBerla was built with FetchContent enabled. Dependencies that were pulled using FetchContent will not be available after installation!\")"
+        )
+    endif()
+    if( WALBERLA_BUILD_WITH_LIKWID_MARKERS )
+        install(
+            CODE
+            "message(WARNING \"waLBerla was built with WALBERLA_BUILD_WITH_LIKWID_MARKERS enabled. This will likely cause installation to fail!\")"
         )
     endif()
 endfunction()

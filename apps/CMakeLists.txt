@@ -1,8 +1,3 @@
-# Tools
-if(WALBERLA_BUILD_TOOLS)
-    add_subdirectory (tools)
-endif()
-
 # Tutorials
 if(WALBERLA_BUILD_TUTORIALS)
     add_subdirectory (tutorials)

@@ -3,7 +3,7 @@ name="waLBerla"
 authors=[
    {name="Markus Holzer", email="markus.holzer@fau.de"}
 ]
-version="${WALBERLA_VERSION}"
+version="${walberla_VERSION}"
 dependencies = [ "numpy>=1.8.0" , "sympy>=1.9,<=1.12.1", "matplotlib", "pint" ]
 
 [project.urls]

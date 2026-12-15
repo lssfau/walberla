@@ -36,6 +36,8 @@ endif()
 #   HIP
 if(WALBERLA_BUILD_WITH_HIP)
     enable_language (HIP)
+    # The version-checker in the hip cmake module checks for minor versions. 
+    # Adding the min-version here will cause waLBerla to fail to configure with HIP 7.X and 10.X
     find_package (hip REQUIRED)
 endif()
 
@@ -43,6 +45,11 @@ endif()
 if(WALBERLA_BUILD_WITH_CODEGEN)
     set (Python_FIND_FRAMEWORK LAST)
     find_package (Python ${WALBERLA_PYTHON_MIN_VERSION} REQUIRED COMPONENTS Interpreter)
+endif()
+
+#  Likwid
+if(WALBERLA_BUILD_WITH_LIKWID_MARKERS)
+    find_package (likwid REQUIRED COMPONENTS marker)
 endif()
 
 if(NOT WALBERLA_USE_FETCHCONTENT)  # Otherwise see `walberla_fetchcontent_deps.cmake`

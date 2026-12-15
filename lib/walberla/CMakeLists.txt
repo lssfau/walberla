@@ -7,10 +7,16 @@
 #
 ############################################################################################################################
 
-add_library( walberla_walberla )
-add_library (walberla::walberla ALIAS walberla_walberla )
-target_link_libraries( walberla_walberla PRIVATE walberla::compiler_flags walberla::coverage )
-set_target_properties( walberla_walberla PROPERTIES EXPORT_NAME walberla )
+add_library (walberla_walberla)
+add_library (walberla::walberla ALIAS walberla_walberla)
+target_link_libraries (
+    walberla_walberla
+    PRIVATE walberla::compiler_flags walberla::coverage
+)
+# walberla::walberla uses C++20 features in its public headers, so consumers need to compile with C++20 as well
+# The CXX_STANDARD property is not enough, as it compiles the libraries but does not propagate to consumers of walberla::walberla
+target_compile_features (walberla_walberla PUBLIC cxx_std_20)
+set_target_properties (walberla_walberla PROPERTIES EXPORT_NAME walberla)
 
 ############################################################################################################################
 #
@@ -18,7 +24,7 @@ set_target_properties( walberla_walberla PROPERTIES EXPORT_NAME walberla )
 #
 ############################################################################################################################
 
-list(
+list (
     APPEND
     _legacy_modules
     core
@@ -37,14 +43,14 @@ list(
 foreach(_module ${_legacy_modules})
     add_library (walberla_${_module} INTERFACE)
     add_library (walberla::${_module} ALIAS walberla_${_module})
-    target_link_libraries( walberla_${_module} INTERFACE walberla_walberla )    
+    target_link_libraries (walberla_${_module} INTERFACE walberla_walberla)
 
     if(NOT WALBERLA_SUPPRESS_DEPRECATIONS)
-        set_target_properties(
+        set_target_properties (
             walberla_${_module}
             PROPERTIES
-            DEPRECATION 
-            "The walberla::${_module} module is deprecated and will be removed in waLBerla 7.6. Link against walberla::walberla instead. To disable this warning set WALBERLA_SUPPRESS_DEPRECATIONS=1"
+                DEPRECATION
+                "The walberla::${_module} module is deprecated and will be removed in waLBerla 7.6. Link against walberla::walberla instead. To disable this warning set WALBERLA_SUPPRESS_DEPRECATIONS=1"
         )
     endif()
 endforeach()
@@ -59,14 +65,16 @@ endforeach()
 # waLBerla's consumers. What consumers need as well is PUBLIC:
 # - the definitions that change the ABI of the standard library (walberla::abi_definitions, e.g. its debug mode),
 # - the link flags of walberla::compiler_flags (e.g. the sanitizer runtime that sanitized waLBerla code needs).
-target_link_libraries( walberla_walberla PUBLIC walberla::abi_definitions )
+target_link_libraries (
+    walberla_walberla
+    PUBLIC walberla::abi_definitions
+)
 # Reads the link options of walberla_compiler_flags and sets them PUBLIC on walberla_walberla,
 # so the list is defined only once (in cmake/CompilerOptions.cmake).
 target_link_options (walberla_walberla PUBLIC "$<TARGET_PROPERTY:walberla_compiler_flags,INTERFACE_LINK_OPTIONS>")
 
 # Backtrace
 
-find_package (Backtrace QUIET)
 set (WALBERLA_BUILD_WITH_BACKTRACE ${Backtrace_FOUND})
 if(Backtrace_FOUND)
     # Not Backtrace::Backtrace: its include folder (the SDK on macOS) comes before the libc++ headers and breaks them
@@ -96,9 +104,7 @@ endif()
 if(WALBERLA_BUILD_WITH_CUDA)
     target_link_libraries (walberla_walberla PUBLIC CUDA::cudart)
     # CUDA code that includes waLBerla headers calls constexpr host functions on the device
-    target_compile_options (
-        walberla_walberla PUBLIC "$<$<COMPILE_LANG_AND_ID:CUDA,NVIDIA>:--expt-relaxed-constexpr>"
-    )
+    target_compile_options (walberla_walberla PUBLIC "$<$<COMPILE_LANG_AND_ID:CUDA,NVIDIA>:--expt-relaxed-constexpr>")
 endif(WALBERLA_BUILD_WITH_CUDA)
 
 # HIP
@@ -127,8 +133,8 @@ endif()
 
 # likwid
 
-if(LIKWID_FOUND AND LIKWID_LIB)
-    target_link_libraries (walberla_walberla PUBLIC ${LIKWID_LIB})
+if(WALBERLA_BUILD_WITH_LIKWID_MARKERS)
+    target_link_libraries (walberla_walberla PUBLIC likwid::likwid)
 endif()
 
 #   (Par)Metis
@@ -137,16 +143,22 @@ if(WALBERLA_BUILD_WITH_PARMETIS)
     if(NOT WALBERLA_BUILD_WITH_MPI)
         message (FATAL_ERROR "Cannot build with ParMETIS when MPI is disabled.")
     endif()
-    set (WALBERLA_BUILD_WITH_METIS TRUE CACHE BOOL "" FORCE )
+    set (
+        WALBERLA_BUILD_WITH_METIS
+        TRUE
+        CACHE BOOL "" FORCE
+    )
 endif()
 
 if(WALBERLA_BUILD_WITH_METIS)
+    # This is a private package and belong to the waLBerla target not the project dependencies
     find_package (Metis REQUIRED)
     target_include_directories (walberla_walberla PRIVATE ${METIS_INCLUDE_DIRS})
     target_link_libraries (walberla_walberla PRIVATE ${METIS_LIBRARIES})
 endif()
 
 if(WALBERLA_BUILD_WITH_PARMETIS)
+    # This is a private package and belong to the waLBerla target not the project dependencies
     find_package (Parmetis REQUIRED)
     target_include_directories (walberla_walberla PRIVATE ${PARMETIS_INCLUDE_DIR})
     target_link_libraries (walberla_walberla PRIVATE ${PARMETIS_LIBRARY})
@@ -154,8 +166,11 @@ endif()
 
 # lodepng
 
-add_subdirectory( extern/lodepng )
-target_link_libraries( walberla_walberla PUBLIC walberla_extern_lodepng )
+add_subdirectory (extern/lodepng)
+target_link_libraries (
+    walberla_walberla
+    PUBLIC walberla_extern_lodepng
+)
 
 ############################################################################################################################
 #
@@ -163,29 +178,28 @@ target_link_libraries( walberla_walberla PUBLIC walberla_extern_lodepng )
 #
 ############################################################################################################################
 
-target_sources(
+target_sources (
     walberla_walberla
     PUBLIC
-    FILE_SET "generated_headers"
-    TYPE HEADERS
-    BASE_DIRS ${CMAKE_CURRENT_BINARY_DIR}/include
-    FILES ${CMAKE_CURRENT_BINARY_DIR}/include/waLBerlaDefinitions.h
+        FILE_SET
+        "generated_headers"
+        TYPE
+        HEADERS
+        BASE_DIRS
+        ${CMAKE_CURRENT_BINARY_DIR}/include
+        FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/include/waLBerlaDefinitions.h
 )
 
-include( cmake/buildinfo.cmake )
-include( cmake/logging.cmake )
-include( cmake/blockforest.cmake )
-include( cmake/field.cmake )
+include (cmake/buildinfo.cmake)
+include (cmake/logging.cmake)
+include (cmake/blockforest.cmake)
+include (cmake/field.cmake)
 
-target_sources(
-    walberla_walberla
-    PUBLIC
-    FILE_SET HEADERS
-    BASE_DIRS "include"
-)
+target_sources (walberla_walberla PUBLIC FILE_SET HEADERS BASE_DIRS "include")
 
-add_subdirectory(include/walberla)
-add_subdirectory(src)
+add_subdirectory (include/walberla)
+add_subdirectory (src)
 
 ############################################################################################################################
 #
@@ -193,7 +207,7 @@ add_subdirectory(src)
 #
 ############################################################################################################################
 
-walberla_cover_directories( include/walberla src )
+walberla_cover_directories (include/walberla src)
 
 ############################################################################################################################
 #
@@ -201,10 +215,9 @@ walberla_cover_directories( include/walberla src )
 #
 ############################################################################################################################
 
-if( $CACHE{WALBERLA_BUILD_TESTS} )
-    add_subdirectory( tests )
+if($CACHE{WALBERLA_BUILD_TESTS})
+    add_subdirectory (tests)
 endif()
-
 
 ############################################################################################################################
 #
@@ -213,7 +226,7 @@ endif()
 ############################################################################################################################
 
 if(WALBERLA_BUILD_DOC)
-    walberla_add_doxygen_inputs( docs include/walberla )
+    walberla_add_doxygen_inputs (docs include/walberla)
 endif()
 
 ############################################################################################################################
@@ -222,9 +235,8 @@ endif()
 #
 ############################################################################################################################
 
-install(
+install (
     TARGETS walberla_walberla
     EXPORT walberla-targets
-    FILE_SET HEADERS
-    FILE_SET generated_headers
+    FILE_SET HEADERS FILE_SET generated_headers
 )

@@ -18,7 +18,6 @@
                 "WALBERLA_BUILD_WITH_OPENMP": "ON",
                 "WALBERLA_BUILD_TESTS": true,
                 "WALBERLA_BUILD_TUTORIALS": true,
-                "WALBERLA_BUILD_TOOLS": true,
                 "WALBERLA_BUFFER_DEBUG": "OFF",
                 "WALBERLA_DOUBLE_ACCURACY": true,
                 "WALBERLA_BUILD_WITH_METIS": true,

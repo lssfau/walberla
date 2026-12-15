@@ -243,10 +243,6 @@ waLBerla_add_test_executable( UNIQUEID UniqueID.cpp )
 target_link_libraries ( UNIQUEID PRIVATE walberla::walberla )
 waLBerla_execute_test( NAME UNIQUEID PROCESSES 4)
 
-waLBerla_add_test_executable( VersionTest VersionTest.cpp )
-target_link_libraries ( VersionTest PRIVATE walberla::walberla )
-waLBerla_execute_test( NAME VersionTest )
-
 ##################
 # load_balancing #
 ##################

@@ -20,13 +20,15 @@
 
 cmake_minimum_required (VERSION 4.2)
 
-project (walberla)
+project (
+    walberla
+    VERSION 7.4
+    LANGUAGES C CXX
+)
 
 set (CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${walberla_SOURCE_DIR}/cmake ${walberla_SOURCE_DIR}/cmake/compileroptions)
 
 include (waLBerlaFunctions)
-
-set_version (7 4)
 
 # Enable CTest
 enable_testing ()
@@ -47,7 +49,6 @@ include (FetchContent)
 option ( WALBERLA_DOUBLE_ACCURACY           "Floating point accuracy, defaults to double"     ON )
 
 option ( WALBERLA_BUILD_TESTS               "Build Testcases"                                 ON )
-option ( WALBERLA_BUILD_TOOLS               "Build Tools"                                     ON )
 option ( WALBERLA_BUILD_TUTORIALS           "Build Tutorials"                                 ON )
 option ( WALBERLA_BUILD_EXAMPLES            "Build Example Apps"                              ON )
 option ( WALBERLA_BUILD_DOC                 "Build Documentation"                             ON )
@@ -61,7 +62,6 @@ option ( WALBERLA_BUILD_WITH_OPENMESH       "Build with OpenMesh library for geo
 
 option ( WALBERLA_BUILD_WITH_GPROF          "Enables gprof"                                      )
 option ( WALBERLA_BUILD_WITH_GCOV           "Enables gcov"                                       )
-option ( WALBERLA_BUILD_WITH_LTO            "Enable link time optimizations"                     )
 option ( WALBERLA_BUILD_WITH_OPENMP         "Enable OpenMP support"                              )
 option ( WALBERLA_BUILD_WITH_PYTHON         "Support for embedding Python"                       )
 option ( WALBERLA_BUILD_WITH_CODEGEN        "Enable pystencils code generation"              OFF )
@@ -150,7 +150,7 @@ option ( WALBERLA_SANITIZE_UNDEFINED  "Enables undefined behavior sanitizer in g
 ############################################################################################################################
 
 if(WALBERLA_BUILD_WITH_CUDA AND WALBERLA_BUILD_WITH_HIP)
-    message(FATAL_ERROR "At most one of CUDA or HIP may be activated")
+    message (FATAL_ERROR "At most one of CUDA or HIP may be activated")
 elseif(WALBERLA_BUILD_WITH_CUDA OR WALBERLA_BUILD_WITH_HIP)
     set (
         WALBERLA_BUILD_WITH_GPU_SUPPORT
@@ -171,7 +171,6 @@ mark_as_advanced (WALBERLA_BUILD_WITH_GPU_SUPPORT)
 set (CMAKE_CXX_STANDARD 20)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
 set (CMAKE_CXX_EXTENSIONS OFF)
-
 
 # Compiler checks, compiler detection, and waLBerla's internal compiler flags as the INTERFACE target
 # walberla::compiler_flags
@@ -288,46 +287,6 @@ if(NOT DEFINED CACHE{WALBERLA_MPIEXEC_PREFLAGS})
 endif()
 ############################################################################################################################
 
-
-############################################################################################################################
-##
-##  Likwid Marker API
-##
-############################################################################################################################
-
-if(WALBERLA_BUILD_WITH_LIKWID_MARKERS AND NOT LIKWID_FOUND)
-    find_library (LIKWID_LIB likwid HINTS $ENV{LIKWID_LIBDIR} $ENV{LIKWID_ROOT}/lib)
-    find_path (LIKWID_INCLUDE_DIR likwid.h HINTS $ENV{LIKWID_INCDIR} $ENV{LIKWID_ROOT}/include)
-
-    if(LIKWID_INCLUDE_DIR)
-        set (LIKWID_FOUND 1)
-        include_directories (${LIKWID_INCLUDE_DIR})
-        add_definitions ("-DLIKWID_PERFMON")
-    else()
-        message (WARNING "likwid marker library not found. Set environment variable LIKWID_ROOT")
-        set (
-            WALBERLA_BUILD_WITH_LIKWID_MARKERS
-            OFF
-            CACHE BOOL "Compile in markers for likwid-perfctr" FORCE
-        )
-    endif()
-endif()
-
-############################################################################################################################
-##
-##  Link time optimizations
-##
-############################################################################################################################
-if(WALBERLA_BUILD_WITH_LTO)
-    include (CheckIPOSupported)
-    check_ipo_supported (RESULT LTO_SUPPORTED LANGUAGES CXX)
-    if(LTO_SUPPORTED)
-        set (CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
-    else()
-        message (WARNING "Link-time optimization is not supported with this compiler")
-    endif()
-endif()
-
 ############################################################################################################################
 ##
 ##  Warnings as errors
@@ -346,7 +305,7 @@ endif()
 ############################################################################################################################
 
 if(WALBERLA_BUILD_DOC)
-    add_subdirectory( doc )
+    add_subdirectory (doc)
 endif()
 
 ############################################################################################################################
@@ -357,11 +316,11 @@ endif()
 
 if(WALBERLA_BUILD_WITH_CODEGEN)
     #   Used by test suites of following modules - must come early
-    add_subdirectory(extra/legacy_codegen)
+    add_subdirectory (extra/legacy_codegen)
 endif()
 
-add_subdirectory( lib/walberla )
-add_subdirectory( lib/walberla_gpu )
+add_subdirectory (lib/walberla)
+add_subdirectory (lib/walberla_gpu)
 
 # MESA-PD
 add_subdirectory (lib/mesa_pd)
@@ -382,15 +341,14 @@ endif()
 # Extra modules
 add_subdirectory (extra/mesh)
 add_subdirectory (extra/python_coupling)
-add_subdirectory( extra/v8 )
-add_subdirectory( extra/sweepgen )
+add_subdirectory (extra/v8)
+add_subdirectory (extra/sweepgen)
 
 #   Deprecated Modules
 add_subdirectory (extra/executiontree)
 add_subdirectory (extra/fft)
 add_subdirectory (extra/gather)
 add_subdirectory (extra/simd)
-
 
 ############################################################################################################################
 ##
@@ -420,11 +378,11 @@ add_subdirectory (utilities)
 ############################################################################################################################
 
 if(WALBERLA_BUILD_DOC)
-    walberla_prepare_doxygen_target()
+    walberla_prepare_doxygen_target ()
 endif()
 
 if(WALBERLA_BUILD_WITH_GCOV)
-    walberla_add_coverage_report_target()
+    walberla_add_coverage_report_target ()
 endif()
 
 ############################################################################################################################
@@ -433,4 +391,4 @@ endif()
 ##
 ############################################################################################################################
 
-walberla_finalize_install()
+walberla_finalize_install ()
