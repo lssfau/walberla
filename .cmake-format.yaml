@@ -41,9 +41,6 @@ parse:
         FILE: 1
         CODEGEN_CFG: 1
         OUT_FILES: "*"
-    group_files:
-      kwargs:
-        FILES: "*"
   _help_override_spec:
     - Override configurations per-command where available
   override_spec: {}

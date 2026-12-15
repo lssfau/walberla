@@ -39,6 +39,14 @@ workflow:
     - cd $CI_PROJECT_DIR/build/${cmakePresetName}
     - mv CMakeCache.txt $CI_PROJECT_DIR/debug/
     - mv compile_commands.json $CI_PROJECT_DIR/debug/
+    - | # Files that CMake generates from the *.in.* templates, with their paths in the build folder
+      for f in lib/walberla/include/waLBerlaDefinitions.h \
+               lib/walberla/include/walberla/blockforest/CMakeDefs.h \
+               lib/walberla/include/walberla/field/CMakeDefs.h \
+               lib/walberla/include/walberla/core/logging/CMakeDefs.h \
+               lib/walberla/src/waLBerlaBuildInfo.cpp; do
+        cp --parents "$f" $CI_PROJECT_DIR/debug/ || echo "Not generated: $f"
+      done
   before_script:
     - echo "Debugging information will be collected and stored in the debug/ folder as artifacts for 2 days."
     - | # Set up debugging information collection

@@ -1,12 +1,3 @@
-include (waLBerlaHelperFunctions)
-
-set (WALBERLA_GLOB_FILES
-     *.cpp *.c *.h *.cu
-     CACHE INTERNAL "File endings to glob for source files"
-)
-
-#######################################################################################################################
-
 #######################################################################################################################
 #
 # Adds a waLBerla test executable.

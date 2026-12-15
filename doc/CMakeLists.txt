@@ -37,7 +37,7 @@ function(_get_release_note result_var)
         RESULT_VARIABLE TAG_RESULT
     )
 
-    if(TAG_RESULT EQUAL 0 AND GIT_TAG STREQUAL "v${WALBERLA_VERSION}")
+    if(TAG_RESULT EQUAL 0 AND GIT_TAG STREQUAL "v${walberla_VERSION}")
         set (${result_var} "\\include{doc} release.dox")
     else()
         set (${result_var} "\\include{doc} development.dox")
