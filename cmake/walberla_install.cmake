@@ -4,7 +4,18 @@
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
+if( WALBERLA_BUILD_WITH_LIKWID_MARKERS )
+    install(
+        CODE
+        "message(FATAL_ERROR \"waLBerla is built with likwid-markers enabled. Due to a bug in the likwid CMake package this build of waLBerla cannot be installed.\")"
+    )
+endif()
+
 function(walberla_finalize_install)
+    if( WALBERLA_BUILD_WITH_LIKWID_MARKERS )
+        return()
+    endif()
+
     set(INSTALL_INCLUDEDIR ${CMAKE_INSTALL_INCLUDEDIR})
     set(INSTALL_LIBDIR ${CMAKE_INSTALL_LIBDIR}/walberla)
     set(INSTALL_DATADIR ${CMAKE_INSTALL_DATADIR}/walberla)
@@ -95,12 +106,6 @@ function(walberla_finalize_install)
         install(
             CODE
             "message(WARNING \"waLBerla was built with FetchContent enabled. Dependencies that were pulled using FetchContent will not be available after installation!\")"
-        )
-    endif()
-    if( WALBERLA_BUILD_WITH_LIKWID_MARKERS )
-        install(
-            CODE
-            "message(WARNING \"waLBerla was built with WALBERLA_BUILD_WITH_LIKWID_MARKERS enabled. This will likely cause installation to fail!\")"
         )
     endif()
 endfunction()
