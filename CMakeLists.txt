@@ -22,7 +22,7 @@ cmake_minimum_required (VERSION 4.2)
 
 project (
     walberla
-    VERSION 7.4
+    VERSION 7.5
     LANGUAGES C CXX
 )
 

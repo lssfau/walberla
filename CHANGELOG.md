@@ -1,6 +1,6 @@
 # Changelog {#changelog}
 
-## [7.5] - in preparation
+## [7.5] - 2026-12-16
 
 ### Major Repository Refactoring
 
@@ -37,7 +37,9 @@ When moving your project to waLBerla 7.5, you will have to:
 
 ### Applications
 
- - **Breaking Change:** The applications in `apps/benchmarks` and `apps/showcases` have moved to the separate [walberla-apps](https://gitos.rrze.fau.de/cs10/walberla/walberla-apps) repository; the CMake options `WALBERLA_BUILD_BENCHMARKS` and `WALBERLA_BUILD_SHOWCASES` have been removed
+ - Applications in `apps/benchmarks` and `apps/showcases` have moved to the separate [walberla-apps](https://gitos.rrze.fau.de/cs10/walberla/walberla-apps) repository
+ - `apps/tools` has been removed
+ - CMake options `WALBERLA_BUILD_BENCHMARKS`, `WALBERLA_BUILD_SHOWCASES` and `WALBERLA_BUILD_TOOLS` have been removed
 
 ### CMake
 
@@ -57,6 +59,10 @@ When moving your project to waLBerla 7.5, you will have to:
  - Linking against `walberla::walberla` will now set `-expt-relaxed-constexpr` for CUDA source files
  - Move the portable standard library proxy `Stdlib.hpp` from `core` to `v8` (now usable via `#include "walberla/v8/Stdlib.hpp"`)
  - Fix various errors that prevented waLBerla from compiling with ROCm 7.x and 10.x
+
+### Documentation
+
+ - The setup and installation guide has been rewritten to reflect the changes in the build system
 
 ## [7.4] - 2026-10-27
 
