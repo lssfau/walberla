@@ -63,7 +63,7 @@ struct MirroredHalfChannel
 
       ScalarField_T rho{ *blocks, 0UL, real_c(1.0) };
       VectorField_T u{ *blocks, 0UL, real_c(0.0) };
-      PdfField_T pdfs{ *blocks };
+      PdfField_T pdfs{ *blocks, 1UL };
 
       /* Hagen-Poiseuille-law in lattice units */
       const double u_max{ 0.025_r };

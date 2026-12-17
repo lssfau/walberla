@@ -38,6 +38,12 @@ namespace sweep
 namespace exectag
 {
 
+#if defined(WALBERLA_BUILD_WITH_GPU_SUPPORT)
+static constexpr bool has_gpu{ true };
+#else
+static constexpr bool has_gpu{ false };
+#endif
+
 /**
  * @defgroup v8core-sweep-exectags Execution Tags
  * @ingroup v8core-sweep

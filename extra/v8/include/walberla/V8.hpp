@@ -23,23 +23,28 @@
 /**
  * @defgroup v8core V8 Core Library [Experimental]
  * @brief The waLBerla v8 core library.
- * 
- * The v8 core library is the new-generation portable framework core for waLBerla.
- * 
+ *
+ * The v8 core library is the new-generation portable framework core for
+ * waLBerla.
+ *
  * @warning This module is *under active development* and *highly experimental*.
  *          APIs may change rapidly and without warning.
  *          Use with care.
- * 
+ *
  * ## Include
- * 
+ *
  * ```
  * #include "walberla/V8.hpp"
  * ```
  */
 
- #include "./v8/Domain.hpp"
-#include "./v8/Memory.hpp"
-#include "./v8/Sweep.hpp"
-#include "./v8/HaloExchange.hpp"
-#include "./v8/StencilRanges.hpp"
+// IWYU pragma: begin_exports
+#include "./v8/Boltzmann.hpp"
+#include "./v8/Data.hpp"
 #include "./v8/Device.hpp"
+#include "./v8/Domain.hpp"
+#include "./v8/HaloExchange.hpp"
+#include "./v8/Memory.hpp"
+#include "./v8/StencilRanges.hpp"
+#include "./v8/Sweep.hpp"
+// IWYU pragma: end_exports

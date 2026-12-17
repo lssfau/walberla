@@ -1,18 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2025 Frederik Hennig <frederik.hennig@fau.de>
+# SPDX-FileCopyrightText: 2025-2026 Frederik Hennig <frederik.hennig@fau.de>
 
 from __future__ import annotations
 
-from typing import cast
+from typing import cast, overload, Sequence
 from dataclasses import dataclass
 from collections import defaultdict
 from abc import ABC, abstractmethod
+from itertools import chain
 import warnings
 
 from pystencilssfg.composer.custom import CustomGenerator
 
 from pystencils import (
     AssignmentCollection,
+    Assignment,
     CreateKernelConfig,
     Field,
     FieldType,
@@ -20,9 +22,15 @@ from pystencils import (
     create_type,
 )
 from pystencils.types import deconstify, PsCustomType, PsStructType, PsType
-from pystencils.codegen.driver import SymbolicKernel
-from pystencils.flow import FlowgraphNode, Flowgraph, tie
-from pystencils.grids import TensorField, IField, MemoryLayout
+from pystencils.flow import FlowgraphNode, Flowgraph, Operator
+from pystencils.flow.operators import IspaceSpec
+from pystencils.grids import (
+    TensorField,
+    IField,
+    MemoryLayout,
+    SparseIspaceSpec,
+    SparseVector,
+)
 
 from pystencilssfg import SfgComposer
 from pystencilssfg.lang import (
@@ -54,6 +62,8 @@ from .api import (
     Layout,
 )
 
+import lbmpy.lattice as lattice
+
 from .core.properties import (
     PropertiesContainerBuilder,
     PropertiesContainer,
@@ -65,7 +75,7 @@ from .core.suppress_diagnostics import SuppressDiagnostics
 
 @dataclass
 class FieldInfo(ABC):
-    field: Field | TensorField
+    field: Field | IField
 
     @property
     @abstractmethod
@@ -83,7 +93,7 @@ class FieldInfo(ABC):
         match self.field:
             case Field():
                 return self.field.spatial_dimensions
-            case TensorField():
+            case IField():
                 return self.field.spatial_rank
 
     def view_extraction(self) -> SupportsFieldExtraction:
@@ -137,7 +147,7 @@ class IndexListInfo(FieldInfo):
 
 @dataclass
 class V8FieldInfo(DomainFieldInfo, FieldInfo):
-    ex_field: v8.Field
+    ex_field: v8.FieldVariant
     buffer_view: v8.BufferView
 
     @property
@@ -333,14 +343,59 @@ def combine_vectors(
     return all_vectors
 
 
+def extract_lattice_timesteps(
+    scalars: set[SfgVar], lattice_infos: tuple[V8FieldInfo, ...]
+) -> dict[v8.Lattice, SfgVar]:
+    """Extract the timestep counters of the given set of lattices.
+
+    This function modifies `scalars` in-place to remove all timestep variables
+    from the parameter set.
+
+    Returns:
+        Mapping from lattice entities to their timestep variables
+    """
+    scalars_by_name = {s.name: s for s in scalars}
+    extractions: dict[v8.Lattice, SfgVar] = dict()
+
+    for lat_info in lattice_infos:
+        lat = cast(lattice.Lattice, lat_info.field)
+        v8_lat = cast(v8.Lattice, lat_info.entity)
+        t_var = scalars_by_name[lat.timestep_symbol.name]
+        extractions[v8_lat] = t_var
+        scalars.remove(t_var)
+
+    return extractions
+
+
 class Sweep(CustomGenerator):
     """Generate a waLBerla sweep from a pystencils kernel.
 
+    **Overload 1 (Legacy):**
+    Create a sweep with a given name from an assignment collection or flowgraph
+
     Args:
         name: Name of the sweep class
-        assignments: Assignment collection defining the pystencils kernel
-        config: Optional code generator configuration. Options specified in this configuration
+        assignments: The kernel's assignments
+        config: Code generator configuration. Options specified in this configuration
             override options from the `WalberlaBuildConfig`.
+
+    **Overload 2 (Flowgraphs):** Create a sweep from a given flowgraph.
+    Mirror of `ps.flow.Operator <pystencils.flow.operators.Operator>`.
+
+    Args:
+        graph: Kernel flowgraph, either in tied form or by its output node
+        ispace: Iteration space specification
+        config: Code generator configuration. Options specified in this configuration
+            override options from the `WalberlaBuildConfig`.
+        name: Name of the sweep class. If `None`, the name of the given graph will be used.
+
+    **Overload 3 (Operator):** Create a sweep from a given operator.
+    Iteration space and code generator configuration are used as defined in the operator;
+    unset codegen options fall back to the defaults from `WalberlaBuildConfig`.
+
+    Args:
+        operator: Operator instance to be turned into a sweep.
+        name: Name of the sweep class. If `None` the operator's name is used.
     """
 
     _use_v8_fields: bool = False
@@ -362,27 +417,78 @@ class Sweep(CustomGenerator):
         Sweep._use_v8_fields = use
         return Sweep._UseV8Fields(prev_value)
 
-    def __init__(
+    @overload
+    def __init__(  # noqa: E704
         self,
         name: str,
-        symbolic_kernel: SymbolicKernel,
+        assignments: (
+            AssignmentCollection | Sequence[Assignment] | FlowgraphNode | Flowgraph
+        ),
+        /,
+        *,
         config: CreateKernelConfig | None = None,
+    ): ...
+
+    @overload
+    def __init__(  # noqa: E704
+        self,
+        graph: FlowgraphNode | Flowgraph,
+        /,
+        *,
+        ispace: IspaceSpec | None = None,
+        config: CreateKernelConfig | None = None,
+        name: str | None = None,
+    ): ...
+
+    @overload
+    def __init__(  # noqa: E704
+        self, operator: Operator, /, *, name: str | None = None
+    ): ...
+
+    def __init__(
+        self,
+        *args,
+        ispace: IspaceSpec | None = None,
+        config: CreateKernelConfig | None = None,
+        name: str | None = None,
     ):
-        self._name = name
+        sweep_name: str
+        symbolic_kernel: AssignmentCollection | Operator
 
-        #   Normalize kernel
+        #   Parse positional args
+        match args:
+            case [Operator()]:
+                operator = args[0]
 
-        self._symbolic_kernel: AssignmentCollection | Flowgraph
-        match symbolic_kernel:
-            case AssignmentCollection() | Flowgraph():
-                self._symbolic_kernel = symbolic_kernel
-            case FlowgraphNode():
-                self._symbolic_kernel = tie(symbolic_kernel, name=name)
+                symbolic_kernel = operator
+                sweep_name = name if name is not None else operator.graph.name
+            case [FlowgraphNode() | Flowgraph()]:
+                graph = args[0]
+                operator = Operator(graph, ispace=ispace, config=config)
+
+                symbolic_kernel = operator
+                sweep_name = name if name is not None else operator.graph.name
+            case [_name, FlowgraphNode() | Flowgraph()]:
+                graph = args[1]
+                operator = Operator(graph, ispace=ispace, config=config)
+
+                symbolic_kernel = operator
+                sweep_name = _name
+            case [_name, AssignmentCollection()]:
+                symbolic_kernel = args[1]
+                sweep_name = _name
+            case [_name, assignments]:
+                symbolic_kernel = AssignmentCollection(assignments)
+                sweep_name = _name
             case _:
-                self._symbolic_kernel = AssignmentCollection(symbolic_kernel)  # type: ignore
+                raise TypeError("Invalid arguments to `Sweep`.")
+
+        self._name = sweep_name
+        self._symbolic_kernel = symbolic_kernel
 
         #   Prepare codegen config
         if isinstance(self._symbolic_kernel, AssignmentCollection):
+            #   For legacy kernels
             if config is not None:
                 cfg = config.copy()
 
@@ -399,7 +505,8 @@ class Sweep(CustomGenerator):
             else:
                 cfg = CreateKernelConfig(ghost_layers=0)
         else:
-            cfg = CreateKernelConfig()
+            #   For operators: forward the operator's configuration object
+            cfg = self._symbolic_kernel.config
 
         manual_grid: bool = cfg.gpu.get_option("manual_launch_grid")
         if manual_grid:
@@ -416,9 +523,20 @@ class Sweep(CustomGenerator):
         #   Map from shadow field to shadowed field
         self._shadow_fields: dict[Field, Field] = dict()
 
+        #   Lattices to advance
+        self._lattice_advancements: set[lattice.Lattice] = set()
+
         #   RESULTS - unset at this point
+        self._kernel_handle: SfgKernelHandle | None = None
         self._generated_class: type[GeneratedClassWrapperBase] | None = None
         self._properties_container: type[PropertiesContainer] | None = None
+
+    @property
+    def operator(self) -> Operator:
+        if not isinstance(self._symbolic_kernel, Operator):
+            raise AttributeError("This sweep does not hold a ps.flow operator.")
+
+        return self._symbolic_kernel
 
     #   CONFIGURATION
 
@@ -435,11 +553,28 @@ class Sweep(CustomGenerator):
         If the ``config`` argument passed to the constructor has an
         `index_field <pystencils.codegen.config.CreateKernelConfig.index_field>` set,
         the sweep is automatically marked *sparse*.
+
+        .. note::
+
+            This property is unavailable when the sweep hosts a ``ps.flow`` graph or operator.
+            Use the ``ispace`` parameter to set a sparse iteration space instead.
         """
+        if isinstance(self._symbolic_kernel, Operator):
+            raise AttributeError(
+                "The `sparse` property is unavailable for sweeps holding a ps.flow operator. "
+                "Set a sparse iteration space via the `ispace` constructor argument instead."
+            )
+
         return self._gen_config.get_option("index_field") is not None
 
     @sparse.setter
     def sparse(self, sparse_iteration: bool):
+        if isinstance(self._symbolic_kernel, Operator):
+            raise AttributeError(
+                "The `sparse` property is unavailable for sweeps holding a ps.flow operator. "
+                "Set a sparse iteration space via the `ispace` constructor argument instead."
+            )
+
         if sparse_iteration:
             if self._gen_config.get_option("index_field") is not None:
                 return
@@ -477,6 +612,16 @@ class Sweep(CustomGenerator):
             )
 
         self._shadow_fields[shadow_field] = field
+
+    def advance_lattice(self, lattice: lattice.Lattice):
+        """Automatically call ``advance()`` on the given lattice after executing the sweep.
+
+        .. note::
+
+            The ``advance`` function will only be called in the aftermath of a full sweep execution.
+            When running the sweep through ``runOnCellInterval`` ``advance`` will not be called.
+        """
+        self._lattice_advancements.add(lattice)
 
     #   CODE GENERATION
 
@@ -516,7 +661,7 @@ class Sweep(CustomGenerator):
                         raise ValueError(
                             f"Unexpected field type: {f.field_type} at field  {f}"
                         )
-            case TensorField():
+            case TensorField() | lattice.Lattice():
                 if not self._use_v8_fields:
                     raise RuntimeError(
                         "Can only use new-style algebraic fields together with V8 core fields.\n"
@@ -528,9 +673,18 @@ class Sweep(CustomGenerator):
                         f"Invalid field memory layout {f.layout} of field {f}"
                     )
 
-                ex_field = v8.Field.from_field(f, self._memtag_t)
-                buffer_view = ex_field.bufferViewType().var(f.name + "_view")
-                return V8FieldInfo(f, ex_field, buffer_view)
+                v8_field: v8.FieldVariant
+                if isinstance(f, TensorField):
+                    v8_field = v8.Field.from_field(f, self._memtag_t)
+                else:
+                    v8_field = v8.Lattice.from_lattice(f, self._memtag_t)
+
+                buffer_view = v8_field.bufferViewType().var(f.name + "_view")
+                return V8FieldInfo(f, v8_field, buffer_view)
+            case SparseVector():
+                idx_list = SparseIndexList.from_field(f, target=target)
+                view = idx_list.view_type().var(f"{f.name}_view")
+                return IndexListInfo(f, idx_list, view)
             case _:
                 raise ValueError(
                     f"Algebraic field type {type(f)} not supported by SweepGen"
@@ -582,16 +736,33 @@ class Sweep(CustomGenerator):
     def generate(self, sfg: SfgComposer) -> None:
         build_config = WalberlaBuildConfig.from_sfg(sfg)
         gen_config = build_config.get_pystencils_config()
-        gen_config.override(self._gen_config)
+
+        knamespace = sfg.kernel_namespace(f"{self._name}_kernels")
+
+        suppression = SuppressDiagnostics(sfg, "unused-variable")
+        suppression.suppress("parentheses", only=["GNU"])
+
+        match self._symbolic_kernel:
+            case Operator() as operator:
+                gen_config.override(operator.config)
+                gen_config.anonymize_structs = False
+                operator.config = gen_config
+
+                with suppression:
+                    khandle = knamespace.add(operator)
+
+                is_sparse = isinstance(operator.ispace, SparseIspaceSpec)
+            case AssignmentCollection():
+                assignments = BlockforestParamExtraction.process(self._symbolic_kernel)
+                gen_config.override(self._gen_config)
+
+                with suppression:
+                    khandle = knamespace.create(assignments, self._name, gen_config)
+
+                is_sparse = self.sparse
 
         target = gen_config.get_target()
         self._set_field_interface(target)
-
-        assignments = BlockforestParamExtraction.process(self._symbolic_kernel)
-
-        with SuppressDiagnostics(sfg, "unused-variable"):
-            knamespace = sfg.kernel_namespace(f"{self._name}_kernels")
-            khandle = knamespace.create(assignments, self._name, gen_config)
 
         exec_tag: v8.exec_tag.GPU | None = None
         if target.is_gpu():
@@ -628,6 +799,11 @@ class Sweep(CustomGenerator):
             key=lambda fi: fi.field.name,
         )
 
+        advance_lattices: tuple[v8.Lattice, ...] = tuple(
+            cast(v8.Lattice, all_fields[lat.name].entity)
+            for lat in sorted(self._lattice_advancements, key=lambda f: f.name)
+        )
+
         props_builder = PropertiesContainerBuilder()
 
         parameters = khandle.scalar_parameters
@@ -640,33 +816,49 @@ class Sweep(CustomGenerator):
             blockforest_ptr = props_builder.add_blockforest_shared_ptr()
 
         vector_groups = combine_vectors(parameters)
+        timestep_extractions = extract_lattice_timesteps(
+            parameters,
+            tuple(
+                cast(V8FieldInfo, fi)
+                for fi in block_fields
+                if isinstance(fi.field, lattice.Lattice)
+            ),
+        )
 
         for fi in block_fields:
-            constraints: tuple[PropertyConstraint, ...]
-            if isinstance(fi, V8FieldInfo) and isinstance(fi.field, TensorField):
-                assert isinstance(fi.entity, v8.Field)
+            constraints: list[PropertyConstraint] = []
+            if isinstance(fi, V8FieldInfo):
+                if isinstance(fi.field, TensorField) and fi.field.ghost_layers > 0:
+                    assert isinstance(fi.entity, v8.Field)
 
-                expected_layout = (
-                    Layout.fzyx if fi.field.layout == MemoryLayout.FZYX else Layout.zyxf
-                )
+                    constraints.append(
+                        PropertyConstraint.at_least(
+                            fi.entity.numGhostLayers(),
+                            str(fi.field.ghost_layers),
+                            f"Invalid number of ghost layers on field {fi.field.name}. "
+                            f"Expected at least {fi.field.ghost_layers}",
+                        )
+                    )
 
-                constraints = (
-                    PropertyConstraint.equals(
-                        fi.entity.numGhostLayers(),
-                        str(fi.field.ghost_layers),
-                        f"Invalid number of ghost layers on field {fi.field.name}. Expected {fi.field.ghost_layers}",
-                    ),
-                    PropertyConstraint.equals(
-                        fi.entity.layout(),
-                        expected_layout,
-                        f"Invalid memory layout of field {fi.field.name}. Expected {expected_layout}",
-                    ),
-                )
-            else:
-                constraints = ()
+                if isinstance(fi.field, TensorField | lattice.Lattice):
+                    assert isinstance(fi.entity, v8.FieldVariant)
+
+                    expected_layout = (
+                        Layout.fzyx
+                        if fi.field.layout == MemoryLayout.FZYX
+                        else Layout.zyxf
+                    )
+
+                    constraints.append(
+                        PropertyConstraint.equals(
+                            fi.entity.layout(),
+                            expected_layout,
+                            f"Invalid memory layout of field {fi.field.name}. Expected {expected_layout}",
+                        )
+                    )
 
             props_builder.add_property(
-                fi.entity, setter=False, getter=True, constraints=constraints
+                fi.entity, setter=False, getter=True, constraints=tuple(constraints)
             )
 
         for s in sorted(parameters, key=lambda p: p.name):
@@ -679,7 +871,7 @@ class Sweep(CustomGenerator):
         property_cache_ref = props_struct(ref=True).bind(f"this->{property_cache}")
 
         def render_runmethod(
-            ci: CellInterval | None = None, generate_swap: bool = True
+            ci: CellInterval | None = None, generate_post_ops: bool = True
         ):
             return [
                 #   Get IDs from class
@@ -699,6 +891,11 @@ class Sweep(CustomGenerator):
                     sfg.map_field(fi.field, fi.with_cell_interval(ci))
                     for fi in all_fields.values()
                     if isinstance(fi, DomainFieldInfo)
+                ),
+                #   Get timesteps for all lattices
+                *(
+                    sfg.init(ts)(lat.timestep(block.deref()))
+                    for lat, ts in timestep_extractions.items()
                 ),
                 #   Extract indexing information from field view for all remaining fields
                 *(
@@ -731,13 +928,19 @@ class Sweep(CustomGenerator):
                 *(blockforest_params.render_extractions(sfg, ci)),
                 #   Invoke the kernel
                 ker_invocation,
-                #   Perform field swaps
+                #   Perform post-operations: field swaps and lattice advancement
                 *(
-                    (
-                        shadows_cache.perform_swap(orig_name, shadow_info)
-                        for orig_name, shadow_info in swaps.items()
+                    chain(
+                        (
+                            shadows_cache.perform_swap(orig_name, shadow_info)
+                            for orig_name, shadow_info in swaps.items()
+                        ),
+                        (
+                            sfg.expr("{};", lat.advance(block.deref()))
+                            for lat in advance_lattices
+                        ),
                     )
-                    if generate_swap
+                    if generate_post_ops
                     else ()
                 ),
             ]
@@ -764,22 +967,22 @@ class Sweep(CustomGenerator):
                 ),
             ]
 
-            if not self.sparse:
+            if not is_sparse:
                 ci_var = CellInterval(const=True, ref=True).var("ci")
                 runmethods.append(
                     sfg.method("runOnCellInterval")(
-                        *render_runmethod(ci_var, generate_swap=False)
+                        *render_runmethod(ci_var, generate_post_ops=False)
                     ).params(block, ci_var, (exec_tag, default_exec_tag))
                 )
 
         else:
             runmethods = [sfg.method("operator()")(*render_runmethod())]
 
-            if not self.sparse:
+            if not is_sparse:
                 ci_var = CellInterval(const=True, ref=True).var("ci")
                 runmethods.append(
                     sfg.method("runOnCellInterval")(
-                        *render_runmethod(ci_var, generate_swap=False)
+                        *render_runmethod(ci_var, generate_post_ops=False)
                     )
                 )
 
@@ -805,11 +1008,20 @@ class Sweep(CustomGenerator):
         class GenClassWrapper(GeneratedClassWrapperBase):
             _class = cast(SfgClass, gen_class)
 
+        self._kernel_handle = khandle
         self._generated_class = GenClassWrapper
         self._properties_container = props_struct
 
     #   CODE-GENERATION RESULTS
     #   These properties are only available after the sweep was generated
+
+    @property
+    def kernel_handle(self) -> SfgKernelHandle:
+        if self._kernel_handle is None:
+            raise AttributeError(
+                "Sweep kernel is unavailable - code was not yet generated"
+            )
+        return self._kernel_handle
 
     @property
     def generated_class(self) -> type[GeneratedClassWrapperBase]:

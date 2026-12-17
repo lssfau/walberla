@@ -28,45 +28,50 @@
 /**
  * @defgroup MemoryTags Memory Tags
  * @ingroup v8core-memory
- * @brief Control allocation and placement of buffers between host and accelerator memory spaces.
+ * @brief Control allocation and placement of buffers between host and
+ * accelerator memory spaces.
  *
- * The *memory tag* protocol is used by all memory-managing simulation data structures of the V8 core library.
- * It is a compile-time protocol where the desired memory semantics are communicated to a class by passing a *memory
+ * The *memory tag* protocol is used by all memory-managing simulation data
+ * structures of the V8 core library. It is a compile-time protocol where the
+ * desired memory semantics are communicated to a class by passing a *memory
  * tag* as a template parameter.
- * 
- * Each memory tag specifies whether the allocated memory is accessible from the host and/or the device 
- * via two compile-time boolean flags: `isHostAccessible` and `isDeviceAccessible`.
- * 
+ *
+ * Each memory tag specifies whether the allocated memory is accessible from the
+ * host and/or the device via two compile-time boolean flags: `isHostAccessible`
+ * and `isDeviceAccessible`.
+ *
  * Depending on waLBerla's build settings, different memory tags are available.
  */
 
-namespace walberla::v8
-{
-namespace memory
-{
+namespace walberla::v8 {
+namespace memory {
 
-namespace memtag
-{
+namespace memtag {
+
+#if defined(WALBERLA_BUILD_WITH_GPU_SUPPORT)
+static constexpr bool has_gpu{true};
+#else
+static constexpr bool has_gpu{false};
+#endif
 
 /**
  * @brief Common base class for all memory tags.
  */
-struct _mem_tag
-{};
+struct _mem_tag {};
 
 /**
  * @brief Standard pageable host memory.
  * @ingroup MemoryTags
  *
- * Represents CPU memory without alignment requirements, as provided by `std::allocator`.
+ * Represents CPU memory without alignment requirements, as provided by
+ * `std::allocator`.
  *
- * @note `stdmem` is mostly meant for debugging and testing purposes. For actual CPU simulation,
- *       prefer aligned host memory via `memtag::host`.
+ * @note `stdmem` is mostly meant for debugging and testing purposes. For actual
+ * CPU simulation, prefer aligned host memory via `memtag::host`.
  */
-struct stdmem : public _mem_tag
-{
-    static constexpr bool isHostAccessible = true;
-    static constexpr bool isDeviceAccessible = false;
+struct stdmem : public _mem_tag {
+  static constexpr bool isHostAccessible = true;
+  static constexpr bool isDeviceAccessible = false;
 };
 inline stdmem stdmem_v;
 
@@ -74,12 +79,12 @@ inline stdmem stdmem_v;
  * @brief Aligned pageable host memory.
  * @ingroup MemoryTags
  *
- * Represents CPU memory aligned according to the specific alignment requirements of the target architecture.
+ * Represents CPU memory aligned according to the specific alignment
+ * requirements of the target architecture.
  */
-struct host : public _mem_tag
-{
-    static constexpr bool isHostAccessible = true;
-    static constexpr bool isDeviceAccessible = false;
+struct host : public _mem_tag {
+  static constexpr bool isHostAccessible = true;
+  static constexpr bool isDeviceAccessible = false;
 };
 inline host host_v;
 
@@ -88,10 +93,9 @@ inline host host_v;
  * @ingroup MemoryTags
  *
  */
-struct unified : public _mem_tag
-{
-    static constexpr bool isHostAccessible = true;
-    static constexpr bool isDeviceAccessible = true;
+struct unified : public _mem_tag {
+  static constexpr bool isHostAccessible = true;
+  static constexpr bool isDeviceAccessible = true;
 };
 inline unified unified_v;
 
@@ -99,10 +103,9 @@ inline unified unified_v;
  * @brief Memory tag indicating GPU device memory.
  * @ingroup MemoryTags
  */
-struct device : public _mem_tag
-{
-    static constexpr bool isHostAccessible = false;
-    static constexpr bool isDeviceAccessible = true;
+struct device : public _mem_tag {
+  static constexpr bool isHostAccessible = false;
+  static constexpr bool isDeviceAccessible = true;
 };
 inline device device_v;
 
@@ -110,17 +113,17 @@ inline device device_v;
  * @brief Memory tag indicating pinned (page-locked) host memory.
  * @ingroup MemoryTags
  */
-struct pinned : public _mem_tag
-{
-    static constexpr bool isHostAccessible = true;
-    static constexpr bool isDeviceAccessible = false;
+struct pinned : public _mem_tag {
+  static constexpr bool isHostAccessible = true;
+  static constexpr bool isDeviceAccessible = false;
 };
 inline pinned pinned_v;
 
 /**
- * @brief Automatically select a memory tag according to the current build configuration
+ * @brief Automatically select a memory tag according to the current build
+ * configuration
  * @ingroup MemoryTags
- * 
+ *
  * Select a memory tag according to the build configuration:
  *  - If CUDA or HIP are enabled, use `unified` memory
  *  - If no GPU language is enabled, use `host` memory
@@ -128,7 +131,7 @@ inline pinned pinned_v;
 using automatic =
 #if defined(WALBERLA_BUILD_WITH_CUDA) || defined(WALBERLA_BUILD_WITH_HIP)
     unified;
-#else 
+#else
     host;
 #endif
 
@@ -138,12 +141,11 @@ using automatic =
  * @brief Concept identifying memory tag types.
  * @ingroup MemoryTags
  */
-template< typename T >
-concept MemTag = std::derived_from< T, memtag::_mem_tag > &&
-    requires {
-        { T::isHostAccessible   } -> std::same_as<const bool&>;
-        { T::isDeviceAccessible } -> std::same_as<const bool&>;
-    };
+template <typename T>
+concept MemTag = std::derived_from<T, memtag::_mem_tag> && requires {
+  { T::isHostAccessible } -> std::same_as<const bool &>;
+  { T::isDeviceAccessible } -> std::same_as<const bool &>;
+};
 
 } // namespace memory
 

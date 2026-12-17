@@ -18,6 +18,7 @@ import sympy as sp
 
 from pystencils import Assignment, AssignmentCollection, DEFAULTS
 import pystencils.flow as psflow
+from pystencils.flow.dialects import Dialect, DialectsContext
 from pystencils.simp.assignment_collection import SymbolGen
 
 from pystencilssfg import SfgComposer
@@ -30,7 +31,14 @@ from ..api import (
     IBlockPtr,
     CellInterval,
 )
-from ..symbolic import domain, domain_cell_bb, block, block_cell_bb, cell
+
+
+class BlockforestDialect(Dialect):
+    @classmethod
+    def preprocess(
+        cls, graph: psflow.Flowgraph, dc: DialectsContext
+    ) -> psflow.Flowgraph:
+        return BlockforestParamExtraction._process_flowgraph(graph)
 
 
 class BlockforestParamExtraction:
@@ -107,6 +115,8 @@ class BlockforestParamExtraction:
 
     def filter_params(self, params: set[SfgVar]) -> tuple[set[SfgVar], bool]:
         params_filtered = set()
+
+        from ..symbolic import domain, domain_cell_bb, block, block_cell_bb, cell
 
         def get_mapping(param: SfgVar, coord: int):
             #   The actual extractions are modelled as lambdas

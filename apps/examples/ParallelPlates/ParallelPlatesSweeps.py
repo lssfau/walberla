@@ -14,13 +14,13 @@
 from dataclasses import replace
 
 from lbmpy import (
-    LBStencil,
-    Stencil,
     LBMConfig,
     Method,
     ForceModel,
 )
-from lbmpy.boundaries import NoSlip, UBB
+from lbmpy.velocityspace import D3Q19
+from lbmpy.lattice import Lattice, Collide, SetEquilibrium, ExportMacroscopics
+from lbmpy.lattice.boundary import BoundaryOperators
 from lbmpy import relaxation_rate_from_lattice_viscosity
 
 import sympy as sp
@@ -31,7 +31,6 @@ from pystencilssfg import SourceFileGenerator
 from sweepgen import Sweep, get_build_config
 from sweepgen.boundaries import SparseBoundary
 from sweepgen.symbolic import cell, domain
-from sweepgen.prefabs import LbmBulk
 
 from sweepgen.build_config import DEBUG
 
@@ -42,8 +41,11 @@ with SourceFileGenerator(keep_unknown_argv=True) as sfg:
     Sweep.use_v8core_fields()
     cfg = get_build_config(sfg)
 
-    stencil = LBStencil(Stencil.D3Q19)
+    stencil = D3Q19()
     nu, u_max, rho = sp.symbols("nu, u_max, rho")
+    f = Lattice("f", stencil, layout="fzyx", dtype="double")
+    density = ps.grids.TensorField("density", stencil.D, (), layout="fzyx", dtype="double")
+    velocity = ps.grids.TensorField("velocity", stencil.D, (stencil.D,), layout="fzyx", dtype="double")
 
     base_lbm_config = LBMConfig(
         stencil=stencil,
@@ -63,10 +65,19 @@ with SourceFileGenerator(keep_unknown_argv=True) as sfg:
             force=(a_x * rho, 0, 0),
         )
 
-        lbm_bulk = LbmBulk(sfg, "LBM", lbm_config)
-        sfg.generate(lbm_bulk)
+        collide = Collide(f, lbm_config)
+        collide_sweep = sg.Sweep(collide, name="StreamCollide")
+        collide_sweep.advance_lattice(f)
 
-        rho, u = lbm_bulk.rho, lbm_bulk.u
+        sfg.generate(collide_sweep)
+        sfg.generate(
+            sg.Sweep(SetEquilibrium(f, collide.method, density, velocity), name="SetEquilibrium")
+        )
+        sfg.generate(
+            sg.Sweep(
+                ExportMacroscopics(f, collide.method, density, velocity), name="ExportMacroscopics"
+            )
+        )
 
         @sg.flow.generate_sweep(sfg)
         def SetAnalyticalSolution(_eq):
@@ -74,10 +85,10 @@ with SourceFileGenerator(keep_unknown_argv=True) as sfg:
 
             _eq.let[r] = sp.Abs(cell.z() - R)
 
-            _eq.store[rho()] = 1
-            _eq.store[u(0)] = a_x / (2 * nu) * (R**2 - r**2)
-            _eq.store[u(1)] = 0
-            _eq.store[u(2)] = 0
+            _eq.store[density()] = 1
+            _eq.store[velocity(0)] = a_x / (2 * nu) * (R**2 - r**2)
+            _eq.store[velocity(1)] = 0
+            _eq.store[velocity(2)] = 0
 
         @sg.flow.generate_sweep(sfg)
         def VelocityErrorLmax(_eq):
@@ -86,21 +97,30 @@ with SourceFileGenerator(keep_unknown_argv=True) as sfg:
 
             _eq.let[r] = sp.Abs(cell.z() - R)
             _eq.let[ux] = a_x / (2 * nu) * (R**2 - r**2)
-            _eq.reduce[error_ux, "max"] = sp.Abs(u(0) - ux)
+            _eq.reduce[error_ux, "max"] = sp.Abs(velocity(0) - ux)
 
     #   Setup for Couette Flow
     with sfg.namespace("Couette"):
-        lbm_bulk = LbmBulk(sfg, "LBM", base_lbm_config)
-        sfg.generate(lbm_bulk)
+        collide = Collide(f, base_lbm_config)
+        collide_sweep = sg.Sweep(collide, name="StreamCollide")
+        collide_sweep.advance_lattice(f)
 
-        rho, u = lbm_bulk.rho, lbm_bulk.u
+        sfg.generate(collide_sweep)
+        sfg.generate(
+            sg.Sweep(SetEquilibrium(f, collide.method, density, velocity), name="SetEquilibrium")
+        )
+        sfg.generate(
+            sg.Sweep(
+                ExportMacroscopics(f, collide.method, density, velocity), name="ExportMacroscopics"
+            )
+        )
 
         @sg.flow.generate_sweep(sfg)
         def SetAnalyticalSolution(_eq):
-            _eq.store[rho()] = 1
-            _eq.store[u(0)] = u_max * cell.z() / domain.z_max()
-            _eq.store[u(1)] = 0
-            _eq.store[u(2)] = 0
+            _eq.store[density()] = 1
+            _eq.store[velocity(0)] = u_max * cell.z() / domain.z_max()
+            _eq.store[velocity(1)] = 0
+            _eq.store[velocity(2)] = 0
 
         @sg.flow.generate_sweep(sfg)
         def VelocityErrorLmax(_eq):
@@ -108,21 +128,12 @@ with SourceFileGenerator(keep_unknown_argv=True) as sfg:
             error_ux = ps.TypedSymbol("error_ux", ps.DynamicType.NUMERIC_TYPE)
 
             _eq.let[ux] = u_max * cell.z() / domain.z_max()
-            _eq.reduce[error_ux, "max"] = sp.Abs(u(0) - ux)
+            _eq.reduce[error_ux, "max"] = sp.Abs(velocity(0) - ux)
 
     #   Boundary Conditions
 
-    noSlip = SparseBoundary(NoSlip(name="NoSlip"), lbm_bulk.lb_method, lbm_bulk.pdfs)
-    sfg.generate(noSlip)
+    bcs = BoundaryOperators(f, collide.method)
+    sfg.generate(sg.LinkwiseSweep(bcs.hbb(name="NoSlip")))
 
     wall_velocity = (u_max, 0, 0)
-    ubb = SparseBoundary(
-        UBB(
-            wall_velocity,
-            name="UBB",
-            data_type=cfg.default_dtype.c_string(),
-        ),
-        lbm_bulk.lb_method,
-        lbm_bulk.pdfs,
-    )
-    sfg.generate(ubb)
+    sfg.generate(sg.LinkwiseSweep(bcs.hbb(wall_velocity, name="UBB")))

@@ -11,12 +11,9 @@
 # You should have received a copy of the GNU General Public License along
 # with waLBerla (see COPYING.txt). If not, see <http://www.gnu.org/licenses/>.
 
-from lbmpy import (
-    LBStencil,
-    Stencil,
-    LBMConfig,
-    Method,
-)
+from lbmpy import LBMConfig, Method
+from lbmpy.lattice import Lattice, Collide, SetEquilibrium, ExportMacroscopics
+from lbmpy.velocityspace import D3Q19
 
 import sympy as sp
 import pystencils as ps
@@ -25,7 +22,6 @@ from pystencilssfg import SourceFileGenerator
 import sweepgen as sg
 from sweepgen.build_config import DEBUG
 from sweepgen.symbolic import cell
-from sweepgen.prefabs import LbmBulk
 
 DEBUG.use_cpu_default()
 
@@ -36,7 +32,13 @@ with SourceFileGenerator() as sfg:
 
     cfg = sg.get_build_config(sfg)
 
-    stencil = LBStencil(Stencil.D3Q19)
+    stencil = D3Q19()
+    f = Lattice("f", stencil, layout="fzyx", dtype="double")
+    rho = ps.grids.TensorField("rho", stencil.D, (), layout="fzyx", dtype="double")
+    u = ps.grids.TensorField(
+        "u", stencil.D, (stencil.D,), layout="fzyx", dtype="double", ghost_layers=1
+    )
+
     lbm_config = LBMConfig(
         stencil=stencil,
         method=Method.SRT,
@@ -44,10 +46,18 @@ with SourceFileGenerator() as sfg:
         relaxation_rate=sp.Symbol("omega"),
     )
 
-    lbm_bulk = LbmBulk(sfg, "LBM", lbm_config)
-    sfg.generate(lbm_bulk)
+    with sfg.namespace("LBM"):
+        collide = Collide(f, lbm_config)
+        collide_sweep = sg.Sweep(collide, name="StreamCollide")
+        collide_sweep.advance_lattice(f)
 
-    rho, u = lbm_bulk.rho, lbm_bulk.u
+        sfg.generate(collide_sweep)
+
+        set_eq = sg.Sweep(SetEquilibrium(f, collide.method, rho, u), name="SetEquilibrium")
+        sfg.generate(set_eq)
+
+        export_macros = sg.Sweep(ExportMacroscopics(f, collide.method, rho, u), name="ExportMacroscopics")
+        sfg.generate(export_macros)
 
     #   Initial State
 
@@ -80,7 +90,9 @@ with SourceFileGenerator() as sfg:
     @sg.flow.generate_sweep(sfg)
     def ComputeVorticity(_eq):
         dvx, duy = sp.symbols("dvx, duy")
-        vorticity = ps.grids.TensorField("vorticity", stencil.D, (), dtype=cfg.default_dtype, layout="fzyx", ghost_layers=1)
+        vorticity = ps.grids.TensorField(
+            "vorticity", stencil.D, (), dtype=cfg.default_dtype, layout="fzyx"
+        )
 
         _eq.let[dvx] = (u[1, 0, 0](1) - u[-1, 0, 0](1)) / (2 * cell.dx())
         _eq.let[duy] = (u[0, 1, 0](0) - u[0, -1, 0](0)) / (2 * cell.dy())

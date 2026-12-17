@@ -32,9 +32,13 @@
  * ```
  */
 
+ // IWYU pragma: begin_exports
+
 #include "./halo_exchange/HaloExchange.hpp"
 #include "./halo_exchange/LegacyCpuScheme.hpp"
 #include "./halo_exchange/LegacyGpuScheme.hpp"
 
 #include "./halo_exchange/fields/GenericFieldPackInfos.hpp"
 #include "./halo_exchange/fields/PackInfoSelection.hpp"
+
+// IWYU pragma: end_exports

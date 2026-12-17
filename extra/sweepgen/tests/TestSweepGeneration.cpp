@@ -103,9 +103,9 @@ void testV8Fields()
    auto blocks = blockforest::createUniformBlockGrid(1, 1, 1, 16, 16, 16, 1.0, true);
 
    {
-      const memory::Field< double, 3, memtag::host > f{ *blocks };
-      const memory::Field< double, 1, memtag::host > g{ *blocks };
-      const memory::Field< double, 1, memtag::host > gDesired{ *blocks };
+      const memory::Field< double, 3, memtag::host > f{ *blocks, 0 };
+      const memory::Field< double, 1, memtag::host > g{ *blocks, 0 };
+      const memory::Field< double, 1, memtag::host > gDesired{ *blocks, 0 };
 
       gen::TestExperimentalFields::InitializeF initF{ blocks, f };
       gen::TestExperimentalFields::PointwiseSum pointwiseSum{ f, g };
