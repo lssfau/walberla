@@ -17,6 +17,8 @@ function( walberla_v8_add_tests TEST_EXECUTABLE )
     endforeach()
 endfunction()
 
+add_subdirectory( data )
 add_subdirectory( memory )
 add_subdirectory( halo_exchange )
 add_subdirectory( sweep )
+add_subdirectory( boltzmann )

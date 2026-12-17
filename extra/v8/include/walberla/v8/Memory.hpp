@@ -32,9 +32,13 @@
  * ```
  */
 
+// IWYU pragma: begin_exports
+
 #include "./memory/BufferSystem.hpp"
 #include "./memory/Field.hpp"
 #include "./memory/FieldVtkExport.hpp"
 #include "./memory/Memcpy.hpp"
 #include "./memory/MemoryTags.hpp"
 #include "./memory/MemoryTraits.hpp"
+
+// IWYU pragma: end_exports

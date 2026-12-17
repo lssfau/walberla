@@ -72,7 +72,7 @@ def sweep(
 
     def decorate(func: Callable[[EquationsBlockBuilder], None]) -> Sweep:
         eqblock = block(preds=preds, name=name)(func)
-        return Sweep(eqblock.name, eqblock, config=config)
+        return Sweep(eqblock, config=config)
 
     if func is None:
         return decorate

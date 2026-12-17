@@ -20,4 +20,8 @@
 
 #pragma once
 
+// IWYU pragma: begin_exports
+
 #include "./testing/Testutils.hpp"
+
+// IWYU pragma: end_exports

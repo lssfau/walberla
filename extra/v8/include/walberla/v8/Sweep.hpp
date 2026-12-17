@@ -32,7 +32,12 @@
  * ```
  */
 
+// IWYU pragma: begin_exports
+
 #include "./sweep/DomainSlices.hpp"
 #include "./sweep/ExecutionTags.hpp"
 #include "./sweep/SparseIndexList.hpp"
 #include "./sweep/Sweeper.hpp"
+
+// IWYU pragma: end_exports
+

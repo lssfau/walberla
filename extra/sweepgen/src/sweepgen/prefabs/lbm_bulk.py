@@ -168,10 +168,10 @@ class LbmBulk(CustomGenerator):
     def generate(self, sfg: SfgComposer) -> None:
         with sfg.namespace(self._name):
             stream_collide_sweep = Sweep(
-                "StreamCollide", self._update_rule, self._gen_config
+                "StreamCollide", self._update_rule, config=self._gen_config
             )
             stream_collide_sweep.swap_fields(self._pdfs, self._pdfs_tmp)
             sfg.generate(stream_collide_sweep)
 
-            init_sweep = Sweep("InitPdfs", self._init_rule, self._gen_config)
+            init_sweep = Sweep("InitPdfs", self._init_rule, config=self._gen_config)
             sfg.generate(init_sweep)

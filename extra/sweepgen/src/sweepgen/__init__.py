@@ -13,6 +13,7 @@
 
 from .api import real_t, Vector3, GhostLayerFieldPtr, glfield, IBlockPtr
 from .sweep import Sweep
+from .linkwise_sweep import LinkwiseSweep
 from .build_config import WalberlaBuildConfig, get_build_config
 from . import flow
 
@@ -23,6 +24,7 @@ __all__ = [
     "glfield",
     "IBlockPtr",
     "Sweep",
+    "LinkwiseSweep",
     "WalberlaBuildConfig",
     "get_build_config",
     "flow",

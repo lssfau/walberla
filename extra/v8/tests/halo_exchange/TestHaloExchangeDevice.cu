@@ -132,7 +132,7 @@ void testDeviceFieldPackInfo()
                                                      true,
                                                      /* periodic */ true, true, true);
 
-   FieldType f{ *blocks };
+   FieldType f{ *blocks, 1 };
 
    auto he = HaloExchange::create< stencil::D3Q6, memtag::device >(blocks) //
                 .sync(f)

@@ -65,9 +65,9 @@ namespace FlowAroundSphere
         auto dx = blocks->dx();
         auto domainAABB = blocks->getDomain();
         WALBERLA_LOG_INFO_ON_ROOT("dx " << dx << " domain " << domainAABB)
-        PdfField_T pdfs{ *blocks };
-        ScalarField_T rho{ *blocks };
-        VectorField_T u{ *blocks };
+        PdfField_T pdfs{ *blocks, 1 };
+        ScalarField_T rho{ *blocks, 0 };
+        VectorField_T u{ *blocks, 0 };
         
         Config::BlockHandle simParams = config->getBlock("Parameters");
         const real_t reynoldsNumber{ simParams.getParameter< real_t >("re") };

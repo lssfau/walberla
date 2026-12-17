@@ -18,12 +18,17 @@ import inspect
 from pystencils import TypedSymbol, DynamicType, tcast
 from pystencils.defaults import DEFAULTS
 
+from .core.blockforest_extraction import BlockforestDialect
+
 
 def expandable(name: str):
     def wrap(expansion_func):
         nargs = len(inspect.signature(expansion_func).parameters)
         return sp.Function(
-            name, nargs=nargs, expansion_func=staticmethod(expansion_func)
+            name,
+            nargs=nargs,
+            expansion_func=staticmethod(expansion_func),
+            psflow_dialect=BlockforestDialect,
         )
 
     return wrap
@@ -216,9 +221,7 @@ class CellCoordinates:
     def x():
         """X coordinate of the current cell's center in the global coordinate system"""
         return BlockCoordinates.aabb_min[0] + CellCoordinates.cell_extents[0] * (
-            tcast.as_numeric(
-                block.ci_min[0] + DEFAULTS.spatial_counters[0]
-            )
+            tcast.as_numeric(block.ci_min[0] + DEFAULTS.spatial_counters[0])
             + sp.Rational(1, 2)
         )
 
@@ -227,9 +230,7 @@ class CellCoordinates:
     def y():
         """Y coordinate of the current cell's center in the global coordinate system"""
         return BlockCoordinates.aabb_min[1] + CellCoordinates.cell_extents[1] * (
-            tcast.as_numeric(
-                block.ci_min[1] + DEFAULTS.spatial_counters[1]
-            )
+            tcast.as_numeric(block.ci_min[1] + DEFAULTS.spatial_counters[1])
             + sp.Rational(1, 2)
         )
 
@@ -238,9 +239,7 @@ class CellCoordinates:
     def z():
         """Z coordinate of the current cell's center in the global coordinate system"""
         return BlockCoordinates.aabb_min[2] + CellCoordinates.cell_extents[2] * (
-            tcast.as_numeric(
-                block.ci_min[2] + DEFAULTS.spatial_counters[2]
-            )
+            tcast.as_numeric(block.ci_min[2] + DEFAULTS.spatial_counters[2])
             + sp.Rational(1, 2)
         )
 

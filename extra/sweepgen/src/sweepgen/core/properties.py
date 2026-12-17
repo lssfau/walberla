@@ -42,6 +42,10 @@ class PropertyConstraint:
     def equals(a: ExprLike, b: ExprLike, msg: str):
         return PropertyConstraint(AugExpr.format("{} == {}", a, b), msg)
 
+    @staticmethod
+    def at_least(a: ExprLike, b: ExprLike, msg: str):
+        return PropertyConstraint(AugExpr.format("{} >= {}", a, b), msg)
+
     def render(self, sfg: SfgComposer) -> SfgSequence:
         return sfg.seq(
             sfg.branch(sfg.expr("!({})", self.condition))(

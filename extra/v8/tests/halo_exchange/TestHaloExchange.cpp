@@ -113,7 +113,7 @@ void testHostFieldPackInfo()
                                                      true,
                                                      /* periodic */ true, true, true);
 
-   FieldType f{ *blocks };
+   FieldType f{ *blocks, 1 };
 
    auto he = HaloExchange::create< stencil::D3Q6, memtag::stdmem >(blocks) //
                 .sync(f)

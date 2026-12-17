@@ -121,7 +121,7 @@ class SparseBoundary(CustomGenerator):
             bc.render_link_struct(sfg)
 
         #   Prepare sweep
-        bc_sweep = Sweep(self._name, bc_asm, bc_cfg)
+        bc_sweep = Sweep(self._name, bc_asm, config=bc_cfg)
 
         #   Emit code
         sfg.generate(bc_sweep)

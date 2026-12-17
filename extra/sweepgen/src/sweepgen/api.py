@@ -6,7 +6,7 @@ from __future__ import annotations
 from typing import cast
 
 from pystencils import Field, DynamicType, FieldType, Target
-from pystencils.grids import TensorField
+from pystencils.grids import TensorField, SparseVector
 from pystencils.types import (
     UserTypeSpec,
     create_type,
@@ -27,6 +27,9 @@ from pystencilssfg.lang import (
 from pystencilssfg.lang.types import CppTypeFactory, CppType
 from pystencilssfg.lang.cpp import std
 
+from lbmpy.velocityspace.standardstencils import StandardStencil
+import lbmpy.lattice as lattice
+
 real_t = PsCustomType("walberla::real_t")
 cell_idx_t = PsCustomType("walberla::cell_idx_t")
 uint_t = PsCustomType("walberla::uint_t")
@@ -41,7 +44,9 @@ class _PlainCppClass(AugExpr):
 
 
 class Vector2(AugExpr, SupportsVectorExtraction):
-    _template = cpptype("walberla::Vector2< {element_type} >", "walberla/core/math/Vector2.h")
+    _template = cpptype(
+        "walberla::Vector2< {element_type} >", "walberla/core/math/Vector2.h"
+    )
 
     def __init__(
         self, element_type: UserTypeSpec, const: bool = False, ref: bool = False
@@ -58,7 +63,9 @@ class Vector2(AugExpr, SupportsVectorExtraction):
 
 
 class Vector3(AugExpr, SupportsVectorExtraction):
-    _template = cpptype("walberla::Vector3< {element_type} >", "walberla/core/math/Vector3.h")
+    _template = cpptype(
+        "walberla::Vector3< {element_type} >", "walberla/core/math/Vector3.h"
+    )
 
     def __init__(
         self, element_type: UserTypeSpec, const: bool = False, ref: bool = False
@@ -135,7 +142,9 @@ Layout.zyxf = Layout().bind("walberla::field::Layout::zyxf")
 
 
 class BlockDataID(_PlainCppClass):
-    _type = cpptype("walberla::BlockDataID", "walberla/domain_decomposition/BlockDataID.h")
+    _type = cpptype(
+        "walberla::BlockDataID", "walberla/domain_decomposition/BlockDataID.h"
+    )
 
 
 class IBlock(_PlainCppClass):
@@ -167,7 +176,8 @@ class SharedPtr(CppClass):
 
 class StructuredBlockForest(AugExpr):
     typename = cpptype(
-        "walberla::StructuredBlockForest", "walberla/blockforest/StructuredBlockForest.h"
+        "walberla::StructuredBlockForest",
+        "walberla/blockforest/StructuredBlockForest.h",
     )
 
     def __init__(self, ref: bool = True, const: bool = False):
@@ -457,14 +467,13 @@ class SparseIndexList(AugExpr):
 
     @staticmethod
     def from_field(
-        field: Field,
+        field: Field | SparseVector,
         target: Target | None = None,
         const: bool = False,
         ref: bool = False,
     ):
-        if (
-            not isinstance(field.dtype, PsStructType)
-            or field.field_type != FieldType.INDEXED
+        if not isinstance(field.dtype, PsStructType) or (
+            isinstance(field, Field) and field.field_type != FieldType.INDEXED
         ):
             raise ValueError(
                 "Can only create instances of SparseIndexList from index fields holding structures."
@@ -808,3 +817,90 @@ class v8:
             return v8.Field(element_type, f_size, memtag_t, const=const, ref=ref).var(
                 field.name
             )
+
+    class Lattice(AugExpr):
+        def __init__(
+            self,
+            element_type: PsType,
+            stencil: StandardStencil,
+            memtag_t: PsType,
+            const: bool = False,
+            ref: bool = False,
+        ):
+            if not isinstance(stencil, StandardStencil):
+                raise ValueError(
+                    "Only standard stencils are supported by `v8::boltzmann::Lattice`"
+                )
+
+            if stencil.ordering != "walberla":
+                raise ValueError("Stencil ordering must be `walberla`!")
+
+            stencil_name = stencil.name.upper()
+
+            template = cpptype(
+                "walberla::v8::boltzmann::Lattice< {TElement}, {TStencil}, {TMemTag} >",
+                [
+                    "walberla/v8/boltzmann/Lattice.hpp",
+                    f"walberla/stencil/{stencil_name}.h",
+                ],
+            )
+
+            dtype = template(
+                TElement=element_type,
+                TStencil=f"walberla::stencil::{stencil_name}",
+                TMemTag=memtag_t,
+                const=const,
+                ref=ref,
+            )
+
+            self._element_type = element_type
+            self._stencil = stencil
+            self._memtag_t = memtag_t
+
+            super().__init__(dtype)
+
+        def bufferViewType(
+            self, const: bool = False, ref: bool = False
+        ) -> v8.BufferView:
+            return v8.BufferView(
+                self._element_type, 4, self._memtag_t, const=const, ref=ref
+            )
+
+        def bufferSystem(self) -> v8.BufferSystem:
+            return v8.BufferSystem(self._element_type, 4, self._memtag_t).bind(
+                "{}.bufferSystem()", self
+            )
+
+        def numGhostLayers(self) -> AugExpr:
+            return AugExpr.format("{}.numGhostLayers()", self)
+
+        def layout(self) -> AugExpr:
+            return AugExpr.format("{}.layout()", self)
+
+        def timestep(self, block: IBlock) -> AugExpr:
+            return AugExpr.format("{}.timestep({})", self, block)
+
+        def advance(self, block: IBlock) -> AugExpr:
+            return AugExpr.format("{}.advance({})", self, block)
+
+        @staticmethod
+        def from_lattice(
+            lattice: lattice.Lattice,
+            memtag_t: PsType,
+            const: bool = False,
+            ref: bool = False,
+        ) -> v8.Lattice:
+            """Create an `walberla::v8::boltzmann::Lattice` instance from an lbmpy Lattice object"""
+
+            if isinstance(lattice.dtype, DynamicType):
+                raise ValueError(
+                    "Cannot map dynamically typed lattices to walberla::v8::Lattice"
+                )
+
+            element_type = lattice.dtype
+
+            return v8.Lattice(
+                element_type, lattice.stencil, memtag_t, const=const, ref=ref
+            ).var(lattice.name)
+
+    FieldVariant = Field | Lattice

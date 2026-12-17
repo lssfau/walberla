@@ -60,7 +60,7 @@ struct FullyPeriodic
 
       ScalarField_T rho{ *blocks, 0UL, real_c(1.0) };
       VectorField_T u{ *blocks, 0UL, real_c(0.0) };
-      PdfField_T pdfs{ *blocks };
+      PdfField_T pdfs{ *blocks, 1UL };
 
       const Vector3< double > force{ 0.005, 0., 0. };
       const double omega{ 1.0 };

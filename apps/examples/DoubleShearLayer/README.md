@@ -45,7 +45,7 @@ The preamble of the scripts imports all required functions and classes
 from the pycodegen packages and SweepGen:
 
 \skip import
-\until LbmBulk
+\until from sweepgen.symbolic import cell
 
 Next, we open the code generation manager, enable the `walberla::v8` field classes, and set the namespace:
 
@@ -62,19 +62,29 @@ The application will comprise three numerical components:
 
 #### LBM Bulk Dynamics
 
-We start by defining the lattice Boltzmann method using lbmpy's configuration
-API. We pass this to the `LbmBulk` prefab to generate the sweeps for the bulk dynamics:
+We start by defining the lattice Boltzmann method using lbmpy.
+We create the stencil (`D3Q19`); an instance of `lbmpy.Lattice` for our LBM populations,
+and two fields for storing fluid density and velocity.
+We then configure the lattice Boltzmann method via `LBMConfig`.
+
+Three sweeps are generated for the LBM bulk dynamics:
+ - The `StreamCollide` sweep is created from the `Collide` flowgraph, which in turn
+   gets constructed from the lattice `f` and the LBM config object.
+   We incorporate the streaming step into the sweep by instructing `collide_sweep`
+   to perform timestep advancement on the lattice via `.advance_lattice(f)`.
+ - The `SetEquilibrium` and `ExportMacroscopics` sweeps are used to respectively initialize the lattice
+   to equilibrium state from, and write out density and velocity to the given fields.
 
 \skip stencil =
-\until generate(lbm_bulk)
+\until sfg.generate(export_macros)
 
 #### Initial State
 
-Then, we encode the above equations defining the initial state using SymPy and
+We encode the equations defining the initial state listed at the beginning of this page using SymPy and
 [pystencils.flow](https://cs10.gp.rrze.fau.de/pycodegen/pystencils/user_manual/flowgraphs.html),
 and produce an initialization sweep from them:
 
-\skip rho, u =
+\skip @sg.flow.generate_sweep(sfg)
 \until end initial state
 
 #### Finite Differences for Vorticity
@@ -102,7 +112,7 @@ and namespace declarations:
 Next, we define a few type aliases.
 We automatically select the memory tag from the build configuration;
 We set up field types for the scalar and vector fields,
-as well as the LBM Stencil and PDF field type.
+as well as the LBM Stencil and lattice type.
 These must match the stencil used in the code generator script (see above)
 in both dimensionality and size of the velocity set.
 
@@ -150,25 +160,18 @@ We set up the [generated stream-collide sweep](#lbm-bulk-dynamics)
 after computing the relaxation rate from the Reynolds number:
 
 \skip Compute relaxation rate
-\until streamCollide =
-
-> [!note]
-> The stream-collide sweep uses the so-called *pull* streaming pattern,
-> which requires a separate temporary array for memory safety.
-> This array is managed internally by the sweep object.
-> Due to this internal state, the stream-collide sweep is not copyable
-> and must therefore be managed through a shared pointer.
+\until end LBM setup
 
 Next, we prepare the communication scheme for ghost layer exchange.
-In addition to the pack info for the PDF field
-we also register a ghost-layer pack info for the velocity field.
+We register a synchronization routine for the LBM lattice that communicates
+only the minimal set of populations, which are those streaming across block boundaries.
+We also register a ghost-layer synchronizer for the velocity field.
 This is required by the finite-difference scheme of the vorticity sweep.
 
 \skip begin halo exchange
 \until end halo exchange
 
-Finally, we prepare the timeloop and register both sweeps and the communication
-scheme with it.
+Finally, we prepare the timeloop and register both sweeps and the communication scheme.
 Also, a time logger is created to print updates on the estimated runtime during the simulation:
 
 \skip numTimesteps

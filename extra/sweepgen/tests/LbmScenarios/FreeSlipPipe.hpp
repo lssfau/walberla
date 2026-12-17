@@ -69,7 +69,7 @@ struct FreeSlipPipe
 
       ScalarField_T rho{ *blocks, 0UL, real_c(1.0) };
       VectorField_T u{ *blocks, 1UL, real_c(0.0) };
-      PdfField_T pdfs{ *blocks };
+      PdfField_T pdfs{ *blocks, 1UL };
 
       const BlockDataID flagFieldId = field::addFlagFieldToStorage< FlagField_T >(blocks, "flagField");
 
