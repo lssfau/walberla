@@ -34,7 +34,6 @@ int main( int argc, char** argv )
    {
       WALBERLA_LOG_DEVEL_VAR(omp_get_num_threads  ());
       WALBERLA_LOG_DEVEL_VAR(omp_get_dynamic      ());
-      WALBERLA_LOG_DEVEL_VAR(omp_get_nested       ());
       WALBERLA_LOG_DEVEL_VAR(omp_get_max_threads  ());
       WALBERLA_LOG_DEVEL_VAR(omp_get_thread_num   ());
       WALBERLA_LOG_DEVEL_VAR(omp_get_num_procs    ());

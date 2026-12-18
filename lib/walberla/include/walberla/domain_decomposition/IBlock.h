@@ -74,13 +74,10 @@ private:
 public:
 
    template< typename T >
-   BlockData( T* ptr ) : ptr_( ptr ), thr_( &thrower<T> )
+   BlockData( T* ptr ) : ptr_( ptr ), no_cast_type_( &typeid(T) ), thr_( &thrower<T> )
    {
       WALBERLA_ASSERT_NOT_NULLPTR( ptr );
       data_ = new Data<T>( ptr );
-#ifndef NDEBUG
-      typeInfo_ = typeid(T).name();
-#endif
    }
 
    ~BlockData() { delete data_; }
@@ -92,16 +89,15 @@ public:
 
    template< typename U >
    const U* get() const {
+      if( typeid(U) == *no_cast_type_ ) {
+         return static_cast< const U* >(ptr_);
+      }
       try { thr_(ptr_); }
       catch ( U* ptr ) { return ptr; } // NOLINT(misc-throw-by-value-catch-by-reference)
       catch (...) {} // NOLINT(bugprone-empty-catch)
-#ifndef NDEBUG
       WALBERLA_ABORT( "BlockData access type violation! (The block data you added is of a different type than the block data you are trying to access!)"
-                      "\nThe original data type was:       " << debug::demangle( typeInfo_ ) <<
+                      "\nThe original data type was:       " << debug::demangle( no_cast_type_->name() ) <<
                       "\nYou try to retrieve data of type: " << debug::demangle( typeid(U).name() ) )
-#else
-      WALBERLA_ABORT( "BlockData access type violation! (The block data you added is of a different type than the block data you are trying to access!)" )
-#endif
    }
 
    template< typename U >
@@ -147,11 +143,8 @@ private:
 
    DataBase* data_;
    void* ptr_;
+   const std::type_info* no_cast_type_;
    void (*thr_)( void* );
-
-#ifndef NDEBUG
-   std::string typeInfo_; // used only in debug mode!
-#endif
 };
 
 } // namespace internal
