@@ -320,7 +320,7 @@ class WFBAdditionalDataHandler(AdditionalDataHandler):
     def stencil_info(self):
         stencil_info = []
         for i, d in enumerate(self._stencil):
-            if any([a != 0 and b != 0 and a == b for a, b in zip(self._normal_direction, d)]):
+            if any([a != 0 and b == -a for a, b in zip(self._normal_direction, d)]):
                 direction = d if self._dim == 3 else d + (0,)
                 stencil_info.append((i, direction, ", ".join([str(e) for e in direction])))
         return stencil_info
